@@ -8,9 +8,37 @@
 https://simonlin661107.github.io/tvbox/basic.json
 ```
 
-`basic.json` 以 `base.json` 的站點清單為基礎；所有封裝檔案引用皆使用 `./basic_refs/` 相對路徑。目前包含兩個 Spider JAR，`jar/` 路徑後的 MD5 應在更新 JAR 時一併更新。站點 API 本身仍使用各服務的遠端網址，不代表這些外部服務的可用性已獲保證。
+`basic.json` 包含 19 站：`ikun资源` 專屬 Type-3 JS、十個 Type-1 JSON、兩個 Type-0 XML，以及六個原有 Type-3 JAR 站點。採集站點維持 `base.json` 的協定與搜尋開關；索尼、好看短劇原本關閉搜尋，沒有擅自啟用。
 
-更新 `base.json` 不會自動修改 `basic.json`，兩者為獨立設定。
+ikun 相對引用 `./basic_refs/js/ikun.js`，直接存取 `https://www.ikunzy.com/api.php/provide/vod/`，使用 App 內建同步 `req`，不依賴外部 JS library 或 JAR。咕嚕、王子、七貓、河馬、圍觀、好看則各自引用 `./basic_refs/jar/spider.qist_tvbox.jar`（MD5：`22f033e29be68cd8aac3280c364903f8`），保留上游原始實作，不宣稱是新寫的獨立爬蟲。設定不含全域 `spider`；未使用的 `basic_refs/jar/spider.jar` 已移除。
+
+爬蟲提供分類選單、首頁影片、分類分頁、中文搜尋、詳情／集數與播放結果。分類使用預設 API（`ac=detail` 不回傳分類），其他影片查詢使用 `ac=detail`；媒體 URL 直放，非媒體網址交由 App 嗅探，不保證一定可解析。
+
+驗證指令（從主專案根目錄執行）：
+
+```sh
+node --test android_app/tests/ikun.test.mjs
+IKUN_LIVE=1 node --test android_app/tests/ikun.test.mjs
+```
+
+即時測試需要網路、`curl`、`ffprobe` 與 `ffmpeg`；會存取原站並解碼兩個樣本各 8 秒。Node 測試以同步 HTTP mock／curl 模擬 `req`，不等同 Android QuickJS bridge 實測。另已在 Mi 9T Pro 使用本機配置完成 QuickJS 載入、分類、中文搜尋、詳情、「海豹小子」與「雪王來了！」第 1／2 集播放抽測。搜尋加入有限繁簡轉換、空白與駝峰回退，最多三個請求，不做跨語言翻譯；26 組即時比較見 `basic_refs/IKUN_SEARCH_RESULTS.md`。「電影」等父分類空清單與 App `/media` 執行緒問題仍未修復。實機證據與限制詳見 `basic_refs/TEST_RESULTS.md`。
+
+## 多站點驗證結果（2026-11-26 快照）
+
+- 十二個採集站均取得分類及詳情；1,122 次 API 請求中，943 次非空成功、165 次成功零筆、14 次解析失敗（均為索尼搜尋 HTTP 200 非 JSON）。十站樣本通過 3 秒解碼；索尼樣本 HTTP 404，极速樣本 TLS 失敗，尚未修復。詳見 [十二站報告](basic_refs/MULTISITE_RESULTS.md)。
+- 六個 JAR 站點經 Android `/spider` 取得分類、分類影片、詳情、集數及播放網址；六站樣本均通過主機 3 秒解碼，**不等同六站都已完成 Android 播放器畫面驗證**。七貓、圍觀、好看首頁沒有推薦影片；四站有模糊搜尋／推薦回退限制。詳見 [實機爬蟲報告](basic_refs/DEVICE_RESULTS.md)。
+- 量子 JSON／XML、暴風對不可能匹配的查詢仍回傳影片；不以非空回應證明搜尋正確，也不保證外語別名可被索引。
+
+重現指令（會存取公開服務並更新報告）：
+
+```sh
+IKUN_SEARCH_LIVE=1 node android_app/tests/ikun-search-live.mjs
+python3 -I android_app/tests/multisite-live.py --LIVE
+# 先載入實機設定並建立 adb forward，再執行：
+python3 -I android_app/tests/multisite-device.py --live
+```
+
+所有驗證均為有限抽樣，不代表全部影片、完整長片、所有集數、跨地區網路或自動連播通過。更新 `base.json` 不會自動修改 `basic.json`，兩者為獨立設定。
 
 ## 同步方式
 

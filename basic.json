@@ -1,20 +1,20 @@
 {
   "sites": [
     {
-      "key": "lzi_json",
-      "name": "量子(JSON)",
-      "type": 1,
-      "api": "https://cj.lziapi.com/api.php/provide/vod",
+      "key": "ikun资源",
+      "name": "ikun资源(JS)",
+      "type": 3,
+      "api": "./basic_refs/js/ikun.js",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
       "filterable": 0
     },
     {
-      "key": "ikun资源",
-      "name": "ikun资源(JSON)",
+      "key": "lzi_json",
+      "name": "量子(JSON)",
       "type": 1,
-      "api": "https://www.ikunzy.com/api.php/provide/vod/",
+      "api": "https://cj.lziapi.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
@@ -199,6 +199,5 @@
   "lives": [],
   "parses": [],
   "flags": [],
-  "rules": [],
-  "spider": "./basic_refs/jar/spider.jar;md5;57c11a47cbedc6ff3cd1eea22dad3a86"
+  "rules": []
 }
