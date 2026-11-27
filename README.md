@@ -21,7 +21,13 @@ node --test android_app/tests/ikun.test.mjs
 IKUN_LIVE=1 node --test android_app/tests/ikun.test.mjs
 ```
 
-即時測試需要網路、`curl`、`ffprobe` 與 `ffmpeg`；會存取原站並解碼兩個樣本各 8 秒。Node 測試以同步 HTTP mock／curl 模擬 `req`，不等同 Android QuickJS bridge 實測。另已在 Mi 9T Pro 使用本機配置完成 QuickJS 載入、分類、中文搜尋、詳情、「海豹小子」與「雪王來了！」第 1／2 集播放抽測。搜尋加入有限繁簡轉換、空白與駝峰回退，最多三個請求，不做跨語言翻譯；26 組即時比較見 `basic_refs/IKUN_SEARCH_RESULTS.md`。「電影」等父分類空清單與 App `/media` 執行緒問題仍未修復。實機證據與限制詳見 `basic_refs/TEST_RESULTS.md`。
+即時測試需要網路、`curl`、`ffprobe` 與 `ffmpeg`；會存取原站並解碼兩個樣本各 8 秒。Node 測試以同步 HTTP mock／curl 模擬 `req`，不等同 Android QuickJS bridge 實測。另已在 Mi 9T Pro 使用本機配置完成 QuickJS 載入、分類、中文搜尋、詳情、「海豹小子」與「雪王來了！」第 1／2 集播放抽測。搜尋加入有限繁簡轉換、空白與駝峰回退，最多三個請求，不做跨語言翻譯；26 組即時比較見 `basic_refs/IKUN_SEARCH_RESULTS.md`。2026-11-27 已改為依 `type_pid` 隱藏有子分類的父節點，只顯示葉分類（包含沒有子分類的獨立分類），不合併影片、不增加首頁請求；即時回應由 53 類縮減為 48 類。這不保證每個葉分類都有影片。App `/media` 執行緒問題仍未修復，本輪不修改 App。實機證據與限制詳見 `basic_refs/TEST_RESULTS.md`。
+
+## 媒體問題追查（2026-11-27）
+
+- 索尼原先 404 的作品重新取得詳情後，首末集均通過串流探測；合計三部作品、五筆媒體均取得 H.264／AAC，原失敗首集另通過約 3 秒解碼（74 frames）。本次未重現 404，不代表由本輪程式修復或全站均正常。
+- 极速三部作品、五筆媒體均失敗；網域 TLS 1.3 握手與憑證驗證成功，但媒體 HTTP 請求中斷（HTTP/2 回報 444，HTTP/1.1 空回應），ffprobe 顯示 TLS pull 錯誤。尚無已驗證的爬蟲／設定修正，未停用憑證驗證。
+- 本輪未修改 App 或兩站設定、未測 Android 播放與索尼搜尋。詳見 [媒體診斷報告](basic_refs/MEDIA_DIAGNOSIS.md) 與 [去敏證據](basic_refs/MEDIA_DIAGNOSIS.json)。以下為先前歷史快照，與本次結果分開記錄。
 
 ## 多站點驗證結果（2026-11-26 快照）
 

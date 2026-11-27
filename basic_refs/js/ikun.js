@@ -35,7 +35,12 @@ function home() {
     // 此站僅預設 list 端點回傳 class；ac=detail 不含分類。
     const data = request({});
     if (!Array.isArray(data.class)) throw new Error('ikun API 缺少分類選單');
-    return JSON.stringify({class: data.class.map(item => ({type_id: String(item.type_id), type_name: item.type_name})),
+    // 只顯示葉分類：父分類不會彙整子分類影片；保留沒有子分類的獨立分類。
+    // ID 統一為字串，兼容 API 的數字／字串層級欄位；不逐分類探測或增加請求。
+    const parents = new Set(data.class.filter(item => item.type_pid != null && String(item.type_pid) !== '0')
+        .map(item => String(item.type_pid)));
+    const classes = data.class.filter(item => !parents.has(String(item.type_id)));
+    return JSON.stringify({class: classes.map(item => ({type_id: String(item.type_id), type_name: item.type_name})),
         list: request({ac: 'detail', pg: 1}).list.map(video), filters: {}});
 }
 
