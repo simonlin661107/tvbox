@@ -4,7 +4,7 @@
 
 ## 實作
 
-`ikun资源` 改為 Type-3，以 `./basic_refs/js/ikun.js` 載入獨立 ES module。使用 App 內建同步 `req`，不 import library、不依賴 JAR。資料來自原站公開的 MacCMS JSON API，並非從既有 JAR 擷取。配置已擴充為 19 站，六個其他 JAR 站點保留 `basic_refs/jar/spider.qist_tvbox.jar`；未使用的 `spider.jar` 移除，沒有全域 `spider`。本文件只記錄 ikun，不將其結果外推至其他站點。
+`ikun资源` 改為 Type-3，以 `./basic_refs/js/ikun.js` 載入獨立 ES module。使用 App 內建同步 `req`，不 import library、不依賴 JAR。資料來自原站公開的 MacCMS JSON API，並非從既有 JAR 擷取。配置已擴充為 19 站，六個其他站點已由 `spider.qist_tvbox.jar`（MD5：`22f033e29be68cd8aac3280c364903f8`）移植為 `basic_refs/js/` 下的獨立 ES module；未使用的 `spider.jar` 與 `basic_refs/jar/` 的 JAR 副本移除，沒有全域 `spider`。本文件以 ikun 為主，不將其結果外推至其他站點，另附錄 2026-12-01 gulu JS 移植協議驗證。
 
 ## 測試結果
 
@@ -52,6 +52,12 @@
 - 固定回歸：`node --test android_app/tests/ikun.test.mjs`，15 通過、0 失敗、1 項影音 live opt-in 略過。新增混合型別 ID、多層分類、獨立分類、空／缺少分類、順序與請求數測試。
 - 有限即時驗證（2026-11-27 01:15 UTC）：上游 53 類，修正後 48 類；隱藏 ID 1「电影」、2「连续剧」、3「综艺」、4「动漫」、40「体育」。首頁 20 筆，仍只請求兩次；子分類 6、23、35 各取得 20 筆影片。
 - 本輪未重跑媒體解碼或 Android QuickJS／畫面驗證；目前連線裝置不同於先前實測裝置，未操作其 App。前文實機與影音結果屬 2026-11-26 舊版抽測，不作為本次分類修正的實機證明。未提交或推送本輪修改，亦未驗證公開 Pages 已套用。
+
+## 2026-12-01 gulu JS 移植協議驗證
+
+- `js/gulu.js` 由 `spider.qist_tvbox.jar` 逐字節移植，零外部 JS library 或 JAR 依賴。11 項協議層 mock 測試全部通過（11/11）：ECDH prime256v1 握手、會話密鑰 KDF、AES-GCM、raw deflate、protobuf 封裝與 boot 流程等，均以 JAR 反編譯結果為對照基準。
+- 追查最後一項失敗時確認根因是測試 mock 的 typo，不是移植錯誤：JAR 的 KDF 訊息為 11 位元組 `"v2-session\x01"`，mock 誤寫成 10 位元組（漏一個 `s`），導致 spider 與 mock 導出的會話密鑰不一致；把 mock 修正為與 JAR 一致的 11 位元組後套件全綠。spider 端訊息與 JAR 相符，未為迎合 mock 而改動移植。
+- 此驗證是與 JAR 演算法比對的 mock 測試，證明移植實作正確，不等於生產伺服器實測。gulu 生產伺服器目前對 JAR 與移植共同的硬編碼版本 2.1.2（212）回傳版本門檻錯誤「当前客户端版本已停用或未登记，请升级后重试」；待裝置重連後以 `/spider` 對原始 JAR 與 JS 移植做 A/B 比對。
 
 ## 限制與下一步
 

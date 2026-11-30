@@ -8,9 +8,9 @@
 https://simonlin661107.github.io/tvbox/basic.json
 ```
 
-`basic.json` 包含 19 站：`ikun资源` 專屬 Type-3 JS、十個 Type-1 JSON、兩個 Type-0 XML，以及六個原有 Type-3 JAR 站點。採集站點維持 `base.json` 的協定與搜尋開關；索尼、好看短劇原本關閉搜尋，沒有擅自啟用。
+`basic.json` 包含 19 站：`ikun资源` 專屬 Type-3 JS、十個 Type-1 JSON、兩個 Type-0 XML，以及六個由同一 JAR 移植之 Type-3 JS 站點。採集站點維持 `base.json` 的協定與搜尋開關；索尼、好看短劇原本關閉搜尋，沒有擅自啟用。
 
-ikun 相對引用 `./basic_refs/js/ikun.js`，直接存取 `https://www.ikunzy.com/api.php/provide/vod/`，使用 App 內建同步 `req`，不依賴外部 JS library 或 JAR。咕嚕、王子、七貓、河馬、圍觀、好看則各自引用 `./basic_refs/jar/spider.qist_tvbox.jar`（MD5：`22f033e29be68cd8aac3280c364903f8`），保留上游原始實作，不宣稱是新寫的獨立爬蟲。設定不含全域 `spider`；未使用的 `basic_refs/jar/spider.jar` 已移除。
+ikun 相對引用 `./basic_refs/js/ikun.js`，直接存取 `https://www.ikunzy.com/api.php/provide/vod/`，使用 App 內建同步 `req`，不依賴外部 JS library 或 JAR。咕嚕、王子、七貓、河馬、圍觀、好看則各自引用 `./basic_refs/js/` 下的獨立 ES module（`gulu.js`、`appget.js`、`qimao.js`、`hema.js`、`weiguan.js`、`haokan.js`），由 `spider.qist_tvbox.jar`（MD5：`22f033e29be68cd8aac3280c364903f8`）逐站移植，零外部 JS library 或 JAR 依賴。設定不含全域 `spider`；未使用的 `basic_refs/jar/spider.jar` 與 `basic_refs/jar/` 的 JAR 副本已移除，原始 JAR 仍保留於 `reference_file/jar/` 供 `base.json`／`temp.json`／`mix.json` 引用。
 
 爬蟲提供分類選單、首頁影片、分類分頁、中文搜尋、詳情／集數與播放結果。分類使用預設 API（`ac=detail` 不回傳分類），其他影片查詢使用 `ac=detail`；媒體 URL 直放，非媒體網址交由 App 嗅探，不保證一定可解析。
 
