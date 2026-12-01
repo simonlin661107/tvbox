@@ -1,0 +1,77 @@
+# 站台登記（site_online）
+
+本檔是 site_online 所有站台的**登記簿**：來源出處、加入／搬移／移植紀錄、目前狀態。
+**處理任何站台之前，先查本檔**（按 key、站台名、域名、爬蟲檔搜尋）；確認未處理過才開始，
+完成後必須把結果登記進本檔，避免相同站台被重複處理。
+
+- 加入站台的完整流程：`ADD_SITE.md`
+- 未修復問題：`basic_refs/UNFIXED.md`（本檔只記狀態，細節以該檔為準）
+- 搬移／驗證工具：`tools/`（用法見 `tools/README.md`）
+
+## 基本點播（basic.json，19 站）
+
+App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直連）＋ 7 個本機爬蟲站
+（`basic_refs/js/`）。`basic.json` 不含全域 `spider`，本機爬蟲全部是零外部依賴的獨立 JS。
+
+| 站台 (key) | 名稱 | 類型 | 爬蟲／API | 來源出處 | 加入 (commit) | 狀態 |
+|---|---|---|---|---|---|---|
+| ikun资源 | ikun资源(JS) | 3 | `./basic_refs/js/ikun.js` | 自寫 JS：直接存取 ikunzy.com MacCMS API，零外部依賴 | 2026-11-26 (3dc6118) | 正常。搜尋含繁簡轉換、空白／駝峰回退（≤3 請求）；`type_pid` 葉分類過濾（53→48 類）。搜尋比較見 `basic_refs/IKUN_SEARCH_RESULTS.md`，實機證據見 `basic_refs/TEST_RESULTS.md` |
+| lzi_json | 量子(JSON) | 1 | `cj.lziapi.com` | 採集站（site_sources 上游配置） | 2026-11-26 (3dc6118) | 正常。注意：對不可能匹配的查詢仍回傳影片，非空回應≠搜尋正確 |
+| ffzy_json | 非凡(JSON) | 1 | `ffzy.tv` | 同上 | 2026-11-26 (3dc6118) | 正常 |
+| 360资源 | 360资源(JSON) | 1 | `360zy.com` | 同上 | 2026-11-26 (3dc6118) | 正常 |
+| 索尼 | 索尼(JSON) | 1 | `suoniapi.com` | 同上 | 2026-11-26 (3dc6118) | **未修復**：MacCMS 後台未啟用搜尋（`searchable=0` 正確）。UNFIXED.md §3 |
+| jszy_json | 极速资源(JSON) | 1 | `jszyapi.com`（需瀏覽器 UA `header`） | 同上；UA 修正 2026-12-01 (473e5da) | 2026-11-26 (3dc6118) | **未修復**：媒體 CDN `vv.jisuzyv.com` 大範圍封鎖（host 一律 444、裝置 0 字節斷連）；目錄 API 正常。UNFIXED.md §2 |
+| lzi_xml | 量子(XML) | 0 | `cj.lziapi.com .../at/xml/` | 同上 | 2026-11-26 (3dc6118) | 正常 |
+| ffzy_xml | 非凡(XML) | 0 | `cj.ffzyapi.com .../at/xml/` | 同上 | 2026-11-26 (3dc6118) | 正常 |
+| uku_json | U酷资源(JSON) | 1 | `api.ukuapi.com` | 同上 | 2026-11-26 (3dc6118) | 正常 |
+| dytt_json | 电影天堂(JSON) | 1 | `caiji.dyttzyapi.com` | 同上 | 2026-11-26 (3dc6118) | 正常 |
+| 咕噜 | 咕噜 • APP | 3 | `./basic_refs/js/gulu.js` | `spider.qist_tvbox.jar`（site_sources/qist_tvbox，MD5 22f033e2…）csp_Gulu 移植 | 2026-12-01 (7192d2f) | **已修復**：伺服器端「登記版本白名單」門檻，boot 版本 2.1.2→2.1.9 (dfedc95)；實機分類／搜尋／詳細／播放全通過。可能再發：重跑版本矩陣（已登記：1.0.0／2.1.9／2.3.0／9.9.9）。見 UNFIXED.md「已於本輪修復」 |
+| 王子 | 王子 • APP | 3 | `./basic_refs/js/appget.js`（`ext.url` app.95112475.xyz） | 同上，csp_AppGet 移植 | 2026-12-01 (7192d2f) | **未修復**：API 域名被停放（parklogic）；爬蟲與原 JAR 行為一致。等站方恢復域名後改 `ext.url` 重測。UNFIXED.md §1 |
+| 七猫短剧 | 七猫 • 短剧 | 3 | `./basic_refs/js/qimao.js` | 同上，csp_ShortQimao 移植 | 2026-12-01 (7192d2f) | 正常（154 分類、搜尋／75 集／h264+aac 解碼皆通過） |
+| 河马短剧 | 河马 • 短剧 | 3 | `./basic_refs/js/hema.js` | 同上，csp_ShortHema 移植 | 2026-12-01 (7192d2f) | **已修復**：播放線路 1→3 可切換備援（河马 hevc／河马2 txonlmfvideo h264／河马3 mfvideo h264，dfedc95） |
+| 围观短剧 | 围观 • 短剧 | 3 | `./basic_refs/js/weiguan.js` | 同上，csp_ShortWeiguan 移植 | 2026-12-01 (7192d2f) | 正常（hevc+aac 解碼通過） |
+| 好看短剧 | 好看 • 短剧 | 3 | `./basic_refs/js/haokan.js` | 同上，csp_ShortHaokan 移植 | 2026-12-01 (7192d2f) | **未修復（非必需）**：搜尋是 sugs 提示介面，未登入狀態回空（`searchable=0` 正確）。UNFIXED.md §4 |
+| bfzy_json | 暴风采集(JSON) | 1 | `bfzyapi.com` | 採集站 | 2026-11-26 (3dc6118) | 正常 |
+| baidu_json | 百度采集(JSON) | 1 | `api.apibdzy.com` | 採集站 | 2026-11-26 (3dc6118) | 正常 |
+| cjff_json | 非凡采集(JSON) | 1 | `cj.ffzyapi.com` | 採集站 | 2026-11-26 (3dc6118) | 正常 |
+
+`base.json` 是 `basic.json` 的 JAR 版對照檔（同樣 19 站：12 採集＋6 APP 站走全域 JAR
+`./reference_file/jar/spider.jar` 內的 csp_* 爬蟲、ikun 為 JSON 直連），用作移植 A/B 驗證。
+
+## 其他配置
+
+| 配置 | 站數 | 本機檔案站 | 備註 |
+|---|---|---|---|
+| `direct.json` | 13 | —（12 採集站，全遠端 URL） | 採集站子集；全域 `spider.jar` |
+| `direct18.json` | 15 | 全部 15 站走 `reference_file/lib/drpy2.min.js`（18AV／CableAV／Jable／MissAV／Pornhub／YouPorn／PornOne／XVideos／XNXX／HQPorner／Beeg／SpankBang／XHamster／AstalaVR／Eporner） | 18+ 站 |
+| `mix.json` | 101 | `reference_file/lib/drpy2.min.js`（18 個 drpy 站）＋ `site_file/` 9 站（huyazhibo、360yingshi、ouleyingyuanwai、huayiyingshi、didayingshi、tvbyunbo、hongguoduanju、shijietingshu、wangfeimao）；其餘為 App 內建 csp_* 與遠端採集 URL | 主力混合配置；含 parses／flags |
+| `mix18.json` | 14 | `site_file/jable/js/jable.js`；其餘 13 站遠端 URL（91md／鲨鱼／155／jkun／乐播／森林／滴滴／老色逼／废柴／魔法／辣椒／bt4）＋ csp_XYQHiker_300分类 | 18+ 站 |
+| `temp.json` | 54 | `site_file/` 4 站（shanleimp4、wangpanalistjs、cilixin6v、bilibili）＋ `reference_file/lib/drpy2.min.qist_tvbox.js` 8 站（360影视／奇珍异兽／优酷／看了么／哔哩影视／新闪雷／闪雷_2／cupfox）＋ 1 遠端 gitlab drpy2；其餘 App 內建 csp_* | 第二輪篩選（能取得可播放連結即搬） |
+| `temp18.json` | 5 | `site_file/zhibo`（lf_live）＋ `drpy2.min.qist_tvbox.js` 2 站（ss直播／Missav）＋ 2 遠端（vnzyz／jingpinx） | 第二輪 18+ 站 |
+
+全域 JAR：除 `basic.json`（僅 sites、無 spider）外，其餘配置皆使用
+`./reference_file/jar/spider.jar`（MD5 57c11a47…）。
+
+`site_file/` 共 63 個站台目錄：11 個被上述配置引用，其餘 52 個為資源池（暫未被引用，
+保留備用；不在 `basic_refs/` 清理範圍）。
+
+## 處理紀錄（加入／搬移／移植／修復）
+
+| 日期 | 動作 | 站台／範圍 | 來源 → 去向 | commit |
+|---|---|---|---|---|
+| 2026-11-26 | 建立 site_online：從 4 個上游鏡像與 TV_Box_Sources 盤點搬移 | 全部配置與 site_file／reference_file | site_sources（qist_tvbox／OK／liuhtt_gaotvbox／2hacc_TVBox）、TV_Box_Sources → site_online | cf3c322、3dc6118 |
+| 2026-11-26 | 新增 basic.json（19 站）並實機驗證 12 採集站；ikun 改自寫 JS（繁簡轉換搜尋） | ikun 等 19 站 | ikunzy.com 直連 → `basic_refs/js/ikun.js` | 3dc6118、ef8a44c |
+| 2026-11-27/28 | ikun `type_pid` 葉分類過濾（53→48）；媒體診斷（索尼 404 已回復、极速 TLS 中斷）；推送機制（`.githooks/pre-push`＋`scripts/sync-site-online.sh`） | ikun、索尼、jszy | — | 36a5f30 |
+| 2026-12-01 | 六個 JAR APP 站移植為獨立 JS | 咕噜／王子／七猫／河马／围观／好看 | `reference_file/jar/spider.qist_tvbox.jar`（csp_Gulu／AppGet／ShortQimao／ShortHema／ShortWeiguan／ShortHaokan）→ `basic_refs/js/{gulu,appget,qimao,hema,weiguan,haokan}.js`；`basic_refs/jar/` 副本移除 | 7192d2f |
+| 2026-12-01 | basic.json 19 站實機全量測試（15 通過）；jszy 加瀏覽器 UA 修正 | 全部 19 站 | 報告：`basic_refs/TEST_PLAN.md`、`TEST_REPORT.md` | 473e5da |
+| 2026-12-01 | 河马三線路備援；咕噜 2.1.9 版本門檻修復；建立 UNFIXED.md（王子／jszy／索尼／好看未修復） | 河马、咕噜 | — | dfedc95 |
+| 2026-12-01 | 建立本登記簿與加入站台流程文件 | 文件 | — | 本檔建立之提交 |
+
+## 目錄規則
+
+- `basic_refs/js/`：只放 `basic.json` 引用的爬蟲檔（目前 7 個，全部被引用）。
+  **未被引用的爬蟲資源檔（jar/js）應移除**；追蹤文件（`UNFIXED.md`、`TEST_*.md`、
+  `*_RESULTS.md/.json`、`*_DIAGNOSIS.md/.json`）不在清理之列。
+- `reference_file/jar/`：全域 JAR（`spider.jar`）與移植來源 JAR（`spider.qist_tvbox.jar` 等）。
+- `reference_file/lib/`：drpy 等 JS 程式庫。
+- `site_file/`：各站爬蟲資源池（js/py 與各自 lib／FTY 子目錄）。

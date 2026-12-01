@@ -1,0 +1,122 @@
+# 加入站台流程（basic.json）
+
+任何「將站台加入 `basic.json`」的請求都走以下完整流程：
+**查登記 → 找來源 → 寫爬蟲 → 登記 basic.json → 實機載入與六項功能驗證 → 多語言搜尋矩陣 → 修復 → 紀錄 → 推送**。
+未完成流程前，不要把站台視為已加入。
+
+## 0. 環境準備（新主機／新裝置時先做）
+
+1. 本儲存庫 `git pull` 後，確認 `git config core.hooksPath` 為 `.githooks`；
+   未設定則執行 `git config core.hooksPath .githooks`（之後 `git push` 才會自動鏡像 site_online）。
+2. 裝置（Android TV 或手機）已安裝 `com.fongmi.android.tv` 除錯版（含 `/spider` debug 端點，
+   見 `tools/README.md` 對 `TV/app/.../server/process/` 的說明）。
+3. 在 `site_online/` 目錄啟動本機 HTTP 伺服器：`python3 -m http.server 8765 --bind 127.0.0.1`。
+4. ADB：
+   ```sh
+   adb forward tcp:9978 tcp:9978   # 主機端存取裝置 /spider 端點
+   adb reverse tcp:8765 tcp:8765   # 裝置以 http://127.0.0.1:8765/... 取設定與爬蟲檔
+   ```
+5. debug 端點（GET `http://127.0.0.1:9978/spider`）與參數：
+   - `do=load&url=<配置檔 URL>`：載入設定，**必須回 `{"ok":true,...}`** 才算載入成功
+   - `do=sites`：列出已載入站台
+   - `do=home&key=<站台>`：首頁／分類選單
+   - `do=category&key=<站台>&tid=<分類>&pg=<頁>`：分類影片清單
+   - `do=search&key=<站台>&wd=<關鍵字>&quick=1`：搜尋
+   - `do=detail&key=<站台>&id=<vod_id>`：詳細／集數
+   - `do=play&key=<站台>&flag=<播放源>&id=<vod_id>`：播放 URL
+   回應格式 `{"ok":true/false,"result":...,"ms":N}`。
+
+## 1. 查登記簿，避免重複處理
+
+讀 `SITE_ONLINE.md`，按 key、站台名、域名、爬蟲檔搜尋目標站台：
+已登記 → 先更新其狀態／紀錄，不重新處理；未登記 → 繼續。
+
+## 2. 找來源
+
+依序檢查：
+
+1. `site_online/` 現有配置與 `site_file/`、`reference_file/`（可能已有同名爬蟲，直接搬移即可）。
+2. `site_sources/`（qist_tvbox、OK、liuhtt_gaotvbox、2hacc_TVBox 四個上游鏡像）。
+3. `TV_Box_Sources/`（本倉庫匯入的上游來源）。
+4. GitHub 上 tvbox 相關資料（`tools/sg.py` 可透過 Sourcegraph 搜原始檔；`tools/fill_missing.py` 有補檔流程）。
+5. 原站／原始 APP：使用者提供 JAR 時放入 `reference_file/jar/` 並記錄 MD5。
+
+## 3. 寫／移植爬蟲
+
+- 優先獨立 JS：`basic_refs/js/<name>.js`（ES module、零外部 JS 庫／JAR 依賴；
+  對照 `gulu.js`、`hema.js`、`ikun.js` 的既有寫法；Type-3 爬蟲契約見 `TV/docs/SPIDER.md`）。
+- 由 JAR 移植時，以 `reference_file/jar/` 內的 JAR 逐站對照移植
+  （先例：`spider.qist_tvbox.jar` → gulu/appget/qimao/hema/weiguan/haokan，commit 7192d2f）。
+- 採集站（MacCMS JSON/XML）免爬蟲：直接登記 API URL；需要特殊 UA 等時加 `header`。
+
+## 4. 登記 basic.json
+
+欄位慣例（對照現行 19 站）：
+
+- `key` 唯一（App 站台識別）；`name` 顯示名。
+- `type`：0=XML 採集、1=JSON 採集、3=JS 爬蟲。
+- `api`：本機爬蟲用相對路徑 `./basic_refs/js/<name>.js`；採集站用 http(s) URL。
+- `searchable`／`quickSearch`：**以實測為準**——伺服器端不支援搜尋就設 0（先例：索尼、好看短剧）。
+- 必要時：`header`（UA 等，先例 jszy）、`ext`（APP 站參數，先例 王子）、
+  `genre`（如 `shortdrama`）、`changeable`／`filterable`。
+- 修改後跑 `python3 tools/check_refs.py .. <所有配置>`，確認 `./` 引用都存在（輸出 `bad 0`）。
+
+## 5. 實機載入與功能驗證（六項都要過）
+
+1. `GET /spider?do=load&url=http://127.0.0.1:8765/basic.json` → 必須 `ok:true`。
+2. 重啟 App：
+   ```sh
+   adb shell am force-stop com.fongmi.android.tv
+   adb logcat -c
+   adb shell monkey -p com.fongmi.android.tv 1
+   ```
+   等約 95 秒自動載入。
+3. `do=sites` 確認新站台在列。
+4. 逐項驗證：
+   - **分類選單**：`do=home`（有分類／年份等 filter）。
+   - **分類影片清單**：`do=category&tid=...&pg=1`（有真實影片、分頁正常）。
+   - **影片搜尋**：`do=search&wd=...`（見步驟 6 矩陣）。
+   - **影片集數**：`do=detail&id=...`（集數列表完整）。
+   - **影片播放源**：`do=play&flag=...&id=...`（回可播 URL）。
+   - **可正常播放**：主機端 `curl -I`／`ffprobe`（至少 3 秒解碼）＋裝置端播放器抽測。
+   - 偶發空回應或 `Expected URL scheme 'http' or 'https'` 錯誤＝重啟後首呼叫競態，重試即可，不計為失敗。
+
+## 6. 搜尋矩陣
+
+至少測：繁體中文、簡體中文、英文、日文、韓文、長字串、短字串、含空格、語言混搭。
+結果記成表格（查詢 → 結果數／品質 → 通過否），並依結果調整爬蟲
+（先例：ikun 的有限繁簡轉換＋空白／駝峰回退、最多 3 請求、不跨語言翻譯），再重測。
+
+## 7. 修復迴圈
+
+- 優先改**爬蟲／站台設定**，不先改 App（記憶：site-fix-without-app-changes）。
+- 問題歸因三類：**伺服器端**（需站方改變）、**網路環境**（IP／CDN 封鎖：host＋裝置
+  兩個來源 IP 的證據＋重試結果都要留下）、**App 端**（才考慮改 App）。
+- 未能修復的 → `basic_refs/UNFIXED.md`：現象／使用影響／歸因／修復條件；
+  並在本登記簿（`SITE_ONLINE.md`）標為「未修復」。
+
+## 8. 紀錄（必做）
+
+- `SITE_ONLINE.md`：基本點播表格＋處理紀錄一行（日期、動作、來源→去向、commit）。
+- `basic_refs/UNFIXED.md`：有未修復項時更新。
+- `README.md`（site_online/）：配置說明有變時同步。
+- 清理 `basic_refs/` 未被引用的爬蟲資源檔（追蹤文件保留）。
+
+## 9. 推送（兩端都要）
+
+```sh
+git add -A
+git commit -m "<說明>
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+git push
+```
+
+- `git push` 到 `origin/main` 時，`.githooks/pre-push` 自動執行
+  `scripts/sync-site-online.sh <sha>`，把該提交的 `site_online` tree 同步到
+  `simonlin661107/tvbox` 的 `main`（成功輸出「site_online 已同步：<sha>」；
+  本次提交未改 site_online 則「已同步，無須再次推送」）。
+- 確認：有同步輸出，且 `git ls-remote git@github.com:simonlin661107/tvbox.git refs/heads/main`
+  的 SHA 已更新（或 GitHub Pages `https://simonlin661107.github.io/tvbox/basic.json` 可取到新內容）。
+- tvbox 遠端同時被改動時同步會拒絕覆寫 → 重試一次（腳本會重新 fetch 並接在最新 main 上）。
+- 備援（hook 未生效／新主機）：`bash scripts/sync-site-online.sh HEAD`。

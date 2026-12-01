@@ -2,6 +2,8 @@
 
 此目錄完整發佈至 <https://github.com/simonlin661107/tvbox> 的 `main`，並由既有 GitHub Pages 提供靜態檔案。
 
+站台登記（來源出處、搬移／移植紀錄、重複處理檢查）見 [SITE_ONLINE.md](SITE_ONLINE.md)；將站台加入 `basic.json` 的完整流程（解析→爬蟲→登記→實機驗證→搜尋矩陣→修復→推送）見 [ADD_SITE.md](ADD_SITE.md)；未修復問題見 [basic_refs/UNFIXED.md](basic_refs/UNFIXED.md)。
+
 ## App 預設來源
 
 ```text
