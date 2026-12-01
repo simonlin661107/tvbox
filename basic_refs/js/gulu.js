@@ -916,7 +916,10 @@ function callApi(type, subType, payload) {
 
 function boot() {
     try {
-        const pb1 = new PbEncoder().writeStr(1, '咕噜咕噜').writeStr(2, '2.1.2').writeStr(3, 'com.jymqfh.xee').writeStr(4, deviceId).writeStr(5, '212').toBytes();
+        // 版本門檻（2026-12-01 主機端矩陣）：伺服器端按登記版本放行內容請求；
+        // 2.1.2 已停用（內容請求回「当前客户端版本已停用或未登记」、f4 空），
+        // 2.1.9 為已登記版本（同批通過的还有 1.0.0、2.3.0、9.9.9），取最接近的正式版本。
+        const pb1 = new PbEncoder().writeStr(1, '咕噜咕噜').writeStr(2, '2.1.9').writeStr(3, 'com.jymqfh.xee').writeStr(4, deviceId).writeStr(5, '219').toBytes();
         const pb2 = new PbEncoder()
             .writeStr(1, deviceId).writeVar(2, 0).writeStr(3, '11').writeStr(4, 'Pixel 4')
             .writeStr(5, 'google/redfin/redfin:11/RQ3A.211001.001').writeStr(6, 'google').writeStr(7, 'redfin')

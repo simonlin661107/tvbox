@@ -225,6 +225,20 @@ function extractUrl(obj, flag) {
     return '';
 }
 
+// 从 mp4SwitchUrl[] 选取 host 含 hostKey 的连结（h264／narrowv3 優先）。
+function pickSwitchUrl(content, hostKey) {
+    if (content == null || !Array.isArray(content.mp4SwitchUrl)) return '';
+    for (const pass of [true, false]) {
+        for (const u of content.mp4SwitchUrl) {
+            const s = String(u == null ? '' : u);
+            if (s.indexOf('http') !== 0 || s.indexOf(hostKey) < 0) continue;
+            if (pass && s.indexOf('narrowv3') < 0) continue;
+            return s;
+        }
+    }
+    return '';
+}
+
 // ---------------- 爬蟲方法 ----------------
 function init(ext) {
     // 原 JAR 仅调用 super.init，无自定义初始化。
@@ -328,8 +342,10 @@ function detail(ids) {
         entries.push(chapterName + '$' + id + '@' + chapterId);
     }
     const eps = entries.join('#');
-    // 与原 JAR 相同：同一串集数列表以 $$$ 连接三次。
-    vod.vod_play_from = '河马';
+    // 同一串集数列表以 $$$ 连接三次，但三条线路分别指向不同 CDN／编码（见 play()）：
+    // 河马=默认（mp4Url）、河马2、河马3，让播放器可在 mfvideo 与 txonlmfvideo 间切换备援。
+    // 默认线路行为与原 JAR 一致（原 JAR 三条同为 mp4Url）。
+    vod.vod_play_from = '河马$$$河马2$$$河马3';
     vod.vod_play_url = eps + '$$$' + eps + '$$$' + eps;
     return JSON.stringify({list: [vod]});
 }
@@ -369,7 +385,14 @@ function play(flag, id) {
         } else if (ciRaw != null && typeof ciRaw === 'object' && !Array.isArray(ciRaw)) {
             ci = ciRaw;
         }
-        if (ci != null) url = extractUrl(ci.content, flag);
+        if (ci != null) {
+            const content = ci.content;
+            // 線路備援：河马2 優先异 CDN（txonlmfvideo）、河马3 優先 mfvideo，皆 h264 優先；
+            // 預設「河马」仍走 extractUrl（mp4Url＝hevc/mfvideo），與原 JAR 行為一致。
+            if (flag === '河马2') url = pickSwitchUrl(content, '://txonlmfvideo.');
+            else if (flag === '河马3') url = pickSwitchUrl(content, '://mfvideo.');
+            if (url === '') url = extractUrl(content, flag);
+        }
         if (url === '' && hasKey(resp, 'ad')) {
             const ad = resp.ad;
             if (ad != null && typeof ad === 'object') url = extractUrl(ad.content, flag);
