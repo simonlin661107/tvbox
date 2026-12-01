@@ -114,3 +114,31 @@ login_status=-1`（未登入）；同一組 UA/Cookie 的 home feed 正常（4 �
 `f2=4612`＋f3 停用訊息。屆時可重跑版本矩陣（以不同版本 boot 後檢查分類回應：能取到
 內容＝已登記；回 4612＝已停用），換新的已登記版本即可。本次通過版本：1.0.0、2.1.9、
 2.3.0、9.9.9。
+
+---
+
+## 註記（2026-12-01 加入三站時發現）
+
+### drpy2 型 JS 爬蟲需要全域 `spider` jar
+
+**現象**：`reference_file/lib/drpy2*.js` 引擎站的 QuickJS 模組體在評估時即引用
+`pdfh`、`pdfa`、`pd` 等全域變數（`const defaultParser = {pdfh, pdfa, pd}`）；這些變數
+由全域 `spider` jar 內的 `com.github.catvod.js.Function` 在建 context 時以反射注入。
+若配置缺 `spider` 欄位（`basic.json` 原本就沒有），模組評估失敗（logcat：
+`'pdfh' is not defined`），該站首頁回空、後續 do= 皆失敗。
+
+**影響範圍**：僅 drpy2 引擎站（`basic.json` 現僅 `drpy_js_量子资源`）；7 個零外部
+依賴 JS 站不引用這些變數，有 jar 只是多一層 host 能力、行為不變。
+
+**狀態**：`basic.json` 已於 2026-12-01 補全域 `spider: ./reference_file/jar/spider.jar`
+（MD5 57c11a47…），與其餘各配置一致。日後加入 drpy2 站點時勿移除此欄位。
+
+### App 端潛在行為（記錄備查，本輪未改 App）
+
+- `JsLoader` 在任何 init 失敗後會快取 `SpiderNull`，該站之後皆回空物件（幾 ms 內），
+  直到 `do=load` 重載或重啟 App 才恢復。除錯時若某站突然全部回空，先查 logcat 首次
+  init 失敗原因，再重載。
+- 裝置端點 `/spider` 在「App 背景＋螢幕關」時 Android 會暫停（suspend）整個 process，
+  NanoHTTPD 套接字仍被 kernel 接受（TCP connect 成功但 0 字節回應），curl 會永久掛起。
+  批次測試前：`adb shell svc power stayon true`＋醒屏（`adb shell input keyevent 224`），
+  之後端點數 ms 即回。

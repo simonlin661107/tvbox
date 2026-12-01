@@ -8,10 +8,15 @@
 - 未修復問題：`basic_refs/UNFIXED.md`（本檔只記狀態，細節以該檔為準）
 - 搬移／驗證工具：`tools/`（用法見 `tools/README.md`）
 
-## 基本點播（basic.json，19 站）
+## 基本點播（basic.json，22 站）
 
-App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直連）＋ 7 個本機爬蟲站
-（`basic_refs/js/`）。`basic.json` 不含全域 `spider`，本機爬蟲全部是零外部依賴的獨立 JS。
+App 預設來源（GitHub Pages `basic.json`）。13 個採集站（JSON/XML 直連；`暴風` 與 `bfzy_json`
+同為 `bfzyapi.com`，僅差 `?ac=list` 參數與 `changeable:1`）、7 個零外部依賴本機爬蟲站
+（`basic_refs/js/`）、1 個 drpy2 引擎站（`drpy_js_量子资源`）、1 個 per-site JAR 站
+（`csp_Ikanbot`）。全域 `spider`＝`./reference_file/jar/spider.jar`（MD5 57c11a47…，
+2026-12-01 補上）：drpy2 引擎站的 QuickJS context 由它注入 `pd/pdfa/pdfh/pdfl`
+（模組體評估時即引用，缺 jar 會回空首頁）；7 個零依賴 JS 站不引用這些變數，
+有 jar 只是多一層 host 能力。
 
 | 站台 (key) | 名稱 | 類型 | 爬蟲／API | 來源出處 | 加入 (commit) | 狀態 |
 |---|---|---|---|---|---|---|
@@ -34,6 +39,9 @@ App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直
 | bfzy_json | 暴风采集(JSON) | 1 | `bfzyapi.com` | 採集站 | 2026-11-26 (3dc6118) | 正常 |
 | baidu_json | 百度采集(JSON) | 1 | `api.apibdzy.com` | 採集站 | 2026-11-26 (3dc6118) | 正常 |
 | cjff_json | 非凡采集(JSON) | 1 | `cj.ffzyapi.com` | 採集站 | 2026-11-26 (3dc6118) | 正常 |
+| 暴風 | 暴風(JSON) | 1 | `bfzyapi.com/...?ac=list` | 使用者 mix.json；與 `bfzy_json` 同域名，差異在 `?ac=list` 與 `changeable:1` | 2026-12-01 (本輪) | 正常。49 分類；搜尋矩陣 9 組皆相關；m3u8 直放 1280×720 3 秒解碼通過 |
+| drpy_js_量子资源 | 量子资源(JS) | 3 | `./reference_file/lib/drpy2.min.js`＋ext `./site_file/yingshiliangziziyuanjs/js/量子资源.js` | 使用者 mix.json；host `cj.lzcaiji.com`（與 lzi_json 的 `cj.lziapi.com` 為不同站）；drpy2 引擎，**依賴全域 `spider` jar 注入 `pdfh/pdfa/pd`** | 2026-12-01 (本輪) | 正常。8 分類／59 集；lzm3u8 經 WebView 嗅探取得簽名 m3u8＋UA/Referer header；1280×720 3 秒解碼通過 |
+| csp_Ikanbot | Ikanbot • APP | 3 | `csp_Ikanbot`（XYQ.jar 內建）＋ext `https://v.aikanbot.com` | 使用者 mix.json；per-site jar `./reference_file/jar/XYQ.jar`（MD5 705ba6e2…） | 2026-12-01 (本輪) | 正常。4 tabs（電影/劇集/榜單/片單）；搜尋矩陣 9 組皆相關；線路依作品不同（lz/xl/gs/js…），lz 線路 1920×1080 3 秒解碼通過 |
 
 `base.json` 是 `basic.json` 的 JAR 版對照檔（同樣 19 站：12 採集＋6 APP 站走全域 JAR
 `./reference_file/jar/spider.jar` 內的 csp_* 爬蟲、ikun 為 JSON 直連），用作移植 A/B 驗證。
@@ -49,8 +57,9 @@ App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直
 | `temp.json` | 54 | `site_file/` 4 站（shanleimp4、wangpanalistjs、cilixin6v、bilibili）＋ `reference_file/lib/drpy2.min.qist_tvbox.js` 8 站（360影视／奇珍异兽／优酷／看了么／哔哩影视／新闪雷／闪雷_2／cupfox）＋ 1 遠端 gitlab drpy2；其餘 App 內建 csp_* | 第二輪篩選（能取得可播放連結即搬） |
 | `temp18.json` | 5 | `site_file/zhibo`（lf_live）＋ `drpy2.min.qist_tvbox.js` 2 站（ss直播／Missav）＋ 2 遠端（vnzyz／jingpinx） | 第二輪 18+ 站 |
 
-全域 JAR：除 `basic.json`（僅 sites、無 spider）外，其餘配置皆使用
-`./reference_file/jar/spider.jar`（MD5 57c11a47…）。
+全域 JAR：所有配置（含 `basic.json`）皆使用 `./reference_file/jar/spider.jar`
+（MD5 57c11a47…）。`basic.json` 的 `spider` 欄位於 2026-12-01 補上：drpy2 引擎站
+（以及需要 host 注入的 JS 站）依賴它注入 `pd/pdfa/pdfh/pdfl`。
 
 `site_file/` 共 63 個站台目錄：11 個被上述配置引用，其餘 52 個為資源池（暫未被引用，
 保留備用；不在 `basic_refs/` 清理範圍）。
@@ -66,6 +75,7 @@ App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直
 | 2026-12-01 | basic.json 19 站實機全量測試（15 通過）；jszy 加瀏覽器 UA 修正 | 全部 19 站 | 報告：`basic_refs/TEST_PLAN.md`、`TEST_REPORT.md` | 473e5da |
 | 2026-12-01 | 河马三線路備援；咕噜 2.1.9 版本門檻修復；建立 UNFIXED.md（王子／jszy／索尼／好看未修復） | 河马、咕噜 | — | dfedc95 |
 | 2026-12-01 | 建立本登記簿與加入站台流程文件 | 文件 | — | 本檔建立之提交 |
+| 2026-12-01 | 新增 3 站：暴風／drpy_js_量子资源／csp_Ikanbot（19→22 站）；`basic.json` 補全域 `spider` 欄位（spider.jar）；文件 `TV/`→`android_app/` 路徑修正 | 暴風、drpy_js_量子资源、csp_Ikanbot | mix.json → basic.json；量子規則檔 `site_file/yingshiliangziziyuanjs/js/量子资源.js` 原地引用（未複製）；XYQ.jar 已在 `reference_file/jar/` | 本輪提交 |
 
 ## 目錄規則
 

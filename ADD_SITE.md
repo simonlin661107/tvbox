@@ -9,7 +9,7 @@
 1. 本儲存庫 `git pull` 後，確認 `git config core.hooksPath` 為 `.githooks`；
    未設定則執行 `git config core.hooksPath .githooks`（之後 `git push` 才會自動鏡像 site_online）。
 2. 裝置（Android TV 或手機）已安裝 `com.fongmi.android.tv` 除錯版（含 `/spider` debug 端點，
-   見 `tools/README.md` 對 `TV/app/.../server/process/` 的說明）。
+   見 `tools/README.md` 對 `android_app/app/.../server/process/` 的說明）。
 3. 在 `site_online/` 目錄啟動本機 HTTP 伺服器：`python3 -m http.server 8765 --bind 127.0.0.1`。
 4. ADB：
    ```sh
@@ -37,28 +37,32 @@
 
 1. `site_online/` 現有配置與 `site_file/`、`reference_file/`（可能已有同名爬蟲，直接搬移即可）。
 2. `site_sources/`（qist_tvbox、OK、liuhtt_gaotvbox、2hacc_TVBox 四個上游鏡像）。
-3. `TV_Box_Sources/`（本倉庫匯入的上游來源）。
+3. `TV_Box_Sources/`（本倉庫匯入的上游來源；2026-12 起已移出儲存庫根目錄，需要時查 git 歷史）。
 4. GitHub 上 tvbox 相關資料（`tools/sg.py` 可透過 Sourcegraph 搜原始檔；`tools/fill_missing.py` 有補檔流程）。
 5. 原站／原始 APP：使用者提供 JAR 時放入 `reference_file/jar/` 並記錄 MD5。
 
 ## 3. 寫／移植爬蟲
 
 - 優先獨立 JS：`basic_refs/js/<name>.js`（ES module、零外部 JS 庫／JAR 依賴；
-  對照 `gulu.js`、`hema.js`、`ikun.js` 的既有寫法；Type-3 爬蟲契約見 `TV/docs/SPIDER.md`）。
+  對照 `gulu.js`、`hema.js`、`ikun.js` 的既有寫法；Type-3 爬蟲契約見 `android_app/docs/SPIDER.md`）。
 - 由 JAR 移植時，以 `reference_file/jar/` 內的 JAR 逐站對照移植
   （先例：`spider.qist_tvbox.jar` → gulu/appget/qimao/hema/weiguan/haokan，commit 7192d2f）。
 - 採集站（MacCMS JSON/XML）免爬蟲：直接登記 API URL；需要特殊 UA 等時加 `header`。
 
 ## 4. 登記 basic.json
 
-欄位慣例（對照現行 19 站）：
+欄位慣例（對照現行 22 站）：
 
 - `key` 唯一（App 站台識別）；`name` 顯示名。
 - `type`：0=XML 採集、1=JSON 採集、3=JS 爬蟲。
 - `api`：本機爬蟲用相對路徑 `./basic_refs/js/<name>.js`；採集站用 http(s) URL。
 - `searchable`／`quickSearch`：**以實測為準**——伺服器端不支援搜尋就設 0（先例：索尼、好看短剧）。
 - 必要時：`header`（UA 等，先例 jszy）、`ext`（APP 站參數，先例 王子）、
-  `genre`（如 `shortdrama`）、`changeable`／`filterable`。
+  `genre`（如 `shortdrama`）、`changeable`／`filterable`、
+  `jar`（per-site JAR，先例 csp_Ikanbot → `./reference_file/jar/XYQ.jar`；僅對該站生效）。
+- drpy2 型引擎站（`api` 指向 `reference_file/lib/drpy2*.js`）需要配置有全域 `spider`
+  欄位（先例 `./reference_file/jar/spider.jar`，MD5 57c11a47…），否則該站 QuickJS
+  模組評估失敗回空首頁；原因見 `basic_refs/UNFIXED.md` 註記。
 - 修改後跑 `python3 tools/check_refs.py .. <所有配置>`，確認 `./` 引用都存在（輸出 `bad 0`）。
 
 ## 5. 實機載入與功能驗證（六項都要過）

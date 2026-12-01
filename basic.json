@@ -191,10 +191,41 @@
       "quickSearch": 1,
       "changeable": 0,
       "filterable": 0
+    },
+    {
+      "key": "暴風",
+      "name": "暴風(JSON)",
+      "type": 1,
+      "api": "https://bfzyapi.com/api.php/provide/vod/?ac=list",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_量子资源",
+      "name": "量子资源(JS)",
+      "type": 3,
+      "api": "./reference_file/lib/drpy2.min.js",
+      "ext": "./site_file/yingshiliangziziyuanjs/js/量子资源.js",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "csp_Ikanbot",
+      "name": "Ikanbot • APP",
+      "type": 3,
+      "api": "csp_Ikanbot",
+      "ext": "https://v.aikanbot.com",
+      "jar": "./reference_file/jar/XYQ.jar;md5;705ba6e23c4384c37a11dd904727520b",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
     }
   ],
   "lives": [],
   "parses": [],
   "flags": [],
-  "rules": []
+  "rules": [],
+  "spider": "./reference_file/jar/spider.jar;md5;57c11a47cbedc6ff3cd1eea22dad3a86"
 }

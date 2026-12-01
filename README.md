@@ -10,9 +10,9 @@
 https://simonlin661107.github.io/tvbox/basic.json
 ```
 
-`basic.json` 包含 19 站：`ikun资源` 專屬 Type-3 JS、十個 Type-1 JSON、兩個 Type-0 XML，以及六個由同一 JAR 移植之 Type-3 JS 站點。採集站點維持 `base.json` 的協定與搜尋開關；索尼、好看短劇原本關閉搜尋，沒有擅自啟用。
+`basic.json` 包含 22 站：`ikun资源` 專屬 Type-3 JS、十一個 Type-1 JSON 與兩個 Type-0 XML 採集站（其中 `暴風` 與 `bfzy_json` 同為 `bfzyapi.com`，差異在 `?ac=list` 與 `changeable:1`）、六個由同一 JAR 移植之 Type-3 JS 站點，以及 2026-12-01 新增的 `drpy_js_量子资源`（drpy2 引擎，host `cj.lzcaiji.com`，與 lzi_json 的 `cj.lziapi.com` 為不同站）與 `csp_Ikanbot`（per-site `reference_file/jar/XYQ.jar`，`v.aikanbot.com`）。採集站點維持 `base.json` 的協定與搜尋開關；索尼、好看短劇原本關閉搜尋，沒有擅自啟用。
 
-ikun 相對引用 `./basic_refs/js/ikun.js`，直接存取 `https://www.ikunzy.com/api.php/provide/vod/`，使用 App 內建同步 `req`，不依賴外部 JS library 或 JAR。咕嚕、王子、七貓、河馬、圍觀、好看則各自引用 `./basic_refs/js/` 下的獨立 ES module（`gulu.js`、`appget.js`、`qimao.js`、`hema.js`、`weiguan.js`、`haokan.js`），由 `spider.qist_tvbox.jar`（MD5：`22f033e29be68cd8aac3280c364903f8`）逐站移植，零外部 JS library 或 JAR 依賴。設定不含全域 `spider`；未使用的 `basic_refs/jar/spider.jar` 與 `basic_refs/jar/` 的 JAR 副本已移除，原始 JAR 仍保留於 `reference_file/jar/` 供 `base.json`／`temp.json`／`mix.json` 引用。
+ikun 相對引用 `./basic_refs/js/ikun.js`，直接存取 `https://www.ikunzy.com/api.php/provide/vod/`，使用 App 內建同步 `req`，不依賴外部 JS library 或 JAR。咕嚕、王子、七貓、河馬、圍觀、好看則各自引用 `./basic_refs/js/` 下的獨立 ES module（`gulu.js`、`appget.js`、`qimao.js`、`hema.js`、`weiguan.js`、`haokan.js`），由 `spider.qist_tvbox.jar`（MD5：`22f033e29be68cd8aac3280c364903f8`）逐站移植，零外部 JS library 或 JAR 依賴。`drpy_js_量子资源` 引用 drpy2 引擎 `./reference_file/lib/drpy2.min.js`＋規則檔 `./site_file/yingshiliangziziyuanjs/js/量子资源.js`；`csp_Ikanbot` 用 per-site `./reference_file/jar/XYQ.jar`（MD5：`705ba6e23c4384c37a11dd904727520b`）。設定現含全域 `spider` 欄位（`./reference_file/jar/spider.jar`，MD5：`57c11a47cbedc6ff3cd1eea22dad3a86`，2026-12-01 補上）：drpy2 引擎站的 `pdfh`／`pdfa`／`pd` 等 QuickJS 全域變數由該 jar 在建 context 時注入（缺它 drpy2 站會回空首頁）；7 個零外部依賴 JS 站引用到它只是多一層 host 能力、行為不變。未使用的 `basic_refs/jar/spider.jar` 與 `basic_refs/jar/` 的 JAR 副本已移除，原始 JAR 仍保留於 `reference_file/jar/` 供 `base.json`／`temp.json`／`mix.json` 引用。
 
 爬蟲提供分類選單、首頁影片、分類分頁、中文搜尋、詳情／集數與播放結果。分類使用預設 API（`ac=detail` 不回傳分類），其他影片查詢使用 `ac=detail`；媒體 URL 直放，非媒體網址交由 App 嗅探，不保證一定可解析。
 
