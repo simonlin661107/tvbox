@@ -6,10 +6,10 @@
 * @Software : Samples
 * @Desc     :
 */
-import {_, load} from '../../../reference_file/lib/cat.js';
-import {VodDetail, VodShort} from "../../../reference_file/lib/vod.js"
-import * as Utils from "../../../reference_file/lib/utils.js";
-import {Spider} from "../../../reference_file/js/spider.js";
+import {_, load} from '../lib/cat.js';
+import {VodDetail, VodShort} from "../lib/vod.js"
+import * as Utils from "../lib/utils.js";
+import {Spider} from "./spider.js";
 
 class JableTVSpider extends Spider {
     constructor() {
@@ -185,7 +185,8 @@ class JableTVSpider extends Spider {
                 // }
                 let url = $(element).find("a").attr("href");
                 vodShort.vod_id = url.split("/")[4];
-                vodShort.vod_name = url.split("/")[4];
+                let title = $(element).find("h6.title a").text().replace(/\s+/g, " ").trim();
+                vodShort.vod_name = title || url.split("/")[4];
                 let remarks_list = $($(element).find("[class=\"sub-title\"]")).text().split("\n")
                 if (remarks_list.length > 1) {
                     vodShort.vod_remarks = remarks_list[1].replaceAll(" ", "").replaceAll("\t", "")
@@ -213,7 +214,7 @@ class JableTVSpider extends Spider {
         //     vodDetail.vod_pic = vod_pic
         // }
         vodDetail.vod_year = $($("[class=\"inactive-color\"]")).text()
-        let episodeName = $($("[class=\"header-right d-none d-md-block\"] > h6")).text().replaceAll("\n", "").replaceAll("●", "")
+        let episodeName = $($("[class=\"header-right d-none d-md-block\"] > h6")).text().replace(/\s+/g, " ").replace(/●/g, "").trim()
         let vodItems = []
         let episodeUrl = Utils.getStrByRegex(/var hlsUrl = '(.*?)';/, $.html())
         vodItems.push(episodeName + "$" + episodeUrl)
@@ -260,10 +261,87 @@ class JableTVSpider extends Spider {
         }
     }
 
+    async parseVodShortListFromDocBySearch($) {
+        let vod_list = []
+        let seen = {}
+        for (const element of $("div.video-img-box")) {
+            let url = $(element).find("a").attr("href") || ""
+            if (url.indexOf("/videos/") === -1) continue
+            let id = url.split("/")[4]
+            if (!id || seen[id]) continue
+            seen[id] = 1
+            let title = $(element).find("h6.title a").text().replace(/\s+/g, " ").trim()
+            let pic = $(element).find("img").attr("data-src")
+            let remarks = $(element).find("span.label").text().replace(/\s+/g, " ").trim()
+            if (!remarks) remarks = $(element).find("[class=\"sub-title\"]").text().replace(/\s+/g, " ").trim()
+            let vodShort = new VodShort()
+            vodShort.vod_id = id
+            vodShort.vod_name = title || id
+            vodShort.vod_pic = pic
+            vodShort.vod_remarks = remarks || "Jable"
+            vod_list.push(vodShort)
+        }
+        return vod_list
+    }
+
     async setSearch(wd, quick) {
-        let searchUrl = this.siteUrl + `/search/${wd}/`
-        let $ = await this.getHtml(searchUrl)
-        this.vodList = await this.parseVodShortListFromDocByCategory($)
+        let tries = []
+        let seenTry = {}
+        function addTry(word) {
+            word = (word || "").replace(/\s+/g, " ").trim()
+            if (!word || seenTry[word]) return
+            seenTry[word] = 1
+            tries.push(word)
+        }
+        function addChineseSlices(word) {
+            word = (word || "").replace(/\s+/g, "")
+            let segs = word.match(/[㐀-鿿]{4,}/g) || []
+            for (let i = 0; i < segs.length; i++) {
+                let seg = segs[i]
+                addTry(seg.slice(0, 3))
+                addTry(seg.slice(-3))
+                for (let j = 0; j + 3 <= seg.length; j++) {
+                    addTry(seg.slice(j, j + 3))
+                }
+            }
+        }
+        let key = (wd || "").trim()
+        addTry(key)
+        let noSpace = key.replace(/\s+/g, "")
+        if (noSpace !== key) addTry(noSpace)
+        let codeMatch = key.match(/[A-Za-z]{2,10}[-_\s]?\d{2,6}/)
+        if (codeMatch) {
+            let code = codeMatch[0].toUpperCase().replace(/[_\s]+/g, "-")
+            addTry(code)
+            addTry(code.replace(/-/g, " "))
+            addTry(code.replace(/-/g, ""))
+        }
+        let firstPart = key.split(/[。.!！?？]/)[0].trim()
+        if (firstPart && firstPart !== key) addTry(firstPart)
+        let actorMatch = key.match(/[㐀-鿿]{2,6}$/)
+        if (actorMatch) addTry(actorMatch[0])
+        addChineseSlices(key)
+        addChineseSlices(firstPart)
+        let finalList = []
+        let merged = {}
+        for (let i = 0; i < tries.length; i++) {
+            let $ = null
+            try {
+                $ = await this.getHtml(this.siteUrl + "/search/" + encodeURIComponent(tries[i]) + "/")
+            } catch (e) {
+                $ = null
+            }
+            if (!$) continue
+            let list = await this.parseVodShortListFromDocBySearch($)
+            for (let j = 0; j < list.length; j++) {
+                if (!merged[list[j].vod_id]) {
+                    merged[list[j].vod_id] = 1
+                    finalList.push(list[j])
+                }
+            }
+            if (finalList.length > 0 && i > 0) break
+        }
+        this.vodList = finalList
     }
 }
 
