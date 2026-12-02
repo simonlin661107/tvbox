@@ -23,7 +23,8 @@
    - `do=category&key=<站台>&tid=<分類>&pg=<頁>`：分類影片清單
    - `do=search&key=<站台>&wd=<關鍵字>&quick=1`：搜尋
    - `do=detail&key=<站台>&id=<vod_id>`：詳細／集數
-   - `do=play&key=<站台>&flag=<播放源>&id=<vod_id>`：播放 URL
+   - `do=play&key=<站台>&flag=<播放源>&id=<集數 URL>`：取得爬蟲播放結果（不是 vod_id；flag 取詳情的線路名）
+   - `do=parse&key=<站台>&flag=<播放源>&id=<集數 URL>&timeout=30`：依播放器相同邏輯執行 ParseJob／WebView 嗅探，回傳解析後 URL 與 headers；`do=play` 成功不代表媒體可播放
    回應格式 `{"ok":true/false,"result":...,"ms":N}`。
 
 ## 1. 查登記簿，避免重複處理

@@ -10,9 +10,11 @@
 https://simonlin661107.github.io/tvbox/basic.json
 ```
 
-`basic.json` 包含 23 站（2026-12-02）：`量子` 同源整合至既有 `lzi_json` 並保留 25 分類白名單；新增靈虎 per-site JAR，`荐片`／`荐片_2` 同源整合為單一 `basic_refs/js/jianpian.js`，提供七分類、短劇與篩選，失效 CDN 線路移至後方。多語言搜尋、裝置播放與限制見 [本輪驗證](basic_refs/DEC02_ADDED_SITES.md)，搜尋精準度及上游 CDN 問題見 `UNFIXED.md`。以下為原有 21 站組成：`ikun资源` 專屬 Type-3 JS、十個 Type-1 JSON 與兩個 Type-0 XML 採集站（`暴風`＝`bfzyapi.com`，2026-12-02 合併自 `bfzy_json`／暴风采集——同域名且實測 `?ac=list`≡預設、功能完全等價，故只留一站）、六個由同一 JAR 移植之 Type-3 JS 站點，以及 2026-12-01 新增的 `drpy_js_量子资源`（drpy2 引擎，host `cj.lzcaiji.com`，與 lzi_json 的 `cj.lziapi.com` 為不同站）與 `csp_Ikanbot`（per-site `basic_refs/jar/XYQ.jar`，`v.aikanbot.com`）。採集站點維持 `base.json` 的協定與搜尋開關；索尼、好看短劇原本關閉搜尋，沒有擅自啟用。
+`basic.json` 現含 **33 站**（2026-12-02）：本次從 mix.json 搬入 567、人人、360影视、廣播迷、博看、兔小貝、虎牙、快看、廠長與天涯十站；博看優先改寫為獨立 `bookan.js`，其他未能完成獨立移植者沿用既有引擎／JAR。mix.json 同步移除十站的 11 個條目（含博看兩版），最終 144 條目。驗證結果與限制見 [十站報告](basic_refs/DEC02B_ADDED_SITES.md)：360 播放未通過、兔小貝裝置逾時、部分音訊裝置實播待確認，不代表全功能全站通過。
 
-ikun 相對引用 `./basic_refs/js/ikun.js`，直接存取 `https://www.ikunzy.com/api.php/provide/vod/`，使用 App 內建同步 `req`，不依賴外部 JS library 或 JAR。咕嚕、王子、七貓、河馬、圍觀、好看則各自引用 `./basic_refs/js/` 下的獨立 ES module（`gulu.js`、`appget.js`、`qimao.js`、`hema.js`、`weiguan.js`、`haokan.js`），由 `spider.qist_tvbox.jar`（MD5：`22f033e29be68cd8aac3280c364903f8`）逐站移植，零外部 JS library 或 JAR 依賴。`drpy_js_量子资源` 引用 drpy2 引擎 `./basic_refs/lib/drpy2.min.js`＋規則檔 `./basic_refs/lib/量子资源.js`（drpy2 的 import 閉包 `cheerio.min.js`／`crypto-js.js`／`jsencrypt.js`／`gbk.js`／`js/模板.js` 亦一併複製於 `basic_refs/`）；`csp_Ikanbot` 用 per-site `./basic_refs/jar/XYQ.jar`（MD5：`705ba6e23c4384c37a11dd904727520b`）、`灵虎` 用 `./basic_refs/jar/linghu.jar`（MD5：`d2ea80e962c55269b7f4af26cefc3afc`）。設定現含全域 `spider` 欄位（`./basic_refs/jar/spider.jar`，MD5：`57c11a47cbedc6ff3cd1eea22dad3a86`）：drpy2 引擎站的 `pdfh`／`pdfa`／`pd` 等 QuickJS 全域變數由該 jar 在建 context 時注入（缺它 drpy2 站會回空首頁）；7 個零外部依賴 JS 站引用到它只是多一層 host 能力、行為不變。`basic_refs/` 內的引擎／JAR／規則檔皆為 `reference_file/`／`site_file/` 原檔的逐位副本（MD5 相同，`check_refs.py` bad 0），原檔保留供 `base.json`／`temp.json`／`mix.json` 引用。
+以下為前一批 23 站歷史：`量子` 同源整合至既有 `lzi_json` 並保留 25 分類白名單；新增靈虎 per-site JAR，`荐片`／`荐片_2` 同源整合為單一 `basic_refs/js/jianpian.js`，提供七分類、短劇與篩選，失效 CDN 線路移至後方。多語言搜尋、裝置播放與限制見 [本輪驗證](basic_refs/DEC02_ADDED_SITES.md)，搜尋精準度及上游 CDN 問題見 `UNFIXED.md`。以下為原有 21 站組成：`ikun资源` 專屬 Type-3 JS、十個 Type-1 JSON 與兩個 Type-0 XML 採集站（`暴風`＝`bfzyapi.com`，2026-12-02 合併自 `bfzy_json`／暴风采集——同域名且實測 `?ac=list`≡預設、功能完全等價，故只留一站）、六個由同一 JAR 移植之 Type-3 JS 站點，以及 2026-12-01 新增的 `drpy_js_量子资源`（drpy2 引擎，host `cj.lzcaiji.com`，與 lzi_json 的 `cj.lziapi.com` 為不同站）與 `csp_Ikanbot`（per-site `basic_refs/jar/XYQ.jar`，`v.aikanbot.com`）。採集站點維持 `base.json` 的協定與搜尋開關；索尼、好看短劇原本關閉搜尋，沒有擅自啟用。
+
+ikun 相對引用 `./basic_refs/js/ikun.js`，直接存取 `https://www.ikunzy.com/api.php/provide/vod/`，使用 App 內建同步 `req`，不依賴外部 JS library 或 JAR。咕嚕、王子、七貓、河馬、圍觀、好看則各自引用 `./basic_refs/js/` 下的獨立 ES module（`gulu.js`、`appget.js`、`qimao.js`、`hema.js`、`weiguan.js`、`haokan.js`），由 `spider.qist_tvbox.jar`（MD5：`22f033e29be68cd8aac3280c364903f8`）逐站移植，零外部 JS library 或 JAR 依賴。`drpy_js_量子资源` 引用 drpy2 引擎 `./basic_refs/lib/drpy2.min.js`＋規則檔 `./basic_refs/lib/量子资源.js`（drpy2 的 import 閉包 `cheerio.min.js`／`crypto-js.js`／`jsencrypt.js`／`gbk.js`／`js/模板.js` 亦一併複製於 `basic_refs/`）；`csp_Ikanbot` 用 per-site `./basic_refs/jar/XYQ.jar`（MD5：`705ba6e23c4384c37a11dd904727520b`）、`灵虎` 用 `./basic_refs/jar/linghu.jar`（MD5：`d2ea80e962c55269b7f4af26cefc3afc`）。設定現含全域 `spider` 欄位（`./basic_refs/jar/spider.jar`，MD5：`57c11a47cbedc6ff3cd1eea22dad3a86`）：drpy2 引擎站的 `pdfh`／`pdfa`／`pd` 等 QuickJS 全域變數由該 jar 在建 context 時注入（缺它 drpy2 站會回空首頁）；7 個零外部依賴 JS 站引用到它只是多一層 host 能力、行為不變。沿用的引擎／JAR／規則檔複製自 `reference_file/`／`site_file/`；虎牙專屬 JS 的四行 import 改為本機相對引用並帶入依賴，博看 `bookan.js` 則為新寫零外部依賴爬蟲，不能一概稱為逐位副本。仍被其他配置引用的原檔保留；七個已無任何配置引用的站台目錄已清除。兩配置 `check_refs.py` 合計 bad 0。
 
 爬蟲提供分類選單、首頁影片、分類分頁、中文搜尋、詳情／集數與播放結果。分類使用預設 API（`ac=detail` 不回傳分類），其他影片查詢使用 `ac=detail`；媒體 URL 直放，非媒體網址交由 App 嗅探，不保證一定可解析。
 
@@ -56,7 +58,7 @@ python3 -I android_app/tests/multisite-device.py --live
 git config --local core.hooksPath .githooks
 ```
 
-之後照常提交與推送主專案：
+之後在主專案 `main` 照常提交與推送；已設定追蹤 `origin/main` 與 `.githooks`，不需要額外操作 tvbox 儲存庫。本機 `web/.env` 與根目錄 `history_prompt.txt` 不納入版本控制，其他新增檔案仍須避免填入登入 Cookie、票證或真實密碼。新主機仍需先啟用上面的 hook：
 
 ```sh
 git add -A

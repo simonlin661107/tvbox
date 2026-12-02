@@ -246,6 +246,118 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
+    },
+    {
+      "key": "drpy_js_567电影院",
+      "name": "567电影院(JS)",
+      "type": 3,
+      "api": "./basic_refs/lib/drpy2.min.js",
+      "ext": "./basic_refs/lib/567电影院.js",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "drpy_js_人人影视",
+      "name": "人人影视(JS)",
+      "type": 3,
+      "api": "./basic_refs/lib/drpy2.min.js",
+      "ext": "./basic_refs/lib/人人影视.js",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "drpy_js_360影视",
+      "name": "360影视(JS)",
+      "type": 3,
+      "api": "./basic_refs/lib/drpy2.min.qist_tvbox.js",
+      "ext": "./basic_refs/lib/360影视.js",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "drpy_js_广播迷FM",
+      "name": "广播迷FM(JS)",
+      "type": 3,
+      "api": "./basic_refs/lib/drpy2.min.js",
+      "ext": "./basic_refs/lib/广播迷FM.js",
+      "changeable": 0,
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "博看听书",
+      "name": "博看听书(JS)",
+      "type": 3,
+      "api": "./basic_refs/js/bookan.js",
+      "timeout": 30,
+      "style": {
+        "type": "list"
+      },
+      "changeable": 0,
+      "searchable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "drpy_js_兔小贝",
+      "name": "兔小贝(JS)",
+      "type": 3,
+      "api": "./basic_refs/lib/drpy2.min.js",
+      "ext": "./basic_refs/lib/兔小贝.js",
+      "style": {
+        "type": "rect",
+        "ratio": 1.597
+      },
+      "changeable": 0,
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "huya",
+      "name": "虎牙直播(JS)",
+      "type": 3,
+      "api": "./basic_refs/js/huya.js",
+      "timeout": 30,
+      "ext": {
+        "box": "TVBox"
+      },
+      "playerType": 0,
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "drpy_js_快看",
+      "name": "快看(JS)",
+      "type": 3,
+      "api": "./basic_refs/lib/drpy2.min.js",
+      "ext": "./basic_refs/lib/快看.js",
+      "searchable": 0,
+      "quickSearch": 0
+    },
+    {
+      "key": "厂长影视",
+      "name": "厂长 • 影视",
+      "type": 3,
+      "api": "csp_Czsapp",
+      "ext": "https://cz01.vip",
+      "jar": "./basic_refs/jar/spider.qist_tvbox.jar;md5;22f033e29be68cd8aac3280c364903f8",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1
+    },
+    {
+      "key": "天涯采集",
+      "name": "影视 • 天涯",
+      "type": 1,
+      "api": "http://tyyszy.com/api.php/provide/vod",
+      "style": {
+        "type": "rect",
+        "ratio": 1.33
+      },
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "changeable": 1,
+      "playerType": 2
     }
   ],
   "lives": [],
