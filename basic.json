@@ -202,8 +202,8 @@
       "key": "drpy_js_量子资源",
       "name": "量子资源(JS)",
       "type": 3,
-      "api": "./reference_file/lib/drpy2.min.js",
-      "ext": "./site_file/yingshiliangziziyuanjs/js/量子资源.js",
+      "api": "./basic_refs/lib/drpy2.min.js",
+      "ext": "./basic_refs/lib/量子资源.js",
       "searchable": 1,
       "quickSearch": 1
     },
@@ -213,7 +213,7 @@
       "type": 3,
       "api": "csp_Ikanbot",
       "ext": "https://v.aikanbot.com",
-      "jar": "./reference_file/jar/XYQ.jar;md5;705ba6e23c4384c37a11dd904727520b",
+      "jar": "./basic_refs/jar/XYQ.jar;md5;705ba6e23c4384c37a11dd904727520b",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -231,7 +231,7 @@
         "deviceId": "",
         "version": ""
       },
-      "jar": "./site_file/linghuapp/xiaosa/spider.jar;md5;d2ea80e962c55269b7f4af26cefc3afc",
+      "jar": "./basic_refs/jar/linghu.jar;md5;d2ea80e962c55269b7f4af26cefc3afc",
       "searchable": 1,
       "quickSearch": 1
     },
@@ -252,5 +252,5 @@
   "parses": [],
   "flags": [],
   "rules": [],
-  "spider": "./reference_file/jar/spider.jar;md5;57c11a47cbedc6ff3cd1eea22dad3a86"
+  "spider": "./basic_refs/jar/spider.jar;md5;57c11a47cbedc6ff3cd1eea22dad3a86"
 }

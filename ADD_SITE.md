@@ -43,11 +43,18 @@
 
 ## 3. 寫／移植爬蟲
 
-- 優先獨立 JS：`basic_refs/js/<name>.js`（ES module、零外部 JS 庫／JAR 依賴；
-  對照 `gulu.js`、`hema.js`、`ikun.js` 的既有寫法；Type-3 爬蟲契約見 `android_app/docs/SPIDER.md`）。
-- 由 JAR 移植時，以 `reference_file/jar/` 內的 JAR 逐站對照移植
-  （先例：`spider.qist_tvbox.jar` → gulu/appget/qimao/hema/weiguan/haokan，commit 7192d2f）。
-- 採集站（MacCMS JSON/XML）免爬蟲：直接登記 API URL；需要特殊 UA 等時加 `header`。
+依序取捨——**先嘗試寫專屬獨立爬蟲；做不到才沿用現有爬蟲**：
+
+1. **優先：專屬獨立爬蟲** `basic_refs/js/<name>.js`（ES module、零外部 JS 庫／JAR 依賴；
+   對照 `gulu.js`、`hema.js`、`ikun.js` 的既有寫法；Type-3 爬蟲契約見 `android_app/docs/SPIDER.md`）。
+2. **做不到才沿用現有爬蟲**：站方只提供 JAR 時，以 `reference_file/jar/` 內的 JAR 為藍本
+   逐站移植成獨立 JS（先例：`spider.qist_tvbox.jar` → gulu/appget/qimao/hema/weiguan/haokan，
+   commit 7192d2f）；移植不成或直接沿用 drpy2 引擎／csp_＋per-site JAR 亦可。
+3. **自足規則（新寫或沿用皆然）**：`basic.json` 引用的爬蟲與其相關檔案（import 兄弟檔、
+   JAR、規則檔）一律**複製一份**至 `site_online/basic_refs/` 對應子目錄，並以相對路徑
+   `./basic_refs/...` 引用；不得指向 `reference_file/` 或 `site_file/`（原檔保留在來源目錄，
+   供 `base.json`／`mix.json` 等其他配置引用）。放法與欄位語法見 §4。
+4. 採集站（MacCMS JSON/XML）免爬蟲：直接登記 API URL；需要特殊 UA 等時加 `header`。
 
 ## 4. 登記 basic.json
 
@@ -55,15 +62,21 @@
 
 - `key` 唯一（App 站台識別）；`name` 顯示名。
 - `type`：0=XML 採集、1=JSON 採集、3=JS 爬蟲。
-- `api`：本機爬蟲用相對路徑 `./basic_refs/js/<name>.js`；採集站用 http(s) URL。
+- `api`：本機爬蟲用相對路徑——獨立 JS 用 `./basic_refs/js/<name>.js`、
+  drpy2 引擎站用 `./basic_refs/lib/drpy2*.js`；採集站用 http(s) URL。
 - `searchable`／`quickSearch`：**以實測為準**——伺服器端不支援搜尋就設 0（先例：索尼、好看短剧）。
 - 必要時：`header`（UA 等，先例 jszy）、`ext`（APP 站參數，先例 王子）、
   `genre`（如 `shortdrama`）、`changeable`／`filterable`、
-  `jar`（per-site JAR，先例 csp_Ikanbot → `./reference_file/jar/XYQ.jar`；僅對該站生效）。
-- drpy2 型引擎站（`api` 指向 `reference_file/lib/drpy2*.js`）需要配置有全域 `spider`
-  欄位（先例 `./reference_file/jar/spider.jar`，MD5 57c11a47…），否則該站 QuickJS
-  模組評估失敗回空首頁；原因見 `basic_refs/UNFIXED.md` 註記。
-- 修改後跑 `python3 tools/check_refs.py .. <所有配置>`，確認 `./` 引用都存在（輸出 `bad 0`）。
+  `jar`（per-site JAR，先例 csp_Ikanbot → `./basic_refs/jar/XYQ.jar`、
+  灵虎 → `./basic_refs/jar/linghu.jar`；僅對該站生效）。
+- drpy2 型引擎站（`api` 指向 `./basic_refs/lib/drpy2*.js`＋ext 規則檔，
+  先例 drpy_js_量子资源 → `./basic_refs/lib/drpy2.min.js`＋`./basic_refs/lib/量子资源.js`）：
+  - drpy2 的 import 相關檔（`cheerio.min.js`、`crypto-js.js`、`jsencrypt.js`、`gbk.js`、
+    `../js/模板.js`）須一併放 `basic_refs/lib/`／`basic_refs/js/`（自足規則，§3）。
+  - 配置需有全域 `spider` 欄位 `./basic_refs/jar/spider.jar`（MD5 57c11a47…），
+    否則該站 QuickJS 模組評估失敗回空首頁；原因見 `basic_refs/UNFIXED.md` 註記。
+- 修改後自 repo root 跑 `python3 site_online/tools/check_refs.py site_online basic.json`，
+  確認 `./` 引用（含 drpy2 等 JS 的 import 閉包）都存在且 jar md5 正確（輸出 `bad 0`）。
 
 ## 5. 實機載入與功能驗證（六項都要過）
 
