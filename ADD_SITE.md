@@ -44,18 +44,25 @@
 
 ## 3. 寫／移植爬蟲
 
-依序取捨——**先嘗試寫專屬獨立爬蟲；做不到才沿用現有爬蟲**：
+依序取捨（三層優先序）——**能做到上層就不回退下層**：
+**① 站台專屬獨立 `.js` → ② 站台專屬 `.jar` → ③ 原始爬蟲檔案**：
 
-1. **優先：專屬獨立爬蟲** `basic_refs/js/<name>.js`（ES module、零外部 JS 庫／JAR 依賴；
-   對照 `gulu.js`、`hema.js`、`ikun.js` 的既有寫法；Type-3 爬蟲契約見 `android_app/docs/SPIDER.md`）。
-2. **做不到才沿用現有爬蟲**：站方只提供 JAR 時，以 `reference_file/jar/` 內的 JAR 為藍本
-   逐站移植成獨立 JS（先例：`spider.qist_tvbox.jar` → gulu/appget/qimao/hema/weiguan/haokan，
-   commit 7192d2f）；移植不成或直接沿用 drpy2 引擎／csp_＋per-site JAR 亦可。
-3. **自足規則（新寫或沿用皆然）**：`basic.json` 引用的爬蟲與其相關檔案（import 兄弟檔、
-   JAR、規則檔）一律**複製一份**至 `site_online/basic_refs/` 對應子目錄，並以相對路徑
+1. **首選：站台專屬獨立 `.js`** `basic_refs/js/<name>.js`（ES module、盡可能零外部 JS 庫／JAR 依賴；
+   對照 `gulu.js`、`hema.js`、`ikun.js`、`bookan.js` 的既有寫法；Type-3 爬蟲契約見 `android_app/docs/SPIDER.md`）。
+   能取得該站的 API 契約（直接 JSON／MacCMS／自研介面）就應寫成獨立 .js；哪怕來源只有 JAR，
+   也先試移植成獨立 .js（先例：`spider.qist_tvbox.jar` → gulu/appget/qimao/hema/weiguan/haokan，commit 7192d2f）。
+2. **次選：站台專屬 `.jar`**（該站有專屬 JAR、又移植不成獨立 .js 時）：把該站的 JAR 複製到
+   `basic_refs/jar/` 並以 per-site `jar` 欄位引用（先例：`csp_Ikanbot`→`XYQ.jar`、
+   `灵虎`→`linghu.jar`、`厂长影视`→`spider.qist_tvbox.jar`）。**此層優先於「原始爬蟲檔案」**：
+   有站專屬 JAR 就不要退回通用 drpy2 引擎。
+3. **末選：原始爬蟲檔案**（前兩層都做不到才用）：沿用原站的原始爬蟲——drpy2 引擎＋per-site 規則檔，
+   或來源倉庫的原始 spider 檔——以 `basic_refs/lib/drpy2*.js`＋規則檔形式引用
+   （現況 7 站：drpy_js_量子资源／567电影院／人人影视／360影视／广播迷FM／兔小贝／快看）。
+4. **自足規則（三層皆然）**：`basic.json` 引用的爬蟲與其相關檔案（import 兄弟檔、JAR、規則檔）
+   一律**複製一份**至 `site_online/basic_refs/` 對應子目錄，並以相對路徑
    `./basic_refs/...` 引用；不得指向 `reference_file/` 或 `site_file/`（原檔保留在來源目錄，
    供 `base.json`／`mix.json` 等其他配置引用）。放法與欄位語法見 §4。
-4. 採集站（MacCMS JSON/XML）免爬蟲：直接登記 API URL；需要特殊 UA 等時加 `header`。
+5. 採集站（MacCMS JSON/XML）免爬蟲：直接登記 API URL；需要特殊 UA 等時加 `header`。
 
 ## 4. 登記 basic.json
 
