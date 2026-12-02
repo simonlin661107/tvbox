@@ -72,21 +72,30 @@ class JableTVSpider extends Spider {
 
     async setClasses() {
         let $ = await this.getHtml(this.siteUrl)
-        let navElements = $("[class=\"title-box\"]")
-        let defaultTypeIdElements = $("div.row")
-        for (const navElement of $(defaultTypeIdElements[0]).find("a")) {
-            let type_name = $(navElement).text()
-            let type_id = navElement.attribs.href
-            if (type_id.indexOf(this.siteUrl) > -1) {
-                this.classes.push(this.getTypeDic(type_name, type_id))
+        // ① 顶部導航中只保留兩個「影片清單」頁（最近更新、熱門）；
+        //    原先的 categories／models／tags 是索引頁（影片為 0），改為下列真實子分類。
+        let rows = $("div.row")
+        if (rows.length) {
+            for (const navElement of $(rows[0]).find("a")) {
+                let type_name = $(navElement).text()
+                let type_id = navElement.attribs.href || ""
+                if (type_id.indexOf("latest-updates") > -1 || type_id.indexOf("/hot") > -1) {
+                    this.classes.push(this.getTypeDic(type_name, type_id))
+                }
             }
         }
-        navElements = navElements.slice(1, 9)
-        defaultTypeIdElements = defaultTypeIdElements.slice(1, 9)
-        for (let i = 0; i < navElements.length; i++) {
-            let typeId = $(defaultTypeIdElements[i]).find("a")[0].attribs["href"]
-            this.classes.push(this.getTypeDic("标签", typeId));
-            break
+        // ② 抓取 /categories/ 索引頁，把其中每個真實子分類（影片清單）加入分類選單。
+        let cat$ = await this.getHtml(this.siteUrl + "/categories/")
+        let seen = {}
+        for (const element of cat$("a")) {
+            let href = element.attribs.href || ""
+            let m = href.match(/\/categories\/([a-z0-9-]+)\/?$/)
+            // 略過純數字 slug（/categories/2/ 等索引分頁），只保留真正的子分類
+            if (!m || /^\d+$/.test(m[1]) || seen[m[1]]) continue
+            seen[m[1]] = 1
+            let name = cat$(element).find("h4").text().trim()
+            if (_.isEmpty(name)) name = m[1]
+            this.classes.push(this.getTypeDic(name, this.siteUrl + "/categories/" + m[1]))
         }
     }
 
@@ -102,71 +111,39 @@ class JableTVSpider extends Spider {
     }
 
     async getFilter($, index, type_id, type_name) {
-        let extend_list = []
-        if (index < 4) {
-            let extend_dic = {"name": type_name, "key": "type", "value": []}
-            let type_seletc_list = ["div.img-box > a", "[class=\"horizontal-img-box ml-3 mb-3\"] > a", "", "sort"]
-            let type_id_select_list = ["div.absolute-center > h4", "div.detail"]
-            let default$ = await this.getHtml(type_id)
-            for (const element of default$(type_seletc_list[index])) {
-                let typeId = element.attribs["href"]
-                let typeName = $($(element).find(type_id_select_list[index])).text().replaceAll("\t", "").replaceAll("\n", '').replaceAll(" ", "");
-                extend_dic["value"].push({"n": typeName, "v": typeId})
-            }
-            if (extend_dic.value.length > 0) {
-                extend_list.push(extend_dic)
-                //排序
-                let sortDetail$ = await this.getHtml(extend_dic["value"][0]["v"])
-                let sort_extend_dic = await this.getSortFilter(sortDetail$)
-                if (sort_extend_dic.value.length > 0) {
-                    extend_list.push(sort_extend_dic)
-                }
+        // 每個分類頁自帶 sorting-nav（排序選項）；此處依該分類實際清單頁讀取。
+        let page$ = null
+        try {
+            if (type_id.indexOf("latest-updates") > -1) {
+                page$ = await this.getHtml(this.siteUrl + "/latest-updates/?mode=async&function=get_block&block_id=list_videos_latest_videos_list&sort_by=post_date&from=1&_=1709730132217")
             } else {
-                //排序
-                let sort_extend_dic = await this.getSortFilter(default$)
-                if (sort_extend_dic.value.length > 0) {
-                    extend_list.push(sort_extend_dic)
-                }
+                page$ = await this.getHtml(type_id + "/1/?mode=async&function=get_block&block_id=list_videos_common_videos_list&sort_by=video_viewed&_=" + new Date().getTime())
             }
-
-        } else {
-            let defaultTypeIdElements = $("div.row").slice(1, 9)
-            let navElements = $("[class=\"title-box\"]").slice(1, 9)
-            for (let i = 0; i < navElements.length; i++) {
-                let extend_dic = {"name": $($(navElements[i]).find("h2")).text(), "key": "type", "value": []}
-                for (const filterElement of $(defaultTypeIdElements[i]).find("a")) {
-                    let filter_type_id = filterElement.attribs.href
-                    if (filter_type_id.indexOf(this.siteUrl) > -1) {
-                        extend_dic["value"].push({"n": $(filterElement).text(), "v": filter_type_id})
-                    }
-                }
-                extend_list.push(extend_dic)
-            }
-
-            let sortDetail$ = await this.getHtml(type_id)
-            let sort_extend_dic = await this.getSortFilter(sortDetail$)
-            if (sort_extend_dic.value.length > 0) {
-                extend_list.push(sort_extend_dic)
-            }
+        } catch (e) {
+            return []
         }
-        return extend_list
+        let sort_extend_dic = await this.getSortFilter(page$)
+        if (sort_extend_dic.value.length > 0) {
+            return [sort_extend_dic]
+        }
+        return []
     }
 
     async setFilterObj() {
-        let $ = await this.getHtml(this.siteUrl)
-        let classes = this.classes.slice(1)
-        for (let i = 0; i < classes.length; i++) {
-            let type_name = classes[i].type_name
-            let type_id = classes[i].type_id
-            // if (type_id.indexOf("models") > 1) {
-            //     type_id = `https://jable.tv/models/?mode=async&function=get_block&block_id=list_models_models_list&sort_by=total_videos&_=${new Date().getTime()}`
-            // }
-            let extend_list = await this.getFilter($, i, type_id, type_name)
-            if (extend_list.length > 1 && i < 4) {
-                type_id = extend_list[0]["value"][0]["v"]
-                this.classes[i + 1] = this.getTypeDic(type_name, type_id)
+        // 所有「一般影片清單」分類共用同一套排序選項；最新清單頁另有其排序。
+        // 每類只抓一次清單頁（共 2 個請求），結果套用到各自分類，避免對每個分類重複請求。
+        let common = null
+        let latest = null
+        for (let i = 0; i < this.classes.length; i++) {
+            let type_id = this.classes[i].type_id
+            if (type_id === "最近更新") continue
+            if (type_id.indexOf("latest-updates") > -1) {
+                if (latest === null) latest = await this.getFilter(null, i, type_id, this.classes[i].type_name)
+                this.filterObj[type_id] = latest
+            } else {
+                if (common === null) common = await this.getFilter(null, i, type_id, this.classes[i].type_name)
+                this.filterObj[type_id] = common
             }
-            this.filterObj[type_id] = extend_list
         }
     }
 
