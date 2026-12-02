@@ -8,10 +8,10 @@
 - 未修復問題：`basic_refs/UNFIXED.md`（本檔只記狀態，細節以該檔為準）
 - 搬移／驗證工具：`tools/`（用法見 `tools/README.md`）
 
-## 基本點播（basic.json，22 站）
+## 基本點播（basic.json，21 站）
 
-App 預設來源（GitHub Pages `basic.json`）。13 個採集站（JSON/XML 直連；`暴風` 與 `bfzy_json`
-同為 `bfzyapi.com`，僅差 `?ac=list` 參數與 `changeable:1`）、7 個零外部依賴本機爬蟲站
+App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直連；`暴風`＝bfzyapi.com，
+2026-12-02 合併同域的 `bfzy_json`）、7 個零外部依賴本機爬蟲站
 （`basic_refs/js/`）、1 個 drpy2 引擎站（`drpy_js_量子资源`）、1 個 per-site JAR 站
 （`csp_Ikanbot`）。全域 `spider`＝`./reference_file/jar/spider.jar`（MD5 57c11a47…，
 2026-12-01 補上）：drpy2 引擎站的 QuickJS context 由它注入 `pd/pdfa/pdfh/pdfl`
@@ -36,10 +36,10 @@ App 預設來源（GitHub Pages `basic.json`）。13 個採集站（JSON/XML 直
 | 河马短剧 | 河马 • 短剧 | 3 | `./basic_refs/js/hema.js` | 同上，csp_ShortHema 移植 | 2026-12-01 (7192d2f) | **已修復**：播放線路 1→3 可切換備援（河马 hevc／河马2 txonlmfvideo h264／河马3 mfvideo h264，dfedc95） |
 | 围观短剧 | 围观 • 短剧 | 3 | `./basic_refs/js/weiguan.js` | 同上，csp_ShortWeiguan 移植 | 2026-12-01 (7192d2f) | 正常（hevc+aac 解碼通過） |
 | 好看短剧 | 好看 • 短剧 | 3 | `./basic_refs/js/haokan.js` | 同上，csp_ShortHaokan 移植 | 2026-12-01 (7192d2f) | **未修復（非必需）**：搜尋是 sugs 提示介面，未登入狀態回空（`searchable=0` 正確）。UNFIXED.md §4 |
-| bfzy_json | 暴风采集(JSON) | 1 | `bfzyapi.com` | 採集站 | 2026-11-26 (3dc6118) | 正常 |
+| bfzy_json | 暴风采集(JSON) | 1 | `bfzyapi.com` | 採集站 | 2026-11-26 (3dc6118) | **已合併入 `暴風`（2026-12-02）**：同域名 `bfzyapi.com`；實測 `?ac=list`≡預設（首頁 total／分類／影片完全相同）、`changeable` 現版 App 無 UI 消費者 → 兩站功能 100% 等價，保留功能超集且為使用者 mix.json 命名的 `暴風`，本條自 basic.json 移除（`base.json`／`direct.json` 仍各自保留此站做對照） |
 | baidu_json | 百度采集(JSON) | 1 | `api.apibdzy.com` | 採集站 | 2026-11-26 (3dc6118) | 正常 |
 | cjff_json | 非凡采集(JSON) | 1 | `cj.ffzyapi.com` | 採集站 | 2026-11-26 (3dc6118) | 正常 |
-| 暴風 | 暴風(JSON) | 1 | `bfzyapi.com/...?ac=list` | 使用者 mix.json；與 `bfzy_json` 同域名，差異在 `?ac=list` 與 `changeable:1` | 2026-12-01 (本輪) | 正常。49 分類；搜尋矩陣 9 組皆相關；m3u8 直放 1280×720 3 秒解碼通過 |
+| 暴風 | 暴風(JSON) | 1 | `bfzyapi.com/...?ac=list` | 使用者 mix.json；2026-12-02 吸收同域 `bfzy_json`（暴风采集）成 basic.json 唯一 bfzyapi.com 站（`?ac=list`≡預設、`changeable:1` 保留：現版 App 不消費但其他 TVBox 客戶端可能使用） | 2026-12-01 (9462d1c) | 正常。49 分類；搜尋矩陣 9 組皆相關；m3u8 直放 1280×720 3 秒解碼通過 |
 | drpy_js_量子资源 | 量子资源(JS) | 3 | `./reference_file/lib/drpy2.min.js`＋ext `./site_file/yingshiliangziziyuanjs/js/量子资源.js` | 使用者 mix.json；host `cj.lzcaiji.com`（與 lzi_json 的 `cj.lziapi.com` 為不同站）；drpy2 引擎，**依賴全域 `spider` jar 注入 `pdfh/pdfa/pd`** | 2026-12-01 (本輪) | 正常。8 分類／59 集；lzm3u8 經 WebView 嗅探取得簽名 m3u8＋UA/Referer header；1280×720 3 秒解碼通過 |
 | csp_Ikanbot | Ikanbot • APP | 3 | `csp_Ikanbot`（XYQ.jar 內建）＋ext `https://v.aikanbot.com` | 使用者 mix.json；per-site jar `./reference_file/jar/XYQ.jar`（MD5 705ba6e2…） | 2026-12-01 (本輪) | 正常。4 tabs（電影/劇集/榜單/片單）；搜尋矩陣 9 組皆相關；線路依作品不同（lz/xl/gs/js…），lz 線路 1920×1080 3 秒解碼通過 |
 
@@ -75,7 +75,8 @@ App 預設來源（GitHub Pages `basic.json`）。13 個採集站（JSON/XML 直
 | 2026-12-01 | basic.json 19 站實機全量測試（15 通過）；jszy 加瀏覽器 UA 修正 | 全部 19 站 | 報告：`basic_refs/TEST_PLAN.md`、`TEST_REPORT.md` | 473e5da |
 | 2026-12-01 | 河马三線路備援；咕噜 2.1.9 版本門檻修復；建立 UNFIXED.md（王子／jszy／索尼／好看未修復） | 河马、咕噜 | — | dfedc95 |
 | 2026-12-01 | 建立本登記簿與加入站台流程文件 | 文件 | — | 本檔建立之提交 |
-| 2026-12-01 | 新增 3 站：暴風／drpy_js_量子资源／csp_Ikanbot（19→22 站）；`basic.json` 補全域 `spider` 欄位（spider.jar）；文件 `TV/`→`android_app/` 路徑修正 | 暴風、drpy_js_量子资源、csp_Ikanbot | mix.json → basic.json；量子規則檔 `site_file/yingshiliangziziyuanjs/js/量子资源.js` 原地引用（未複製）；XYQ.jar 已在 `reference_file/jar/` | 本輪提交 |
+| 2026-12-01 | 新增 3 站：暴風／drpy_js_量子资源／csp_Ikanbot（19→22 站）；`basic.json` 補全域 `spider` 欄位（spider.jar）；文件 `TV/`→`android_app/` 路徑修正 | 暴風、drpy_js_量子资源、csp_Ikanbot | mix.json → basic.json；量子規則檔 `site_file/yingshiliangziziyuanjs/js/量子资源.js` 原地引用（未複製）；XYQ.jar 已在 `reference_file/jar/` | 9462d1c |
+| 2026-12-02 | 同域名站合併：`bfzy_json` 吸收入 `暴風`（22→21 站）。實測：bfzyapi.com 對 `?ac=list` 與預設 ac 回傳完全相同（total 174464／49 分類／同 20 影片）；App 對 JSON 站 category/search/detail 一律附加 `ac=detail`（OkHttp `HttpUrl.addQueryParameter` 以 `&` 併入，PHP 取最後一個 ac），`changeable` 無 UI 消費者 → 兩站功能等價，留功能超集 `暴風` | 暴風（absorb bfzy_json） | — | 本輪提交 |
 
 ## 目錄規則
 
