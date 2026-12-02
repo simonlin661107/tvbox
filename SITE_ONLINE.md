@@ -8,9 +8,9 @@
 - 未修復問題：`basic_refs/UNFIXED.md`（本檔只記狀態，細節以該檔為準）
 - 搬移／驗證工具：`tools/`（用法見 `tools/README.md`）
 
-## 基本點播（basic.json，33 站）
+## 基本點播（basic.json，52 站）
 
-2026-12-02 第二批從 mix.json 搬入十站：567、人人、360影视、廣播迷、博看、兔小貝、虎牙、快看、廠長、天涯。**完成抽樣驗證不代表全部功能通過**；360 播放失敗、兔小貝裝置逾時與音訊實播證據不足均保留追蹤，詳見 `basic_refs/DEC02B_ADDED_SITES.md`。目前組成為 13 採集站、10 專屬 JS 站（虎牙有本機依賴）、7 drpy2 站、3 per-site JAR 站。下段為前一批 23 站的歷史組成。
+2026-12-02 第二批從 mix.json 搬入十站（567、人人、360影视、廣播迷、博看、兔小貝、虎牙、快看、廠長、天涯）；第三批自 `direct18.json`／`temp18.json` 搬入 18+／直播十九站（15 自 direct18、4 自 temp18，兩配置事後移除）。**完成抽樣驗證不代表全部功能通過**：360 播放失敗、兔小貝裝置逾時與音訊實播證據不足保留追蹤；18+ 批次以載入／首頁／播放抽測為準（未跑完整六項＋多語言矩陣），詳見 `basic_refs/DEC02B_ADDED_SITES.md`。目前組成為 15 採集站（13 JSON＋2 XML）、11 專屬 JS／直播自訂站（虎牙有本機依賴）、23 drpy2 站（含 15 個 18+ 與 ss直播）、3 per-site JAR 站。下段為前一批歷史組成。
 
 App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直連；`暴風`＝bfzyapi.com，
 2026-12-02 合併同域的 `bfzy_json`）、7 個零外部依賴本機爬蟲站
@@ -67,6 +67,32 @@ App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直
 | 厂长影视 | `csp_Czsapp`＋`jar/spider.qist_tvbox.jar`；沿用原 JAR | 四樣本兩個解碼成功；部分作品失敗，搜尋關閉，UNFIXED §11 |
 | 天涯采集 | Type-1 `tyyszy.com` API | 葉分類／分頁／1080p 解碼與 Android 動態畫面通過；搜尋關閉 |
 
+### 2026-12-02 第三批 18+／直播十九站登記
+
+以下自 `direct18.json`（15 站）與 `temp18.json`（直播／ss直播／vnzyz／jingpinx 4 站；Missav 與 direct18 重複，保留 direct18 版）搬入 `basic.json`；爬蟲一律複製至 `basic_refs/` 以 `./basic_refs/...` 相對引用（自足規則），原 `site_file/` 與 `reference_file/` 副本保留供其他配置。本批為**載入／首頁／播放抽測**（`do=load` 52 站全 `ok:true`；XNXX 搜尋→詳情→m3u8 播放、越南／精品下 採集→m3u8 播放通過；直播兩站為群組式直播流，`do=category` 回群組佔位非 VOD 清單），未跑完整六項＋多語言矩陣。
+
+| key | 名稱 | 實作／來源 | 狀態（抽測） |
+|---|---|---|---|
+| drpy_js_18AVDirect1 | 18AV | drpy2＋`lib/18AVDirect.js`；自 direct18 | 首頁 120 筆通過 |
+| drpy_js_CableAVSearchFix2 | CableAV | drpy2＋`lib/CableAVSearchFix2.js` | 已載入 |
+| drpy_js_JableSearchFix7 | Jable | drpy2＋`lib/JableSearchFix7.js` | 已載入 |
+| drpy_js_Missav | Missav | drpy2＋`lib/Missav.js`（direct18 版；temp18 missav2 版移除） | 首頁 24 筆通過 |
+| drpy_js_PornhubSearchPlayFix1 | Pornhub | drpy2＋`lib/PornhubSearchPlayFix1.js` | 已載入 |
+| drpy_js_YouPorn | YouPorn | drpy2＋`lib/YouPorn.js` | 已載入 |
+| drpy_js_PornOne | PornOne | drpy2＋`lib/PornOne.js` | 已載入 |
+| drpy_js_XVideosSearchPlayFix1 | XVideos | drpy2＋`lib/XVideosSearchPlayFix1.js` | 已載入 |
+| drpy_js_XNXX | XNXX | drpy2＋`lib/XNXX.js` | 搜尋 36→詳情→m3u8 播放通過 |
+| drpy_js_HQPorner | HQPorner | drpy2＋`lib/HQPorner.js` | 已載入 |
+| drpy_js_Beeg | Beeg | drpy2＋`lib/Beeg.js` | 已載入 |
+| drpy_js_SpankBang | SpankBang | drpy2＋`lib/SpankBang.js` | 已載入 |
+| drpy_js_XHamster | xHamster | drpy2＋`lib/XHamster.js` | 已載入 |
+| drpy_js_AstalaVR | AstalaVR | drpy2＋`lib/AstalaVR.js`（含內嵌 click 腳本） | 已載入 |
+| drpy_js_Eporner | Eporner | drpy2＋`lib/Eporner.js`（含內嵌 click 腳本） | 已載入 |
+| lf_js_lf_live | 直播 | 自訂直播 spider `lib/lf_live_min.js`＋`js/lf_live1.txt`；自 temp18 zhibo | 群組式直播流；分組清單通過 |
+| drpy_js_ss直播 | ss直播 | qist drpy2＋`lib/ss直播.js`；自 temp18 sszhibo | 群組式直播流；all 群組佔位 |
+| vnzyz.com | 💕越南(直连) | Type-1 採集 `https://vnzyz.com/...`；自 temp18 | 首頁 20→m3u8 播放通過 |
+| jingpinx.com | ★精品下(直连) | Type-1 採集 `http://www.jingpinx.com/...` | 搜尋 20→m3u8 播放通過 |
+
 `base.json` 是 `basic.json` 的 JAR 版對照檔（同樣 19 站：12 採集＋6 APP 站走全域 JAR
 `./reference_file/jar/spider.jar` 內的 csp_* 爬蟲、ikun 為 JSON 直連），用作移植 A/B 驗證。
 
@@ -75,11 +101,11 @@ App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直
 | 配置 | 站數 | 本機檔案站 | 備註 |
 |---|---|---|---|
 | `direct.json` | 13 | —（12 採集站，全遠端 URL） | 採集站子集；全域 `spider.jar` |
-| `direct18.json` | 15 | 全部 15 站走 `reference_file/lib/drpy2.min.js`（18AV／CableAV／Jable／MissAV／Pornhub／YouPorn／PornOne／XVideos／XNXX／HQPorner／Beeg／SpankBang／XHamster／AstalaVR／Eporner） | 18+ 站 |
+| `direct18.json` | ~~15~~ 0 | 18+ 站；**2026-12-02 已移除**，15 站全數搬入 `basic.json`（drpy2＋per-site 規則複製至 `basic_refs/lib/`） | 已併入 basic.json |
 | `mix.json` | 144 | `site_file/` 直接引用涵蓋 41 個站台目錄，另有 `reference_file/` 引擎與 JAR | 保留既有新增候選，本輪搬出十站（博看兩版合併，共移除 11 條目）；含 parses／flags |
 | `mix18.json` | 14 | `site_file/jable/js/jable.js`；其餘 13 站遠端 URL（91md／鲨鱼／155／jkun／乐播／森林／滴滴／老色逼／废柴／魔法／辣椒／bt4）＋ csp_XYQHiker_300分类 | 18+ 站 |
 | `temp.json` | 54 | `site_file/` 4 站（shanleimp4、wangpanalistjs、cilixin6v、bilibili）＋ `reference_file/lib/drpy2.min.qist_tvbox.js` 8 站（360影视／奇珍异兽／优酷／看了么／哔哩影视／新闪雷／闪雷_2／cupfox）＋ 1 遠端 gitlab drpy2；其餘 App 內建 csp_* | 第二輪篩選（能取得可播放連結即搬） |
-| `temp18.json` | 5 | `site_file/zhibo`（lf_live）＋ `drpy2.min.qist_tvbox.js` 2 站（ss直播／Missav）＋ 2 遠端（vnzyz／jingpinx） | 第二輪 18+ 站 |
+| `temp18.json` | ~~5~~ 0 | 直播（lf_live）／ss直播／vnzyz／jingpinx／Missav；**2026-12-02 已移除**，4 站搬入 `basic.json`（Missav 與 direct18 重複，保留 direct18 版） | 已併入 basic.json |
 
 全域 JAR：`base.json`／`direct*.json`／`mix*.json`／`temp*.json` 使用
 `./reference_file/jar/spider.jar`（MD5 57c11a47…）；`basic.json` 自 2026-12-02
@@ -87,7 +113,7 @@ App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直
 上述配置）。drpy2 引擎站（以及需要 host 注入的 JS 站）依賴它注入
 `pd/pdfa/pdfh/pdfl`（`basic.json` 的 `spider` 欄位於 2026-12-01 補上）。
 
-`site_file/` 現有 62 個站台目錄。本輪以全部九份 JSON 配置及 import 閉包確認後，移除七個搬出站台且已無引用的目錄；`guanyuan360js` 仍被 temp.json 引用，保留。歷史殘留資源不在本輪刪除範圍。
+`site_file/` 現有 44 個站台目錄。2026-12-02 第三批移除 18 個僅被 direct18／temp18 引用的 18+／直播目錄（18av、astalavr、beeg、cableav、eporner、hqporner、jabletv、missav、missav2、pornhub、pornone、spankbang、sszhibo、xhamster、xnxx、xvideos、youporn、zhibo）與 `basic_refs/lib/Missav2.js`（temp18 Missav 重複副本）；`guanyuan360js` 仍被 temp.json 引用，保留。歷史殘留資源不在本輪刪除範圍。
 
 ## 處理紀錄（加入／搬移／移植／修復）
 
@@ -104,15 +130,16 @@ App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直
 | 2026-12-02 | 同域名站合併：`bfzy_json` 吸收入 `暴風`（22→21 站）。實測：bfzyapi.com 對 `?ac=list` 與預設 ac 回傳完全相同（total 174464／49 分類／同 20 影片）；App 對 JSON 站 category/search/detail 一律附加 `ac=detail`（OkHttp `HttpUrl.addQueryParameter` 以 `&` 併入，PHP 取最後一個 ac），`changeable` 無 UI 消費者 → 兩站功能等價，留功能超集 `暴風` | 暴風（absorb bfzy_json） | — | 本輪提交 |
 | 2026-12-02 | 量子同源整合至 lzi_json；新增靈虎；薦片兩版整合為單一 JS（21→23 站）；七分類／篩選／短劇與預設線路修正；完成多語言搜尋與裝置播放器抽測 | 量子、灵虎、荐片、荐片_2 | mix.json → basic.json；新增 `basic_refs/js/jianpian.js`；報告 `basic_refs/DEC02_ADDED_SITES.md` | 本輪提交 |
 | 2026-12-02 | basic.json 爬蟲引用自足化：drpy2 引擎＋量子規則＋XYQ.jar＋linghu.jar＋全域 spider.jar 由 `reference_file`／`site_file` 複製至 `basic_refs/{lib,jar}`（另補 drpy2 import 閉包 cheerio／crypto-js／jsencrypt／gbk／`js/模板.js`），改 `./basic_refs/...` 相對路徑引用，原檔保留供其他配置；`check_refs.py` bad 0、三改動站實機 home／category／detail／search／play 抽測通過；將「優先專屬獨立爬蟲、做不到才沿用、引用一律複製至 basic_refs/」列入 ADD_SITE.md §3 規則 | drpy_js_量子资源、csp_Ikanbot、灵虎、全域 spider | reference_file/lib＋reference_file/jar＋site_file/linghuapp＋site_file/yingshiliangziziyuanjs → basic_refs/{lib,jar,js} | 本輪提交 |
+| 2026-12-02 | 第三批：18+／直播十九站併入 basic.json（33→52）——direct18.json 15 站＋temp18.json 4 站（直播／ss直播／vnzyz／jingpinx；Missav 重複取 direct18 版）；爬蟲複製至 `basic_refs/{lib,js}` 改相對引用；移除 direct18.json／temp18.json 兩配置、18 個 site_file 目錄、`basic_refs/lib/Missav2.js`；52 站 `do=load` 全 `ok:true`，XNXX／越南／精品下 m3u8 播放通過 | 18AV／CableAV／Jable／Missav／Pornhub／YouPorn／PornOne／XVideos／XNXX／HQPorner／Beeg／SpankBang／xHamster／AstalaVR／Eporner／直播／ss直播／vnzyz／jingpinx | direct18.json／temp18.json → basic.json；site_file 18 目錄與 basic_refs/lib/Missav2.js 移除 | 本輪提交 |
 
-本輪（2026-12-02 第二批）處理紀錄：十站 mix.json → basic.json（23→33）；博看兩版整合為獨立 JS；mix 最終 144 條目；清除七個無引用 site_file 目錄。保留 360 待修及所有抽測限制。報告：`basic_refs/DEC02B_ADDED_SITES.md`；提交可由本段檔案歷史查得。
+本輪（2026-12-02）處理紀錄：第二批十站 mix.json → basic.json（23→33）；博看兩版整合為獨立 JS；mix 最終 144 條目；清除七個無引用 site_file 目錄。第三批 18+／直播十九站 direct18／temp18 → basic.json（33→52）；移除兩配置、18 個 site_file 目錄與 `basic_refs/lib/Missav2.js`；保留 360 待修及所有抽測限制（18+ 批次未跑完整矩陣）。報告：`basic_refs/DEC02B_ADDED_SITES.md`；提交可由本段檔案歷史查得。
 
 ## 目錄規則
 
 - `basic_refs/`：只放 `basic.json` 引用的爬蟲及其相關檔案與追蹤文件（自足規則，
   見 ADD_SITE.md §3）；未被引用的爬蟲資源檔應移除。
-  - `basic_refs/js/`：10 個專屬 JS 爬蟲＋虎牙基底 `spider.js`＋drpy2 的 `模板.js` 動態依賴；虎牙並非零依賴。
-  - `basic_refs/lib/`：兩版 drpy2 引擎、七站規則及虎牙／引擎依賴閉包；包含以字串載入的 cheerio／gbk／模板等依賴，不能只用靜態 import 掃描決定刪除。
+  - `basic_refs/js/`：10 個專屬 JS 爬蟲＋直播資料 `lf_live1.txt`＋虎牙基底 `spider.js`＋drpy2 的 `模板.js` 動態依賴；虎牙並非零依賴。
+  - `basic_refs/lib/`：兩版 drpy2 引擎、23 站規則（7 原站＋15 18+＋ss直播）＋直播 `lf_live_min.js` 及虎牙／引擎依賴閉包；包含以字串載入的 cheerio／gbk／模板等依賴，不能只用靜態 import 掃描決定刪除。
   - `basic_refs/jar/`：spider.jar、XYQ.jar、linghu.jar、spider.qist_tvbox.jar。
   - 追蹤文件（`UNFIXED.md`、`TEST_*.md`、`*_RESULTS.md/.json`、`*_DIAGNOSIS.md/.json`、
     `DEVICE_RESULTS.*`、`IKUN_SEARCH_RESULTS.md`、`DEC02_ADDED_SITES.md`）不在清理之列。

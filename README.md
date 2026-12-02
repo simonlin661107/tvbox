@@ -10,7 +10,7 @@
 https://simonlin661107.github.io/tvbox/basic.json
 ```
 
-`basic.json` 現含 **33 站**（2026-12-02）：本次從 mix.json 搬入 567、人人、360影视、廣播迷、博看、兔小貝、虎牙、快看、廠長與天涯十站；博看優先改寫為獨立 `bookan.js`，其他未能完成獨立移植者沿用既有引擎／JAR。mix.json 同步移除十站的 11 個條目（含博看兩版），最終 144 條目。驗證結果與限制見 [十站報告](basic_refs/DEC02B_ADDED_SITES.md)：360 播放未通過、兔小貝裝置逾時、部分音訊裝置實播待確認，不代表全功能全站通過。
+`basic.json` 現含 **52 站**（2026-12-02）：第二批從 mix.json 搬入 567、人人、360影视、廣播迷、博看、兔小貝、虎牙、快看、廠長與天涯十站（博看優先改寫為獨立 `bookan.js`，其他沿用既有引擎／JAR；mix.json 同步移除十站 11 個條目、最終 144 條目）；第三批自 `direct18.json`／`temp18.json` 搬入 18+／直播十九站（15 個 18+ 走 drpy2＋per-site 規則、直播 `lf_live_min.js`、ss直播 qist drpy2、vnzyz／jingpinx 採集直連），兩配置事後移除。第二批驗證與限制見 [十站報告](basic_refs/DEC02B_ADDED_SITES.md)（360 播放未通過、兔小貝裝置逾時、部分音訊裝置實播待確認）；18+ 批次以載入／首頁／播放抽測為準，未跑完整六項＋多語言矩陣。
 
 以下為前一批 23 站歷史：`量子` 同源整合至既有 `lzi_json` 並保留 25 分類白名單；新增靈虎 per-site JAR，`荐片`／`荐片_2` 同源整合為單一 `basic_refs/js/jianpian.js`，提供七分類、短劇與篩選，失效 CDN 線路移至後方。多語言搜尋、裝置播放與限制見 [本輪驗證](basic_refs/DEC02_ADDED_SITES.md)，搜尋精準度及上游 CDN 問題見 `UNFIXED.md`。以下為原有 21 站組成：`ikun资源` 專屬 Type-3 JS、十個 Type-1 JSON 與兩個 Type-0 XML 採集站（`暴風`＝`bfzyapi.com`，2026-12-02 合併自 `bfzy_json`／暴风采集——同域名且實測 `?ac=list`≡預設、功能完全等價，故只留一站）、六個由同一 JAR 移植之 Type-3 JS 站點，以及 2026-12-01 新增的 `drpy_js_量子资源`（drpy2 引擎，host `cj.lzcaiji.com`，與 lzi_json 的 `cj.lziapi.com` 為不同站）與 `csp_Ikanbot`（per-site `basic_refs/jar/XYQ.jar`，`v.aikanbot.com`）。採集站點維持 `base.json` 的協定與搜尋開關；索尼、好看短劇原本關閉搜尋，沒有擅自啟用。
 
