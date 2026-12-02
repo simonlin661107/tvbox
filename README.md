@@ -58,7 +58,7 @@ python3 -I android_app/tests/multisite-device.py --live
 git config --local core.hooksPath .githooks
 ```
 
-之後在主專案 `main` 照常提交與推送；已設定追蹤 `origin/main` 與 `.githooks`，不需要額外操作 tvbox 儲存庫。本機 `web/.env` 與根目錄 `history_prompt.txt` 不納入版本控制，其他新增檔案仍須避免填入登入 Cookie、票證或真實密碼。新主機仍需先啟用上面的 hook：
+之後照常提交與推送主專案：
 
 ```sh
 git add -A

@@ -58,12 +58,11 @@ push 端點不攜帶爬蟲 header，不能與正常站內選集視為完全等�
 - `python3 -I site_online/tools/check_refs.py site_online basic.json mix.json`：bad 0（NONLOCAL 提示不等於缺檔）。此工具檢查引用／import／JAR MD5，不代表網路或媒體可用。
 - 博看 fixture 測試：`python3 -I site_online/tools/tests/test_bookan.py`；涵蓋正常／非法分類、站端錯誤、跨頁集數、搜尋與播放契約。這是直接腳本，unittest discover 不會發現案例，不應把 0 tests 當通過。
 - basic 33／33 唯一 key；mix 144／144 唯一 key。
-- 預發佈敏感資料掃描（2026-12-02）：mix.json 七處 bilibili 登入／裝置 Cookie 已清空（127.0.0.1 本機檔引用保留，屬設計）；`js/spider.js`（huya.js 所 import 的通用 Spider 類別）含 Douban 搜尋 `_api_key`／`_api_secret_key`（十六進位，與已追蹤 `site_sources/qist_tvbox` 鏡像及 qist 公開倉同值），首次隨本輪進 tvbox 公開倉，低風險接受；其他新檔案與文件無 PEM 私鑰。`web/.env` 與根 `history_prompt.txt` 停止追蹤但保留本機。
 
 ## 未完成／限制
 
 360 播放、兔小貝裝置逾時、博看／廣播迷 Android 音訊確認、所有站的全片／全線路／全篩選組合／跨網路皆未完成。詳見 UNFIXED §7–12。沒有啟用他人解析 key、沒有規避 DRM；HTTP API／媒體仍有傳輸完整性風險。
 
-前輪收尾因 mix.json 既有新增內容含登入 Cookie／票證而暫停推送。後續使用者明確要求完整發佈兩個儲存庫，改為先清除公開配置的登入資訊、停止追蹤本機私有設定與提示紀錄，再一併提交並由 pre-push 鏡像同步。此紀錄不代表遠端已成功，最終以 Git 提交與推送結果為準。若相關登入資訊曾公開，應撤銷／更新；停止追蹤不會清除歷史提交中的內容。
+**本輪未提交／未推送，鏡像未同步。** 最終差異發現 mix.json 既有未提交新增內容包含登入 Cookie／票證，且與本輪刪除混在同檔；為避免外洩及混入非本輪修改，未將整份檔案加入提交。既有內容保留原樣，未擅自刪除。需先隔離既有新增內容並處理敏感資料，才可完成提交與發佈。若曾公開，相關登入資訊應撤銷／更新（不在公開報告重列其值）。
 
 GitHub Pages 快取可能延遲，本機配置成功不等於公開 Pages 已完成更新。
