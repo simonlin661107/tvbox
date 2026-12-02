@@ -8,12 +8,12 @@
 - 未修復問題：`basic_refs/UNFIXED.md`（本檔只記狀態，細節以該檔為準）
 - 搬移／驗證工具：`tools/`（用法見 `tools/README.md`）
 
-## 基本點播（basic.json，21 站）
+## 基本點播（basic.json，23 站）
 
 App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直連；`暴風`＝bfzyapi.com，
 2026-12-02 合併同域的 `bfzy_json`）、7 個零外部依賴本機爬蟲站
 （`basic_refs/js/`）、1 個 drpy2 引擎站（`drpy_js_量子资源`）、1 個 per-site JAR 站
-（`csp_Ikanbot`）。全域 `spider`＝`./reference_file/jar/spider.jar`（MD5 57c11a47…，
+（`csp_Ikanbot`），以及 2026-12-02 新增的靈虎 per-site JAR 與薦片整合 JS。獨立 JS 合計 8 站、per-site JAR 合計 2 站。全域 `spider`＝`./reference_file/jar/spider.jar`（MD5 57c11a47…，
 2026-12-01 補上）：drpy2 引擎站的 QuickJS context 由它注入 `pd/pdfa/pdfh/pdfl`
 （模組體評估時即引用，缺 jar 會回空首頁）；7 個零依賴 JS 站不引用這些變數，
 有 jar 只是多一層 host 能力。
@@ -21,7 +21,7 @@ App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直
 | 站台 (key) | 名稱 | 類型 | 爬蟲／API | 來源出處 | 加入 (commit) | 狀態 |
 |---|---|---|---|---|---|---|
 | ikun资源 | ikun资源(JS) | 3 | `./basic_refs/js/ikun.js` | 自寫 JS：直接存取 ikunzy.com MacCMS API，零外部依賴 | 2026-11-26 (3dc6118) | 正常。搜尋含繁簡轉換、空白／駝峰回退（≤3 請求）；`type_pid` 葉分類過濾（53→48 類）。搜尋比較見 `basic_refs/IKUN_SEARCH_RESULTS.md`，實機證據見 `basic_refs/TEST_RESULTS.md` |
-| lzi_json | 量子(JSON) | 1 | `cj.lziapi.com` | 採集站（site_sources 上游配置） | 2026-11-26 (3dc6118) | 正常。注意：對不可能匹配的查詢仍回傳影片，非空回應≠搜尋正確 |
+| lzi_json | 量子(JSON) | 1 | `cj.lziapi.com` | 採集站；2026-12-02 吸收 mix.json `量子` 的 25 分類白名單，未增重複站 | 2026-11-26 (3dc6118) | 分類／分頁／42 集／lzm3u8 三秒解碼及 Android 播放通過。搜尋為模糊／別名匹配；本輪負向查詢 0 筆，不代表全部查詢精準。見 `basic_refs/DEC02_ADDED_SITES.md` |
 | ffzy_json | 非凡(JSON) | 1 | `ffzy.tv` | 同上 | 2026-11-26 (3dc6118) | 正常 |
 | 360资源 | 360资源(JSON) | 1 | `360zy.com` | 同上 | 2026-11-26 (3dc6118) | 正常 |
 | 索尼 | 索尼(JSON) | 1 | `suoniapi.com` | 同上 | 2026-11-26 (3dc6118) | **未修復**：MacCMS 後台未啟用搜尋（`searchable=0` 正確）。UNFIXED.md §3 |
@@ -42,6 +42,10 @@ App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直
 | 暴風 | 暴風(JSON) | 1 | `bfzyapi.com/...?ac=list` | 使用者 mix.json；2026-12-02 吸收同域 `bfzy_json`（暴风采集）成 basic.json 唯一 bfzyapi.com 站（`?ac=list`≡預設、`changeable:1` 保留：現版 App 不消費但其他 TVBox 客戶端可能使用） | 2026-12-01 (9462d1c) | 正常。49 分類；搜尋矩陣 9 組皆相關；m3u8 直放 1280×720 3 秒解碼通過 |
 | drpy_js_量子资源 | 量子资源(JS) | 3 | `./reference_file/lib/drpy2.min.js`＋ext `./site_file/yingshiliangziziyuanjs/js/量子资源.js` | 使用者 mix.json；host `cj.lzcaiji.com`（與 lzi_json 的 `cj.lziapi.com` 為不同站）；drpy2 引擎，**依賴全域 `spider` jar 注入 `pdfh/pdfa/pd`** | 2026-12-01 (本輪) | 正常。8 分類／59 集；lzm3u8 經 WebView 嗅探取得簽名 m3u8＋UA/Referer header；1280×720 3 秒解碼通過 |
 | csp_Ikanbot | Ikanbot • APP | 3 | `csp_Ikanbot`（XYQ.jar 內建）＋ext `https://v.aikanbot.com` | 使用者 mix.json；per-site jar `./reference_file/jar/XYQ.jar`（MD5 705ba6e2…） | 2026-12-01 (本輪) | 正常。4 tabs（電影/劇集/榜單/片單）；搜尋矩陣 9 組皆相關；線路依作品不同（lz/xl/gs/js…），lz 線路 1920×1080 3 秒解碼通過 |
+| 灵虎 | 灵虎｜APP | 3 | `csp_AppGet`＋`./site_file/linghuapp/xiaosa/spider.jar`（MD5 d2ea80e9…） | mix.json；發布入口 `bind.315999.xyz/89.txt`；沿用既有 JAR | 2026-12-02（本輪） | 8 分類／兩頁各 30 筆／十組搜尋／7 線 42 集樣本／柚子線路三秒解碼與 Android 播放通過；部分詞匹配限制見報告 |
+| 荐片 | 荐片 • 整合(JS) | 3 | `./basic_refs/js/jianpian.js`；API `www.zxfmj.com`／`fan123.zxfmj.com` | mix.json `荐片`（JPJGuard）＋`荐片_2`（JianPian）同源整合；直接 JSON 契約移植 | 2026-12-02（本輪） | 七分類／篩選／短劇與一般詳情／JY 線路解碼與 Android 播放通過。**未完全修復**：搜尋可能回無關片單、部分上游 CDN 失效（已降序）；FTP/P2P 未驗證。UNFIXED.md §5–6 |
+| 荐片_2 | 荐片 • 磁力 | — | 原 `csp_JianPian` | 與薦片同源；空 base 初始化問題改由直接 API 驗證取代 | 2026-12-02（本輪） | **已合併入 `荐片`，不另列站**；保留短劇與篩選能力，不保留失效的獨立設定 |
+| 量子 | 影视 • 量子[直连] | — | `cj.lziapi.com` | mix.json | 2026-12-02（本輪） | **已整合入 `lzi_json`，不另列站**；25 分類白名單已保留 |
 
 `base.json` 是 `basic.json` 的 JAR 版對照檔（同樣 19 站：12 採集＋6 APP 站走全域 JAR
 `./reference_file/jar/spider.jar` 內的 csp_* 爬蟲、ikun 為 JSON 直連），用作移植 A/B 驗證。
@@ -77,10 +81,11 @@ App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直
 | 2026-12-01 | 建立本登記簿與加入站台流程文件 | 文件 | — | 本檔建立之提交 |
 | 2026-12-01 | 新增 3 站：暴風／drpy_js_量子资源／csp_Ikanbot（19→22 站）；`basic.json` 補全域 `spider` 欄位（spider.jar）；文件 `TV/`→`android_app/` 路徑修正 | 暴風、drpy_js_量子资源、csp_Ikanbot | mix.json → basic.json；量子規則檔 `site_file/yingshiliangziziyuanjs/js/量子资源.js` 原地引用（未複製）；XYQ.jar 已在 `reference_file/jar/` | 9462d1c |
 | 2026-12-02 | 同域名站合併：`bfzy_json` 吸收入 `暴風`（22→21 站）。實測：bfzyapi.com 對 `?ac=list` 與預設 ac 回傳完全相同（total 174464／49 分類／同 20 影片）；App 對 JSON 站 category/search/detail 一律附加 `ac=detail`（OkHttp `HttpUrl.addQueryParameter` 以 `&` 併入，PHP 取最後一個 ac），`changeable` 無 UI 消費者 → 兩站功能等價，留功能超集 `暴風` | 暴風（absorb bfzy_json） | — | 本輪提交 |
+| 2026-12-02 | 量子同源整合至 lzi_json；新增靈虎；薦片兩版整合為單一 JS（21→23 站）；七分類／篩選／短劇與預設線路修正；完成多語言搜尋與裝置播放器抽測 | 量子、灵虎、荐片、荐片_2 | mix.json → basic.json；新增 `basic_refs/js/jianpian.js`；報告 `basic_refs/DEC02_ADDED_SITES.md` | 本輪提交 |
 
 ## 目錄規則
 
-- `basic_refs/js/`：只放 `basic.json` 引用的爬蟲檔（目前 7 個，全部被引用）。
+- `basic_refs/js/`：只放 `basic.json` 引用的爬蟲檔（目前 8 個，全部被引用）。
   **未被引用的爬蟲資源檔（jar/js）應移除**；追蹤文件（`UNFIXED.md`、`TEST_*.md`、
   `*_RESULTS.md/.json`、`*_DIAGNOSIS.md/.json`）不在清理之列。
 - `reference_file/jar/`：全域 JAR（`spider.jar`）與移植來源 JAR（`spider.qist_tvbox.jar` 等）。
