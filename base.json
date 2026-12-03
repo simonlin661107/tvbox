@@ -275,16 +275,6 @@
       "quickSearch": 1
     },
     {
-      "key": "drpy_js_广播迷FM",
-      "name": "广播迷FM(JS)",
-      "type": 3,
-      "api": "./basic_refs/lib/drpy2.min.js",
-      "ext": "./basic_refs/lib/广播迷FM.js",
-      "changeable": 0,
-      "searchable": 1,
-      "quickSearch": 1
-    },
-    {
       "key": "博看听书",
       "name": "博看听书(JS)",
       "type": 3,
@@ -308,19 +298,6 @@
         "ratio": 1.597
       },
       "changeable": 0,
-      "searchable": 1,
-      "quickSearch": 1
-    },
-    {
-      "key": "huya",
-      "name": "虎牙直播(JS)",
-      "type": 3,
-      "api": "./basic_refs/js/huya.js",
-      "timeout": 30,
-      "ext": {
-        "box": "TVBox"
-      },
-      "playerType": 0,
       "searchable": 1,
       "quickSearch": 1
     },
@@ -360,7 +337,6 @@
       "playerType": 2
     }
   ],
-  "lives": [],
   "parses": [
     {
       "name": "聚合",

@@ -212,30 +212,6 @@
       }
     },
     {
-      "key": "lf_js_lf_live",
-      "name": "直播",
-      "type": 3,
-      "api": "./basic_refs/lib/lf_live_min.js",
-      "style": {
-        "type": "oval"
-      },
-      "searchable": 1,
-      "changeable": 0,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "./basic_refs/js/lf_live1.txt"
-    },
-    {
-      "key": "drpy_js_ss直播",
-      "name": "ss直播",
-      "type": 3,
-      "api": "./basic_refs/lib/drpy2.min.qist_tvbox.js",
-      "ext": "./basic_refs/lib/ss直播.js",
-      "timeout": 30,
-      "searchable": 0,
-      "quickSearch": 0
-    },
-    {
       "key": "vnzyz.com",
       "name": "💕越南(直连)",
       "type": 1,
@@ -373,7 +349,6 @@
       "filterable": 1
     }
   ],
-  "lives": [],
   "parses": [
     {
       "name": "聚合",
