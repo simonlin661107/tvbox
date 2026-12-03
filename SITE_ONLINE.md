@@ -8,9 +8,9 @@
 - 未修復問題：`basic_refs/UNFIXED.md`（本檔只記狀態，細節以該檔為準）
 - 搬移／驗證工具：`tools/`（用法見 `tools/README.md`）
 
-## 基本點播（basic.json 31 站＋basic18.json 30 站）
+## 基本點播（basic.json 41 站＋basic18.json 30 站）
 
-2026-12-02 第二批從 mix.json 搬入十站（567、人人、360影视、廣播迷、博看、兔小貝、虎牙、快看、廠長、天涯）；第三批自 `direct18.json`／`temp18.json` 搬入 18+／直播十九站（15 自 direct18、4 自 temp18，兩配置事後移除），同日抽離為獨立 `basic18.json`（`basic.json` 回復 33 站）。**完成抽樣驗證不代表全部功能通過**：360 官源播放 3/6 可播（抖音／優酷／乐视 jx 解析 403）；兔小貝裝置逾時與博看音訊實播已於 2026-12-02 複測回復；18+ 批次以載入／首頁／播放抽測為準（未跑完整六項＋多語言矩陣），詳見 `basic_refs/DEC02B_ADDED_SITES.md`。`basic.json` 現組成為 13 採集站（11 JSON＋2 XML）、9 專屬 JS 站、6 drpy2 站、3 per-site JAR 站；`basic18.json` 為 30 站（14 drpy2 18+、專屬 JS `js/jable.js`、per-site JAR `jar/h.jar` 300分类、vnzyz／jingpinx 與 mix18 十二站採集直連），自足——`spider`／parses（52）／flags（61）與 `basic.json` 相同，可由 GitHub Pages 獨立載入。2026-12-03 依需求只留點播：移除 `basic.json` 廣播迷FM、虎牙直播（33→31）與 `basic18.json` 直播、ss直播（32→30），兩檔空的 `lives` 欄位一併移除，`base.json` 同步移除同兩站（33→31）；basic_refs 移除五個直播爬蟲檔案（`js/huya.js`、`lib/广播迷FM.js`、`lib/lf_live_min.js`、`js/lf_live1.txt`、`lib/ss直播.js`），qist drpy2 引擎因 360影视 保留、`js/spider.js` 基底因 jable 保留；廣播迷FM 的 UNFIXED §11 隨站結清。下段為前一批歷史組成。
+2026-12-02 第二批從 mix.json 搬入十站（567、人人、360影视、廣播迷、博看、兔小貝、虎牙、快看、廠長、天涯）；第三批自 `direct18.json`／`temp18.json` 搬入 18+／直播十九站（15 自 direct18、4 自 temp18，兩配置事後移除），同日抽離為獨立 `basic18.json`（`basic.json` 回復 33 站）。**完成抽樣驗證不代表全部功能通過**：360 官源播放 3/6 可播（抖音／優酷／乐视 jx 解析 403）；兔小貝裝置逾時與博看音訊實播已於 2026-12-02 複測回復；18+ 批次以載入／首頁／播放抽測為準（未跑完整六項＋多語言矩陣），詳見 `basic_refs/DEC02B_ADDED_SITES.md`。`basic.json` 現組成為 13 採集站（11 JSON＋2 XML）、9 專屬 JS 站、11 drpy2 站、7 per-site JAR 站、1 Python（Chaquopy）站；`basic18.json` 為 30 站（14 drpy2 18+、專屬 JS `js/jable.js`、per-site JAR `jar/h.jar` 300分类、vnzyz／jingpinx 與 mix18 十二站採集直連），自足——`spider`／parses（52）／flags（61）與 `basic.json` 相同，可由 GitHub Pages 獨立載入。2026-12-03 依需求只留點播：移除 `basic.json` 廣播迷FM、虎牙直播（33→31）與 `basic18.json` 直播、ss直播（32→30），兩檔空的 `lives` 欄位一併移除，`base.json` 同步移除同兩站（33→31）；basic_refs 移除五個直播爬蟲檔案（`js/huya.js`、`lib/广播迷FM.js`、`lib/lf_live_min.js`、`js/lf_live1.txt`、`lib/ss直播.js`），qist drpy2 引擎因 360影视 保留、`js/spider.js` 基底因 jable 保留；廣播迷FM 的 UNFIXED §11 隨站結清。2026-12-03 第五批自 mix.json 搬入十個點播站（mix 92→82）：5 個 drpy2 站（去看吧／A8音乐／农民影视／UrleBird[飞]／开眼视频；規則自 site_file 複製至 `basic_refs/lib/`、六個不再被引用的 site_file 目錄移除）、红果短剧（新增 `basic_refs/py/` 目錄，Chaquopy 自足爬蟲，本輪爬蟲端放寬 4 處 `v1_` vid 閘門）、星芽短剧（per-site `jar/spider.qist_tvbox.jar`，csp_ShortXingya）、光影／视界／剧圈（per-site `jar/fan.txt`，csp_T4Guard／csp_App99Guard／csp_AppSxGuard）。六項實測 8 站通過（h264+aac 三秒解碼），红果短剧播放等上游（UNFIXED §13）、剧圈整站空（§11）、光影搜尋空（§12）。下段為前一批歷史組成。
 
 App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直連；`暴風`＝bfzyapi.com，
 2026-12-02 合併同域的 `bfzy_json`）、7 個零外部依賴本機爬蟲站
@@ -114,6 +114,23 @@ App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直
 | lajiaozy.com | 辣椒(FQ) | Type-1 `apilj.com .../at/json/` | 30 分類／搜尋 20／m3u8 200 通過 |
 | bt4.cc | ★91麻豆②(直连) | Type-1 `bt4.cc/.../from/mdm3u8/`（與 91md 同源） | 20 分類／30 筆／搜尋 麻豆 30／m3u8 同 91md 已恢復真實 CDN 200（2026-12-02 複測），UNFIXED §13 移入「已於本輪修復」 |
 
+### 2026-12-03 第五批 mix 十点播站登记
+
+以下十站全部自 mix.json（92→82）搬入，走完 ADD_SITE 流程：六項實機功能測試＋九類多語言搜尋矩陣（繁中／简中／EN／日文／韩文／长／短／空格／混搭；第三／四批僅抽測，本批為完整矩陣）。爬蟲依自足規則複製至 `basic_refs/`；六個不再被引用的 site_file 目錄（yingshinongminyingshijs／yingshiurlebirdfeijs／yingshikaiyanshipinjs／dongmanqukanbajs／yinpina8yinyuejs／hongguoduanju）移除。
+
+| key | 名稱 | 實作／來源 | 狀態（六項＋矩陣） |
+|---|---|---|---|
+| drpy_js_去看吧 | 动漫|去看吧 | drpy2＋`lib/去看吧.js`（原 site_file 規則複製） | 六項通過（m3u8 1444s，h264+aac 三秒解碼）；搜尋 4/9（繁／简／EN／短 各 10 筆；日／韩／长／空格／混搭 0——站方索引以精確匹配為主） |
+| drpy_js_A8音乐 | A8音乐 | drpy2＋`lib/A8音乐.js` | 六項通過（m3u8 497s）；搜尋 1/9（短「周」14 筆；周杰倫／jay chou 0——不在站方索引） |
+| drpy_js_农民 | 农民影视 | drpy2＋`lib/农民影视.js` | 六項通過（線路③ m3u8 1501s）；`searchable=0`（站方無搜尋）；host `vip.wwgz.cn:5200` 與 mix.json 旺旺影视（csp_Wwys）同 host，basic.json 內無重複站 |
+| drpy_js_UrleBird[飞] | UrleBird[飞] | drpy2＋`lib/UrleBird[飞].js` | 六項通過（直連 mp4 106s）；`searchable=0` |
+| drpy_js_开眼 | 开眼视频 | drpy2＋`lib/开眼视频.js` | 六項通過（kaiyan playUrl 111s）；`searchable=0` |
+| 红果短剧 | 红果•短剧（shortdrama） | 新 `basic_refs/py/红果短剧.py`（Chaquopy；本目錄首入） | 首頁（filters，real-drama 24 筆）／詳情（集數 token）／搜尋 9/9 皆通過；播放：本機流服務（127.0.0.1:10010 `/hg.mp4`）已可建立，但上游 `multi_video_model` 端點 200 空體（volc-dcdn）→502，UNFIXED §13；本輪爬蟲端放寬 4 處 `v1_` vid 閘門（原 `.isdigit()` 恒判 `v1_<hex>` 畸形、落入「parse:1＋首頁 URL」回退） |
+| 星芽短剧 | 星芽•短剧（shortdrama） | per-site `jar/spider.qist_tvbox.jar`（csp_ShortXingya；複製自 reference_file，原檔保留） | 六項通過（直連 mp4 186s，h264+aac 三秒解碼）；搜尋 8/9（韩 0） |
+| 光影 | 🌞光影┃不卡 | per-site `jar/fan.txt`（csp_T4Guard；複製自 reference_file，原檔保留） | 首頁 20 筆／播放 m3u8 6010s 通過；搜尋 9 類全 0（含單字短查詢），伺服器端，UNFIXED §12；`changeable=0` |
+| 视界 | 🌸茉莉┃多线 | per-site `jar/fan.txt`（csp_App99Guard） | 首頁 11 筆／播放 m3u8 5417s 通過；搜尋 7/9（韩／长 0），基本健康 |
+| 剧圈 | 🐻剧圈┃多线 | per-site `jar/fan.txt`（csp_AppSxGuard；配置與 `site_sources/qist_tvbox/fty.json` 逐位相同） | 首頁三次皆 `{}`、搜尋 9/0，整站暫不可用，伺服器端，UNFIXED §11 |
+
 `base.json` 原為 `basic.json` 的 JAR 版對照檔（APP 站走全域 JAR 內的 csp_* 爬蟲、ikun 為
 JSON 直連），用作移植 A/B 驗證；現已同步為 `basic.json` 的全量鏡像（同樣引用
 `./basic_refs/...`、`spider` 同為 `./basic_refs/jar/spider.jar`），2026-12-03 隨直播移除
@@ -126,7 +143,7 @@ JSON 直連），用作移植 A/B 驗證；現已同步為 `basic.json` 的全�
 | `basic18.json` | 30 | 14 18+ 站 `basic_refs/lib/drpy2.min.js`＋per-site 規則；專屬 `basic_refs/js/jable.js`；300分类 `basic_refs/jar/h.jar`＋`lib/300分类.json`；14 遠端 URL（vnzyz／jingpinx＋mix18 十二站） | 2026-12-02 自 `basic.json` 抽離（52→33、19 站），同日併入 mix18 十四站（19→32）；2026-12-03 移除直播、ss直播兩站（32→30）與空的 `lives` 欄位；自足：`spider`／parses（52）／flags（61）與 `basic.json` 相同；GitHub Pages `https://simonlin661107.github.io/tvbox/basic18.json` 可獨立載入 |
 | `direct.json` | 13 | —（12 採集站，全遠端 URL） | 採集站子集；全域 `spider.jar` |
 | `direct18.json` | ~~15~~ 0 | 18+ 站；**2026-12-02 已移除**，15 站先併入 `basic.json`，同日抽離至 `basic18.json`（drpy2＋per-site 規則複製至 `basic_refs/lib/`） | 已併入 basic18.json |
-| `mix.json` | 144 | `site_file/` 直接引用涵蓋 41 個站台目錄，另有 `reference_file/` 引擎與 JAR | 保留既有新增候選，本輪搬出十站（博看兩版合併，共移除 11 條目）；含 parses／flags |
+| `mix.json` | 82 | `site_file/` 直接引用涵蓋 21 個站台目錄，另有 `reference_file/` 引擎與 JAR | 2026-12-02 使用者自選 144→92（c75a90f）；2026-12-03 第五批十個點播站搬入 basic.json（92→82），六個 site_file 目錄不再被引用而移除；含 parses／flags |
 | `mix18.json` | ~~14~~ 0 | `site_file/jable/js/jable.js`；其餘 13 站遠端 URL（91md／鲨鱼／155／jkun／乐播／森林／滴滴／老色逼／废柴／魔法／辣椒／bt4）＋ csp_XYQHiker_300分类；**2026-12-02 已移除**，十四站全部併入 `basic18.json`（jable→`basic_refs/js/jable.js`、h.jar＋300分类.json→`basic_refs/{jar,lib}`、十二採集直連） | 已併入 basic18.json |
 | `temp.json` | 54 | `site_file/` 4 站（shanleimp4、wangpanalistjs、cilixin6v、bilibili）＋ `reference_file/lib/drpy2.min.qist_tvbox.js` 8 站（360影视／奇珍异兽／优酷／看了么／哔哩影视／新闪雷／闪雷_2／cupfox）＋ 1 遠端 gitlab drpy2；其餘 App 內建 csp_* | 第二輪篩選（能取得可播放連結即搬） |
 | `temp18.json` | ~~5~~ 0 | 直播（lf_live）／ss直播／vnzyz／jingpinx／Missav；**2026-12-02 已移除**，4 站先併入 `basic.json`，同日抽離至 `basic18.json`（Missav 與 direct18 重複，保留 direct18 版） | 已併入 basic18.json |
@@ -137,7 +154,7 @@ JSON 直連），用作移植 A/B 驗證；現已同步為 `basic.json` 的全�
 自 2026-12-02 起改用，原檔保留供上述配置）。drpy2 引擎站（以及需要 host 注入的 JS 站）依賴它注入
 `pd/pdfa/pdfh/pdfl`（`basic.json` 的 `spider` 欄位於 2026-12-01 補上；`basic18.json` 自帶相同欄位）。
 
-`site_file/` 現有 42 個站台目錄。2026-12-02 第三批移除 18 個僅被 direct18／temp18 引用的 18+／直播目錄（18av、astalavr、beeg、cableav、eporner、hqporner、jabletv、missav、missav2、pornhub、pornone、spankbang、sszhibo、xhamster、xnxx、xvideos、youporn、zhibo）與 `basic_refs/lib/Missav2.js`（temp18 Missav 重複副本）；`guanyuan360js` 仍被 temp.json 引用，保留。第四批再移除 `jable`、`300fenlei` 兩個 18+ 目錄（爬蟲已複製至 `basic_refs/{js,lib}`；`reference_file/jar/h.jar` 原檔保留供 mix.json 酷云）。歷史殘留資源不在本輪刪除範圍。
+`site_file/` 現有 36 個站台目錄。2026-12-02 第三批移除 18 個僅被 direct18／temp18 引用的 18+／直播目錄（18av、astalavr、beeg、cableav、eporner、hqporner、jabletv、missav、missav2、pornhub、pornone、spankbang、sszhibo、xhamster、xnxx、xvideos、youporn、zhibo）與 `basic_refs/lib/Missav2.js`（temp18 Missav 重複副本）；`guanyuan360js` 仍被 temp.json 引用，保留。第四批再移除 `jable`、`300fenlei` 兩個 18+ 目錄（爬蟲已複製至 `basic_refs/{js,lib}`；`reference_file/jar/h.jar` 原檔保留供 mix.json 酷云）。2026-12-03 第五批移除 6 個隨 mix.json 站台搬走而不再被引用的爬蟲目錄：yingshinongminyingshijs／yingshiurlebirdfeijs／yingshikaiyanshipinjs／dongmanqukanbajs／yinpina8yinyuejs（drpy2 規則檔複製至 `basic_refs/lib/`）與 hongguoduanju（爬蟲複製至 `basic_refs/py/红果短剧.py`）。歷史殘留資源不在本輪刪除範圍。
 
 ## 處理紀錄（加入／搬移／移植／修復）
 
@@ -157,19 +174,23 @@ JSON 直連），用作移植 A/B 驗證；現已同步為 `basic.json` 的全�
 | 2026-12-02 | 第三批：18+／直播十九站併入 basic.json（33→52）——direct18.json 15 站＋temp18.json 4 站（直播／ss直播／vnzyz／jingpinx；Missav 重複取 direct18 版）；爬蟲複製至 `basic_refs/{lib,js}` 改相對引用；移除 direct18.json／temp18.json 兩配置、18 個 site_file 目錄、`basic_refs/lib/Missav2.js`；52 站 `do=load` 全 `ok:true`，XNXX／越南／精品下 m3u8 播放通過 | 18AV／CableAV／Jable／Missav／Pornhub／YouPorn／PornOne／XVideos／XNXX／HQPorner／Beeg／SpankBang／xHamster／AstalaVR／Eporner／直播／ss直播／vnzyz／jingpinx | direct18.json／temp18.json → basic.json；site_file 18 目錄與 basic_refs/lib/Missav2.js 移除 | 9d6ed62 |
 | 2026-12-02 | 18+／直播十九站自 `basic.json` 抽離為獨立 `basic18.json`（basic.json 52→33、basic18.json 19 站）；basic18.json 自足（`spider`／parses 52／flags 61 與 basic.json 相同、引用皆 `./basic_refs/...`）；兩配置 `do=load` 皆 `ok:true`（basic18 上下文 XNXX 搜尋 36 筆）；basic.json 回復 13 採集＋10 專屬 JS＋7 drpy2＋3 per-site JAR 組成 | 第三批十九站 | basic.json → basic18.json | 2af4fde |
 | 2026-12-02 | 第四批：mix18.json 十四站全部併入 `basic18.json`（19→32）後移除該配置；Jable 改由專屬 `basic_refs/js/jable.js` 取代 drpy2 `JableSearchFix7`（三層優先序 ①＞③；修復搜尋呼叫基底未實作方法：新增搜尋卡片解析＋多候選策略＋標題／集數行乾淨化，搜尋／詳情／播放抽測通過）；300分类 用 per-site `jar/h.jar`＋`lib/300分类.json`（複製至 basic_refs/，原檔保留）；十二採集直連照登；十四站 `do=load`／home／category／search／detail／play 全抽測通過（m3u8 十站 200、300分类 parse 200；91md／bt4 example.com 佔位、madouse 樣品 404、jable 三群組分類 0 筆 → UNFIXED §13–15；2026-12-02 複測三項皆已修復，移入「已於本輪修復」）；移除 mix18.json、site_file/jable、site_file/300fenlei、basic_refs/lib/JableSearchFix7.js | jable、csp_XYQHiker_300分类、91md、鲨鱼、155zy.com、jkunzy.com、lebozy.com、senlinzy.com、didizy.com、laosebizy.com、fhapi9.com、madouse.la、lajiaozy.com、bt4.cc | mix18.json → basic18.json；site_file/jable/js/jable.js → basic_refs/js/jable.js（改寫）；reference_file/jar/h.jar＋site_file/300fenlei/XYQHiker/300分类.json → basic_refs/{jar,lib} | cdf10c9 |
-| 2026-12-03 | 依需求只留點播：basic.json 移除廣播迷FM、虎牙直播（33→31）、basic18.json 移除直播、ss直播（32→30）、兩檔空 `lives` 欄位移除；base.json 同步 33→31；basic_refs 移除 5 檔案（js/huya.js、lib/广播迷FM.js、lib/lf_live_min.js、js/lf_live1.txt、lib/ss直播.js）；UNFIXED §11 隨站結清 | 廣播迷FM、huya、lf_js_lf_live、drpy_js_ss直播 | basic.json／basic18.json／base.json → 同檔；五檔案移除 | 本輪提交 |
+| 2026-12-03 | 依需求只留點播：basic.json 移除廣播迷FM、虎牙直播（33→31）、basic18.json 移除直播、ss直播（32→30）、兩檔空 `lives` 欄位移除；base.json 同步 33→31；basic_refs 移除 5 檔案（js/huya.js、lib/广播迷FM.js、lib/lf_live_min.js、js/lf_live1.txt、lib/ss直播.js）；UNFIXED §11 隨站結清 | 廣播迷FM、huya、lf_js_lf_live、drpy_js_ss直播 | basic.json／basic18.json／base.json → 同檔；五檔案移除 | 4e4913d |
+| 2026-12-03 | 第五批：mix.json 十個點播站 → basic.json（31→41，mix 92→82）——5 drpy2（去看吧／A8音乐／农民影视／UrleBird[飞]／开眼视频；規則複製至 `basic_refs/lib/`）、红果短剧（Chaquopy `py/红果短剧.py`，新 `basic_refs/py/` 目錄首入；本輪爬蟲端放寬 4 處 `v1_` vid 閘門）、星芽短剧（per-site `jar/spider.qist_tvbox.jar`）、光影／视界／剧圈（per-site `jar/fan.txt`，複製自 reference_file、原檔保留）；六個 site_file 目錄移除；六項實測 8 站通過（h264/aac 三秒解碼）、九類搜尋矩陣（红果 9/9、星芽 8/9、视界 7/9、去看吧 4/9、A8 1/9、光影 0/9、剧圈 0/9）；UNFIXED 新增 §11 剧圈／§12 光影／§13 红果（未修復 10→13 項）；ADD_SITE.md §3–4 補 `py/` 目錄與 fan.txt 先例 | 去看吧、A8音乐、农民、UrleBird[飞]、开眼、红果短剧、星芽短剧、光影、视界、剧圈 | mix.json → basic.json；site_file 6 目錄 → basic_refs/{lib,py}；reference_file/jar/{fan.txt,spider.qist_tvbox.jar}（原檔保留） → basic_refs/jar/ | 本輪提交 |
 
 2026-12-02 處理紀錄：第二批十站 mix.json → basic.json（23→33）；博看兩版整合為獨立 JS；mix 最終 144 條目；清除七個無引用 site_file 目錄。第三批 18+／直播十九站 direct18／temp18 → basic.json（33→52）；移除兩配置、18 個 site_file 目錄與 `basic_refs/lib/Missav2.js`。同日 18+／直播十九站自 basic.json 抽離為獨立 `basic18.json`（basic.json 回復 33）。同日第四批 mix18 十四站全部併入 `basic18.json`（19→32）後移除該配置；Jable 改專屬 `js/jable.js` 並修復搜尋（多候選策略）；300分类 per-site `jar/h.jar` 端到端 `do=parse` 通過；十四站全抽測（m3u8 十站 200；91md／bt4／madouse 三項 UNFIXED 登記）。保留 360 官源 3/6 可播、廣播迷直播實播證據不足與所有抽測限制（18+ 批次未跑完整矩陣）。同日第五輪對 UNFIXED 全部登記項做實機複測：5 項修復（兔小貝裝置逾時回復、博看音訊 m4a 200 可實播、91md／bt4 m3u8 恢復真實 CDN、madouse 現行檔 m3u8 200、Jable setClasses 改抓 /categories/ 12 真實子分類 → 14 分類全有影片＋六項抽測）移入 UNFIXED「已於本輪修復」；360（3/6）、索尼（播放 200）、厂长（部分作品 200）、荐片（預設首線 200）、567／王子／極速／好看（未變）現況更新；UNFIXED 由 15 項重編號為 11 項。報告：`basic_refs/DEC02B_ADDED_SITES.md`；提交可由本段檔案歷史查得。
 
 本日（2026-12-03）處理紀錄：依需求只留點播站台與功能——`basic.json` 移除廣播迷FM、虎牙直播（33→31）、`basic18.json` 移除直播、ss直播（32→30），兩檔空的 `lives` 欄位一併移除；`base.json` 同步移除同兩站（33→31）。basic_refs 移除五個不再被引用的直播爬蟲檔案：`js/huya.js`、`lib/广播迷FM.js`、`lib/lf_live_min.js`、`js/lf_live1.txt`、`lib/ss直播.js`；qist drpy2 引擎因 360影视 保留、`js/spider.js` 及其 lib 閉包因 jable 保留。UNFIXED §11 广播迷FM 隨站結清（未修復 11→10 項）。
+
+本日（2026-12-03）第五批：mix.json 十個點播站 → basic.json（31→41；mix 92→82）。5 站 drpy2＋`basic_refs/lib/` 規則（去看吧／A8音乐／农民影视／UrleBird[飞]／开眼视频；規則檔自 site_file 複製，六個不再被引用的 site_file 目錄移除）；红果短剧 新 `basic_refs/py/` 目錄（Chaquopy 自足爬蟲 `红果短剧.py`；本輪爬蟲端放寬 4 處 `v1_` vid 閘門——原 `.isdigit()` 判斷把現行 `v1_<hex>` vid 恒判畸形、落入「parse:1＋首頁 URL」回退死胡同、進不了本機流服務——見 UNFIXED §13）；星芽短剧 per-site `jar/spider.qist_tvbox.jar`（csp_ShortXingya）；光影／视界／剧圈 per-site `jar/fan.txt`（csp_T4Guard／csp_App99Guard／csp_AppSxGuard，三站共用同一 JAR；`reference_file/jar/fan.txt` 原檔保留供其他配置）。六項實機測試：8 站通過（去看吧 1444s／A8 497s／农民 1501s／UrleBird 直連 mp4 106s／开眼 111s／星芽 直連 mp4 186s／光影 6010s／视界 5417s，皆 h264+aac 三秒解碼），红果短剧 播放暫不可用（上游 `multi_video_model` 200 空體，§13）、剧圈 整站空（§11）。九類多語言搜尋矩陣（繁中／简中／EN／日文／韩文／长／短／空格／混搭）：红果 9/9、星芽 8/9（韩 0）、视界 7/9（韩／长 0）、去看吧 4/9（站方索引以精確匹配為主）、A8 1/9（短「周」14 筆）、光影 0/9（§12 伺服器端）、剧圈 0/9（§11）。UNFIXED 10→13 項。
 
 ## 目錄規則
 
 - `basic_refs/`：只放 `basic.json`／`basic18.json` 引用的爬蟲及其相關檔案與追蹤文件（自足規則，
   見 ADD_SITE.md §3）；未被引用的爬蟲資源檔應移除。
   - `basic_refs/js/`：10 個專屬 JS 爬蟲（9 站＋jable）＋虎牙基底 `spider.js`（jable 仍引用，保留）＋drpy2 的 `模板.js` 動態依賴；`lf_live1.txt` 與 `huya.js` 2026-12-03 隨直播站移除。
-  - `basic_refs/lib/`：兩版 drpy2 引擎（`drpy2.min.js`＋`drpy2.min.qist_tvbox.js`，後者因 360影视 保留）、21 站規則（basic.json 6 站＋basic18.json 14 18+＋300分类；广播迷FM／ss直播／Jable 規則隨站移除）＋虎牙／引擎依賴閉包（`js/spider.js` 仍被 jable 引用）；包含以字串載入的 cheerio／gbk／模板等依賴，不能只用靜態 import 掃描決定刪除。
-  - `basic_refs/jar/`：spider.jar、XYQ.jar、linghu.jar、spider.qist_tvbox.jar、h.jar。
+  - `basic_refs/lib/`：兩版 drpy2 引擎（`drpy2.min.js`＋`drpy2.min.qist_tvbox.js`，後者因 360影视 保留）、26 站規則（basic.json 11 站＋basic18.json 14 18+＋300分类；广播迷FM／ss直播／Jable 規則隨站移除）＋虎牙／引擎依賴閉包（`js/spider.js` 仍被 jable 引用）；包含以字串載入的 cheerio／gbk／模板等依賴，不能只用靜態 import 掃描決定刪除。
+  - `basic_refs/jar/`：spider.jar、XYQ.jar、linghu.jar、spider.qist_tvbox.jar、h.jar、fan.txt（2026-12-03 第五批：光影／视界／剧圈 per-site Guard JAR）。
+  - `basic_refs/py/`：自足 Python（Chaquopy）爬蟲——目前僅 `红果短剧.py`（2026-12-03 第五批，此目錄首入；僅依賴 `requests`，AES 解密在缺 `cryptography`／`pycryptodome` 時純 Python 回退，無 import 兄弟檔；內部本機 ThreadingHTTP 流服務綁 127.0.0.1:10010，`/hg.mp4` Range 流＋`/hg_dm` 彈幕）。
   - 追蹤文件（`UNFIXED.md`、`TEST_*.md`、`*_RESULTS.md/.json`、`*_DIAGNOSIS.md/.json`、
     `DEVICE_RESULTS.*`、`IKUN_SEARCH_RESULTS.md`、`DEC02_ADDED_SITES.md`）不在清理之列。
 - `reference_file/jar/`：全域 JAR（`spider.jar`）與移植來源 JAR（`spider.qist_tvbox.jar` 等）；

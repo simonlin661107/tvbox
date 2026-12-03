@@ -335,6 +335,105 @@
       "filterable": 1,
       "changeable": 1,
       "playerType": 2
+    },
+    {
+      "key": "drpy_js_去看吧",
+      "name": "动漫 | 去看吧[js]",
+      "type": 3,
+      "api": "./basic_refs/lib/drpy2.min.js",
+      "ext": "./basic_refs/lib/去看吧.js",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "drpy_js_A8音乐",
+      "name": "音频 | A8音乐[js]",
+      "type": 3,
+      "api": "./basic_refs/lib/drpy2.min.js",
+      "ext": "./basic_refs/lib/A8音乐.js",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "drpy_js_农民",
+      "name": "影视 | 农民影视[js]",
+      "type": 3,
+      "api": "./basic_refs/lib/drpy2.min.js",
+      "ext": "./basic_refs/lib/农民影视.js",
+      "searchable": 0,
+      "quickSearch": 0
+    },
+    {
+      "key": "drpy_js_UrleBird[飞]",
+      "name": "影视 | UrleBird[飞][js]",
+      "type": 3,
+      "api": "./basic_refs/lib/drpy2.min.js",
+      "ext": "./basic_refs/lib/UrleBird[飞].js",
+      "searchable": 0,
+      "quickSearch": 0
+    },
+    {
+      "key": "drpy_js_开眼视频",
+      "name": "影视 | 开眼视频[js]",
+      "type": 3,
+      "api": "./basic_refs/lib/drpy2.min.js",
+      "ext": "./basic_refs/lib/开眼视频.js",
+      "searchable": 0,
+      "quickSearch": 0
+    },
+    {
+      "key": "红果短剧",
+      "name": "红果 • 短剧",
+      "type": 3,
+      "api": "./basic_refs/py/红果短剧.py",
+      "genre": "shortdrama",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "星芽短剧",
+      "name": "星芽 • 短剧",
+      "type": 3,
+      "api": "csp_ShortXingya",
+      "genre": "shortdrama",
+      "jar": "./basic_refs/jar/spider.qist_tvbox.jar;md5;22f033e29be68cd8aac3280c364903f8",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "光影",
+      "name": "🌞光影┃不卡",
+      "type": 3,
+      "api": "csp_T4Guard",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0,
+      "ext": "rfOIzPkSUkANv6AT2prC8en3+Trbx4j10CIoZMv3Ag4bdEYQqTMqu/Z3YPtC2NJv6n6YeZdgyWlo4WJjBL5gUt6B7LvCEDT4CLrWka31GRq7jwVkfQRB/Jy9HkG7E8xUBIJi5DdVFk3qAuGnwUWqQNRblRxzHW+tdSm6zoFcG/QkZ97bzWOXn0fzbgwjBDkBHgcPIYjlULlctCNKgJ9DzGNSl+zMZDZgmxczsZeeahRS38Cst3qvaHn1T2lmLBGVGXPaRovi77LPRRDOJSNRrdpvCHdRikYwgar0MU56hXMGeGBiKp/OmGTIYR8dFRGvZ/m8xGOqs8U13h6wvADOGlYoP9VaQBqTcDnz9Q0Urhw3oFXWyvIlUrDhX9la5L2NYzagbyk3afqhxeSXXp07nAFsNy2CojHRTbmz4eohLoIJTSi2DzPpheVx1DAapfgRdTc7Ax5ddYpN338GiDAa0GnEgLe04a1pZ5jF+/Q7HJswqlSO+DXCQ3FjRbb/ZPQcozcCWwzhUHE1QUAt799V9DPMuiHGyudIcZarGQmezB+Lb45RdHIRy0PXD+NRVPJlfDFD5FMGSqsiVklibvuwlVHT8J5vHgh/1nEZoI1RlYYLrkjTts2EeQmrpB/sgLyo1vnjFw==",
+      "jar": "./basic_refs/jar/fan.txt;md5;9d5f341aa5f3353b50cc3bc16b4f3e8a"
+    },
+    {
+      "key": "视界",
+      "name": "🌸茉莉┃多线",
+      "type": 3,
+      "api": "csp_App99Guard",
+      "timeout": 10,
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "ext": "rfOX1voDIQhH8epBwtCFsuby/mmdmIu8kGlnJc+7VkMRLQ1K+jMy+KN1MKQe0MZ6tmGSO5oFzD8/vWwiSqEpFczDqLrdGT3iH6fZmryrFzKijwYkJUMctdztE0O4CsgYZdBu8XhZSwuhSqqllQz4AZMa1l0sT+1NrbhNIxHkrY0upiYSTLNqEaledgZikMCviOXWr3cPBP4COOeoGUyJSJrrybmUppnWGeDAOHhHOVUSXjwSb+QQvcJIT2lmrf1Bk68myGs7qOqc19tD/rnzf2WOb2MzJZqtURBmUFgaW6ea2dL8OPSpSeVAvaGCAnqwuUNGE9hHpK8jfOs0bLJRdkFLnijAn5Q+ofVM5hgGb8c=",
+      "jar": "./basic_refs/jar/fan.txt;md5;9d5f341aa5f3353b50cc3bc16b4f3e8a"
+    },
+    {
+      "key": "剧圈",
+      "name": "🐻剧圈┃多线",
+      "type": 3,
+      "api": "csp_AppSxGuard",
+      "timeout": 10,
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "ext": "rfOX1voDIQhH8epBwpmIsuSluiuZl4+/lm1iJsy3HwNWMxpf9CY77fshI+kByoxy7DyPatUZ1jk0ty1p",
+      "jar": "./basic_refs/jar/fan.txt;md5;9d5f341aa5f3353b50cc3bc16b4f3e8a"
     }
   ],
   "parses": [

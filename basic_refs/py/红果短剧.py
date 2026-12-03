@@ -1412,7 +1412,7 @@ class _StreamHandler(BaseHTTPRequestHandler):
         if not video_id:
             video_id = parsed.path.rsplit("/", 1)[-1].split(".")[0]
         return {
-            "vid": video_id if video_id.isdigit() else "",
+            "vid": video_id if (video_id.isdigit() or video_id.startswith("v1_")) else "",
             "quality": (query.get("q") or ["1080"])[0],
             "device_id": (query.get("did") or [""])[0],
             "install_id": (query.get("iid") or [""])[0],
@@ -1444,7 +1444,7 @@ class _StreamHandler(BaseHTTPRequestHandler):
         fmt = ((query.get("fmt") or ["xml"])[0] or "xml").lower()
         did = (query.get("did") or [""])[0]
         iid = (query.get("iid") or [""])[0]
-        if not str(vid).isdigit():
+        if not vid or (not vid.isdigit() and not vid.startswith("v1_")):
             self._fail(400, b"missing vid")
             return
         if not sid:
@@ -5093,7 +5093,10 @@ class Spider(_BaseSpider):
                 break
         q = line_q if token_q == "1080" and str(flag) else token_q
         q = q if q in _QUALITY_LINE_NAME_TO_Q else "1080"
-        if not str(vid).isdigit():
+        # vid 現行為 'v1_<hex>' 格式（detailContent 由 API vid_list 產出）；
+        # 僅纯數字或 v1_ 前綴進入本機流服務，空/其他畸形 token 仍回退首頁。
+        vid_s = str(vid)
+        if not vid_s or (not vid_s.isdigit() and not vid_s.startswith("v1_")):
             return {
                 "parse": 1,
                 "jx": 0,
@@ -5199,7 +5202,7 @@ class Spider(_BaseSpider):
             or param.get("mediaId")
             or ""
         ).strip()
-        if not vid or not str(vid).isdigit():
+        if not vid or (not vid.isdigit() and not vid.startswith("v1_")):
             for _key, value in param.items():
                 text = str(value or "").strip()
                 if text.isdigit() and len(text) >= 10:

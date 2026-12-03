@@ -53,11 +53,14 @@
    也先試移植成獨立 .js（先例：`spider.qist_tvbox.jar` → gulu/appget/qimao/hema/weiguan/haokan，commit 7192d2f）。
 2. **次選：站台專屬 `.jar`**（該站有專屬 JAR、又移植不成獨立 .js 時）：把該站的 JAR 複製到
    `basic_refs/jar/` 並以 per-site `jar` 欄位引用（先例：`csp_Ikanbot`→`XYQ.jar`、
-   `灵虎`→`linghu.jar`、`厂长影视`→`spider.qist_tvbox.jar`）。**此層優先於「原始爬蟲檔案」**：
+   `灵虎`→`linghu.jar`、`厂长影视`→`spider.qist_tvbox.jar`、
+   `光影`／`视界`／`剧圈`→`fan.txt`（csp_T4Guard／csp_App99Guard／csp_AppSxGuard，2026-12-03））。**此層優先於「原始爬蟲檔案」**：
    有站專屬 JAR 就不要退回通用 drpy2 引擎。
-3. **末選：原始爬蟲檔案**（前兩層都做不到才用）：沿用原站的原始爬蟲——drpy2 引擎＋per-site 規則檔，
-   或來源倉庫的原始 spider 檔——以 `basic_refs/lib/drpy2*.js`＋規則檔形式引用
-   （現況 6 站：drpy_js_量子资源／567电影院／人人影视／360影视／兔小贝／快看；广播迷FM 2026-12-03 隨直播站移除）。
+3. **末選：原始爬蟲檔案**（前兩層都做不到才用）：沿用原站的原始爬蟲——drpy2 引擎＋per-site 規則檔
+   （以 `basic_refs/lib/drpy2*.js`＋規則檔形式引用；現況 11 站：量子资源／567电影院／人人影视／360影视／兔小贝／快看／
+   去看吧／A8音乐／农民影视／UrleBird[飞]／开眼视频，後五站為 2026-12-03 第五批新登；广播迷FM 2026-12-03 隨直播站移除），
+   或 Python（Chaquopy）爬蟲——自足單檔放 `basic_refs/py/`（先例 红果短剧.py，2026-12-03：
+   僅依賴 `requests`、AES 解密在缺 `cryptography`／`pycryptodome` 時純 Python 回退、無 import 兄弟檔）。
 4. **自足規則（三層皆然）**：`basic.json` 引用的爬蟲與其相關檔案（import 兄弟檔、JAR、規則檔）
    一律**複製一份**至 `site_online/basic_refs/` 對應子目錄，並以相對路徑
    `./basic_refs/...` 引用；不得指向 `reference_file/` 或 `site_file/`（原檔保留在來源目錄，
@@ -66,17 +69,20 @@
 
 ## 4. 登記 basic.json
 
-欄位慣例（對照現行 31 站）：
+欄位慣例（對照現行 41 站）：
 
 - `key` 唯一（App 站台識別）；`name` 顯示名。
 - `type`：0=XML 採集、1=JSON 採集、3=JS 爬蟲。
 - `api`：本機爬蟲用相對路徑——獨立 JS 用 `./basic_refs/js/<name>.js`、
-  drpy2 引擎站用 `./basic_refs/lib/drpy2*.js`；採集站用 http(s) URL。
+  drpy2 引擎站用 `./basic_refs/lib/drpy2*.js`、Python（Chaquopy）爬蟲用 `./basic_refs/py/<name>.py`；
+  採集站用 http(s) URL。
 - `searchable`／`quickSearch`：**以實測為準**——伺服器端不支援搜尋就設 0（先例：索尼、好看短剧）。
 - 必要時：`header`（UA 等，先例 jszy）、`ext`（APP 站參數，先例 王子）、
   `genre`（如 `shortdrama`）、`changeable`／`filterable`、
   `jar`（per-site JAR，先例 csp_Ikanbot → `./basic_refs/jar/XYQ.jar`、
-  灵虎 → `./basic_refs/jar/linghu.jar`；僅對該站生效）。
+  灵虎 → `./basic_refs/jar/linghu.jar`、
+  光影／视界／剧圈 → `./basic_refs/jar/fan.txt`（csp_T4Guard／csp_App99Guard／csp_AppSxGuard，2026-12-03）；
+  僅對該站生效）。
 - drpy2 型引擎站（`api` 指向 `./basic_refs/lib/drpy2*.js`＋ext 規則檔，
   先例 drpy_js_量子资源 → `./basic_refs/lib/drpy2.min.js`＋`./basic_refs/lib/量子资源.js`）：
   - drpy2 的 import 相關檔（`cheerio.min.js`、`crypto-js.js`、`jsencrypt.js`、`gbk.js`、
