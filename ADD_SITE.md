@@ -52,15 +52,16 @@
    能取得該站的 API 契約（直接 JSON／MacCMS／自研介面）就應寫成獨立 .js；哪怕來源只有 JAR，
    也先試移植成獨立 .js（先例：`spider.qist_tvbox.jar` → gulu/appget/qimao/hema/weiguan/haokan，commit 7192d2f）。
 2. **次選：站台專屬 `.jar`**（該站有專屬 JAR、又移植不成獨立 .js 時）：把該站的 JAR 複製到
-   `basic_refs/jar/` 並以 per-site `jar` 欄位引用（先例：`csp_Ikanbot`→`XYQ.jar`、
-   `灵虎`→`linghu.jar`、`厂长影视`→`spider.qist_tvbox.jar`、
-   `光影`／`视界`／`剧圈`→`fan.txt`（csp_T4Guard／csp_App99Guard／csp_AppSxGuard，2026-12-03））。**此層優先於「原始爬蟲檔案」**：
+   `basic_refs/jar/` 並以 per-site `jar` 欄位引用（先例：`csp_Ikanbot`→`XYQ.jar`、`灵虎`→`linghu.jar`、
+   `厂长影视`／`星芽短剧`／2026-12-03 第六批 26 站→`spider.qist_tvbox.jar`（basic 計 28 站）、
+   `光影`／`视界`／`剧圈`（第五批）／Dm84／糯米／立播／比特／奥特／Aid／MTV1／奶酪／有声小说（第六批）→`fan.txt`（計 12 站，皆 csp_*Guard）、
+   `酷云`→`h.jar`＋`basic_refs/ext/酷云.json`（csp_XBiubiu，第六批；`ext/` 為非 JS／Python 靜態擴展檔目錄，本目錄首入））。**此層優先於「原始爬蟲檔案」**：
    有站專屬 JAR 就不要退回通用 drpy2 引擎。
 3. **末選：原始爬蟲檔案**（前兩層都做不到才用）：沿用原站的原始爬蟲——drpy2 引擎＋per-site 規則檔
-   （以 `basic_refs/lib/drpy2*.js`＋規則檔形式引用；現況 11 站：量子资源／567电影院／人人影视／360影视／兔小贝／快看／
-   去看吧／A8音乐／农民影视／UrleBird[飞]／开眼视频，後五站為 2026-12-03 第五批新登；广播迷FM 2026-12-03 隨直播站移除），
+   （以 `basic_refs/lib/drpy2*.js`＋規則檔形式引用；現況 19 站：量子资源／567电影院／人人影视／360影视／兔小贝／快看／
+   去看吧／A8音乐／农民影视／UrleBird[飞]／开眼视频（至 2026-12-03 第五批），＋第六批 8 站 6V新版[磁]／DJ音乐／好趣网／有声绘本网／百忙无果／网易公版影像／路漫漫／酷6网；广播迷FM 2026-12-03 隨直播站移除），
    或 Python（Chaquopy）爬蟲——自足單檔放 `basic_refs/py/`（先例 红果短剧.py，2026-12-03：
-   僅依賴 `requests`、AES 解密在缺 `cryptography`／`pycryptodome` 時純 Python 回退、無 import 兄弟檔）。
+   僅依賴 `requests`、AES 解密在缺 `cryptography`／`pycryptodome` 時純 Python 回退、無 import 兄弟檔；2026-12-03 第六批再加 Didahd／Ncat／OleLive／TVB云播／世界听书／华谊影视 六個同規格自足爬蟲，本目錄 1→7 個）。
 4. **自足規則（三層皆然）**：`basic.json` 引用的爬蟲與其相關檔案（import 兄弟檔、JAR、規則檔）
    一律**複製一份**至 `site_online/basic_refs/` 對應子目錄，並以相對路徑
    `./basic_refs/...` 引用；不得指向 `reference_file/` 或 `site_file/`（原檔保留在來源目錄，
@@ -69,7 +70,7 @@
 
 ## 4. 登記 basic.json
 
-欄位慣例（對照現行 41 站）：
+欄位慣例（對照現行 91 站）：
 
 - `key` 唯一（App 站台識別）；`name` 顯示名。
 - `type`：0=XML 採集、1=JSON 採集、3=JS 爬蟲。
@@ -77,11 +78,14 @@
   drpy2 引擎站用 `./basic_refs/lib/drpy2*.js`、Python（Chaquopy）爬蟲用 `./basic_refs/py/<name>.py`；
   採集站用 http(s) URL。
 - `searchable`／`quickSearch`：**以實測為準**——伺服器端不支援搜尋就設 0（先例：索尼、好看短剧）。
-- 必要時：`header`（UA 等，先例 jszy）、`ext`（APP 站參數，先例 王子）、
+- 必要時：`header`（UA 等，先例 jszy）、`ext`（APP 站參數，先例 王子；
+  或本地靜態擴展檔，先例 酷云 → `./basic_refs/ext/酷云.json`，2026-12-03 第六批）、
   `genre`（如 `shortdrama`）、`changeable`／`filterable`、
   `jar`（per-site JAR，先例 csp_Ikanbot → `./basic_refs/jar/XYQ.jar`、
   灵虎 → `./basic_refs/jar/linghu.jar`、
-  光影／视界／剧圈 → `./basic_refs/jar/fan.txt`（csp_T4Guard／csp_App99Guard／csp_AppSxGuard，2026-12-03）；
+  厂长影视／星芽短剧／第六批 26 站 → `./basic_refs/jar/spider.qist_tvbox.jar`、
+  光影／视界／剧圈（第五批）／第六批 9 站 → `./basic_refs/jar/fan.txt`（皆 csp_*Guard）、
+  酷云 → `./basic_refs/jar/h.jar`＋ext `./basic_refs/ext/酷云.json`（csp_XBiubiu，2026-12-03 第六批）；
   僅對該站生效）。
 - drpy2 型引擎站（`api` 指向 `./basic_refs/lib/drpy2*.js`＋ext 規則檔，
   先例 drpy_js_量子资源 → `./basic_refs/lib/drpy2.min.js`＋`./basic_refs/lib/量子资源.js`）：
