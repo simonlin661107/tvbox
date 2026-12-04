@@ -12,8 +12,8 @@ var rule = {
         'Referer': 'https://cableav.video/'
     },
     timeout: 10000,
-    class_name: '最新发布&国产视频&国产新片',
-    class_url: 'latest&guochanav.html&guochanxinpian.html',
+    class_name: '最近更新&AV大全&探花&国内片商&自拍流出&网红直播&OnlyFans',
+    class_url: 't/latest&t/AV%E5%A4%A7%E5%85%A8&t/%E6%8E%A2%E8%8A%B1&t/%E5%9B%BD%E5%86%85%E7%89%87%E5%95%86&t/%E8%87%AA%E6%8B%8D%E6%B5%81%E5%87%BA&t/%E7%BD%91%E7%BA%A2%E7%9B%B4%E6%92%AD&t/OnlyFans',
     play_parse: true,
     limit: 24,
     lazy: `js:
@@ -27,13 +27,22 @@ var rule = {
         }
         let html = request(input);
         let playUrl = '';
-        let iframeMatch = html.match(/<iframe[^>]+src="([^"]*\\/index\\/data\\/dplayer\\.html\\?video=[^"]+)"/);
-        if (iframeMatch) {
-            let iframeSrc = iframeMatch[1];
-            if (!/^https?:/.test(iframeSrc)) iframeSrc = HOST + iframeSrc;
-            let videoMatch = iframeSrc.match(/[?&]video=([^&]+)/);
+        let v2Match = html.match(/<iframe[^>]+src="([^"]*\\/player\\?video=[^"]+)"/);
+        if (v2Match) {
+            let videoMatch = v2Match[1].match(/[?&]video=([^&]+)/);
             if (videoMatch) {
-                try { playUrl = decodeURIComponent(videoMatch[1]); } catch (e) {}
+                try { playUrl = decodeURIComponent(videoMatch[1]); } catch (e) { playUrl = videoMatch[1]; }
+            }
+        }
+        if (!playUrl) {
+            let iframeMatch = html.match(/<iframe[^>]+src="([^"]*\\/index\\/data\\/dplayer\\.html\\?video=[^"]+)"/);
+            if (iframeMatch) {
+                let iframeSrc = iframeMatch[1];
+                if (!/^https?:/.test(iframeSrc)) iframeSrc = HOST + iframeSrc;
+                let videoMatch = iframeSrc.match(/[?&]video=([^&]+)/);
+                if (videoMatch) {
+                    try { playUrl = decodeURIComponent(videoMatch[1]); } catch (e) {}
+                }
             }
         }
         if (!playUrl) {
@@ -56,7 +65,7 @@ var rule = {
             })
         } : input;
     `,
-    推荐: 'article.post-item;h3.post-title a&&Text;img&&src;.date-time time&&Text;h3.post-title a&&href',
+    推荐: 'article.post-item;h3.post-title a&&Text;img&&data-src;.date-time time&&Text;h3.post-title a&&href',
     一级: `js:
         function normalizeUrl(url) {
             let value = (url || '').trim();
@@ -68,20 +77,29 @@ var rule = {
         }
         function parseCards(html) {
             let list = [];
-            let blocks = html.match(/<article[^>]*class="[^"]*post-item[^"]*"[\s\S]*?<\/article>/g) || [];
+            let blocks = html.match(/<article[^>]*class="[^"]*post-item[^"]*"[\\s\\S]*?<\\/article>/g) || [];
             for (let i = 0; i < blocks.length; i++) {
                 let block = blocks[i];
                 let hrefMatch = block.match(/<a[^>]*href="([^"]+)"[^>]*class="blog-img/)
-                    || block.match(/<h3[^>]*post-title[^>]*>[\s\S]*?<a[^>]*href="([^"]+)"/);
+                    || block.match(/<h3[^>]*post-title[^>]*>[\\s\\S]*?<a[^>]*href="([^"]+)"/);
                 let picMatch = block.match(/<img[^>]*data-src="([^"]+)"/)
                     || block.match(/<img[^>]*src="([^"]+)"/);
-                let titleMatch = block.match(/<h3[^>]*post-title[^>]*>[\s\S]*?<a[^>]*title="([^"]*)"/)
-                    || block.match(/<h3[^>]*post-title[^>]*>[\s\S]*?<a[^>]*>([\s\S]*?)<\/a>/);
-                let timeMatch = block.match(/<time[^>]*>([^<]+)<\/time>/);
+                let title = '';
+                let t1 = block.match(/<h3[^>]*post-title[^>]*>[\\s\\S]*?<a[^>]*title="([^"]*)"/);
+                if (t1 && t1[1].trim()) title = t1[1];
+                if (!title) {
+                    let t2 = block.match(/<h3[^>]*post-title[^>]*>[\\s\\S]*?<a[^>]*>([\\s\\S]*?)<\\/a>/);
+                    if (t2 && t2[1].trim()) title = t2[1];
+                }
+                if (!title) {
+                    let t3 = block.match(/<a[^>]*class="blog-img"[^>]*title="([^"]*)"/) || block.match(/<a[^>]*title="([^"]*)"[^>]*class="blog-img/);
+                    if (t3 && t3[1].trim()) title = t3[1];
+                }
+                let timeMatch = block.match(/<time[^>]*>([^<]+)<\\/time>/);
                 let href = normalizeUrl(hrefMatch ? hrefMatch[1] : '');
                 let pic = normalizeUrl(picMatch ? picMatch[1] : '');
-                let title = (titleMatch ? titleMatch[1] : '').replace(/<[^>]+>/g, '').replace(/&hellip;/g, '...').replace(/\s+/g, ' ').trim();
-                let remark = timeMatch ? timeMatch[1].replace(/\s+/g, ' ').trim() : '';
+                title = title.replace(/<[^>]+>/g, '').replace(/&hellip;/g, '...').replace(/\\s+/g, ' ').trim();
+                let remark = timeMatch ? timeMatch[1].replace(/\\s+/g, ' ').trim() : '';
                 if (href && title) list.push({
                     vod_id: href,
                     vod_name: title,
@@ -93,7 +111,10 @@ var rule = {
         }
         let page = parseInt(MY_PAGE, 10) || 1;
         let path = MY_CATE;
-        if (page > 1) path += '-' + page + '.html';
+        if (page > 1) {
+            let sep = path.indexOf('?') >= 0 ? '&' : '?';
+            path += sep + 'page=' + page;
+        }
         let html = request(HOST + '/' + path);
         VODS = parseCards(html).slice(0, rule.limit);
     `,
@@ -122,7 +143,7 @@ var rule = {
     搜索: `js:
         function parseCards(html) {
             let list = [];
-            let blocks = html.match(/<article class="post-item[\\s\\S]*?<\\/article>/g) || [];
+            let blocks = html.match(/<article[^>]*class="[^"]*post-item[^"]*"[\\s\\S]*?<\\/article>/g) || [];
             for (let i = 0; i < blocks.length; i++) {
                 let block = blocks[i];
                 let hrefMatch = block.match(/<a[^>]*href="([^"]+)"[^>]*class="blog-img"/) || block.match(/<h3 class="entry-title h3 post-title">[\\s\\S]*?<a href="([^"]+)"/);

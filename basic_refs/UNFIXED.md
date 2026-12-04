@@ -335,6 +335,19 @@ uniform／roleplay／private-cam／uncensored／pov／groupsex／pantyhose／les
 隨之移除（`site_sources/` 上游鏡像與 `tools/` 追蹤快照仍保留原始檔）。此站不再列為未修復；
 同輪另移除虎牙直播、直播、ss直播 三站。
 
+### CableAV（basic18，drpy2＋`lib/CableAVSearchFix2.js`）— 選單＋播放經上游解析修復（2026-12-04）
+
+原非登記未修復項（2026-12-02 第三批加入時僅 load／home／play 抽測）。現象：選單（一級）崩潰——
+模板字串中單背斜線 regex 經 QuickJS 求值坍縮（`[\s\S]`→`[sS]`、`<\/article>`→`</article>`
+使 regex 提早終止 → invalid regular expression flags），且指向 `/guochanav.html` 等死頁；
+播放找不到來源（舊 `dplayer.html?video=` 已除、`single_video_url`／`source_file` 皆空 → parse:1
+直連嗅探只取得詳情頁）；推薦為佔位圖（`img&&src`）；搜尋結果卡片 `id` 在 `class` 前、原嚴格
+regex 失配。修復（只改規則檔、未改 App、`basic18.json` 未變）：選單改站台真實 7 標籤頁
+（`/t/*`＋`?page=N` 分頁）、regex 改雙背斜線、lazy 先嗅 `v2-player` iframe 之 m3u8
+（parse:0＋referer/origin、舊嗅探回退）、推薦 `data-src`、搜尋相容 `id` 前置卡片。
+實機複驗（2026-12-04）：home 12；7 分類×2 頁各 12 筆 0 缺；搜尋 加藤原创 1／三上悠亚 12／
+XJX771 1；詳情正常；播放直回 m3u8（200、vnd.apple.mpegurl）。
+
 ---
 
 ## 註記（2026-12-01 加入三站時發現）
