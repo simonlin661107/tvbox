@@ -77,7 +77,7 @@ App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直
 | drpy_js_CableAVSearchFix2 | CableAV | drpy2＋`lib/CableAVSearchFix2.js` | **2026-12-04 上游解析修復**：選單改站台真實 7 標籤頁（`/t/*`＋`?page=N` 分頁）、修一級模板字串 regex 轉義坍縮（QuickJS invalid flags 崩潰）、播放改嗅 `v2-player` iframe 之 m3u8（parse:0）、推薦改 `data-src`、搜尋相容 `id` 前置卡片；實機 7 分類×2 頁各 12 筆 0 缺、搜尋 3 組關鍵詞、詳情、播放 m3u8 200 全過 |
 | drpy_js_JableSearchFix7 | Jable | drpy2＋`lib/JableSearchFix7.js` | 已載入；**2026-12-02 第四批改由專屬 `js/jable.js` 取代**（三層優先序 ①＞③），規則檔隨之移除，見下 |
 | drpy_js_Missav | Missav | drpy2＋`lib/Missav.js`（direct18 版；temp18 missav2 版移除） | 首頁 24 筆通過 |
-| drpy_js_PornhubSearchPlayFix1 | Pornhub | drpy2＋`lib/PornhubSearchPlayFix1.js` | 已載入 |
+| drpy_js_PornhubSearchPlayFix1 | Pornhub | drpy2＋`lib/PornhubSearchPlayFix1.js` | **2026-12-06 縮圖＋播放修復**：縮圖 `vod_pic` 全補 `@Referer=https://www.pornhub.com/`（phncdn 縮圖無 Referer 回 403）；播放 `lazy` 已帶 `user-agent`＋`referer`＋`origin`（TS 段裸請求 410、帶 UA+Referer 200，App `setDefaultRequestProperties` 套用到 master/variant/TS 全鏈）；實機首頁／分類／搜尋（35/35）／詳情縮圖皆帶 `@Referer`、`do=parse` 回 UA+Referer、HLS master/variant/TS 全 200 |
 | drpy_js_YouPorn | YouPorn | drpy2＋`lib/YouPorn.js` | 已載入 |
 | drpy_js_PornOne | PornOne | drpy2＋`lib/PornOne.js` | 已載入 |
 | drpy_js_XVideosSearchPlayFix1 | XVideos | drpy2＋`lib/XVideosSearchPlayFix1.js` | 已載入 |

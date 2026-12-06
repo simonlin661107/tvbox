@@ -58,7 +58,7 @@ var rule = {
                 list.push({
                     vod_id: HOST + '/view_video.php?viewkey=' + key,
                     vod_name: title,
-                    vod_pic: pic,
+                    vod_pic: pic ? pic + "@Referer=https://www.pornhub.com/" : "",
                     vod_remarks: remark || 'Pornhub'
                 });
             });
@@ -89,7 +89,7 @@ var rule = {
                 list.push({
                     vod_id: HOST + '/view_video.php?viewkey=' + key,
                     vod_name: title,
-                    vod_pic: pic,
+                    vod_pic: pic ? pic + "@Referer=https://www.pornhub.com/" : "",
                     vod_remarks: remark || 'Pornhub'
                 });
             });
@@ -166,7 +166,7 @@ var rule = {
         }
         VOD = {
             vod_name: title,
-            vod_pic: pic,
+            vod_pic: pic ? pic + "@Referer=https://www.pornhub.com/" : "",
             vod_remarks: remark || 'Pornhub',
             vod_content: content,
             vod_play_from: playUrls.length ? 'Pornhub' : '',
@@ -238,7 +238,7 @@ var rule = {
                 list.push({
                     vod_id: HOST + '/view_video.php?viewkey=' + key,
                     vod_name: title,
-                    vod_pic: pic,
+                    vod_pic: pic ? pic + "@Referer=https://www.pornhub.com/" : "",
                     vod_remarks: remark || 'Pornhub'
                 });
             });
