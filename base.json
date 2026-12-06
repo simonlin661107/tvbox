@@ -266,11 +266,15 @@
       "quickSearch": 1
     },
     {
-      "key": "drpy_js_360影视",
+      "key": "360影视",
       "name": "360影视(JS)",
       "type": 3,
-      "api": "./basic_refs/lib/drpy2.min.qist_tvbox.js",
-      "ext": "./basic_refs/lib/360影视.js",
+      "api": "./basic_refs/js/sp360.js",
+      "ext": {
+        "box": "TVBox"
+      },
+      "playerType": 0,
+      "timeout": 30,
       "searchable": 1,
       "quickSearch": 1
     },
@@ -288,18 +292,20 @@
       "quickSearch": 0
     },
     {
-      "key": "drpy_js_兔小贝",
-      "name": "兔小贝(JS)",
+      "key": "兔小贝",
+      "name": "兔小贝",
       "type": 3,
-      "api": "./basic_refs/lib/drpy2.min.js",
-      "ext": "./basic_refs/lib/兔小贝.js",
+      "api": "csp_XYQHiker",
+      "jar": "./basic_refs/jar/XYQ.jar;md5;705ba6e23c4384c37a11dd904727520b",
+      "ext": "./basic_refs/lib/兔小贝.json",
       "style": {
         "type": "rect",
         "ratio": 1.597
       },
       "changeable": 0,
       "searchable": 1,
-      "quickSearch": 1
+      "quickSearch": 1,
+      "filterable": 1
     },
     {
       "key": "drpy_js_快看",
@@ -950,7 +956,8 @@
       "changeable": 1,
       "ext": {
         "Cloud-drive": "tvfan/Cloud-drive.txt",
-        "siteUrl": "https://www.libvio.pw/"
+        "siteUrl": "https://www.libvio.pw/",
+        "from": "4k|auto"
       },
       "jar": "./basic_refs/jar/fan.txt;md5;9d5f341aa5f3353b50cc3bc16b4f3e8a"
     },
@@ -1041,6 +1048,23 @@
       "filterable": 1,
       "ext": "./basic_refs/ext/酷云.json",
       "jar": "./basic_refs/jar/h.jar;md5;7c7f42d9ca09fd4e49aae8dceb00c010"
+    },
+    {
+      "key": "半日99",
+      "name": "半日 • APP",
+      "type": 3,
+      "api": "csp_App99",
+      "ext": {
+        "host": "http://103.217.190.91:19987/app/bn",
+        "versionName": "3.5.8",
+        "name": "半日闲",
+        "package": "com.yf.lelian",
+        "buildNumber": "2001",
+        "buildSignature": "A40DA80A59D170CAA950CF15C18C454D47A39B26989D8B640ECD745BA71BF5DC"
+      },
+      "jar": "./basic_refs/jar/spider.qist_tvbox.jar;md5;22f033e29be68cd8aac3280c364903f8",
+      "searchable": 1,
+      "quickSearch": 1
     }
   ],
   "parses": [

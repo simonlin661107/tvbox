@@ -6,10 +6,10 @@
 * @Software : Samples
 * @Desc     : SP360(需要用到解析)
 */
-import {Spider} from "../../../reference_file/js/spider.js";
-import {_, Crypto, load} from "../../../reference_file/lib/cat.js";
-import {VodDetail, VodShort} from "../../../reference_file/lib/vod.js";
-import * as Utils from "../../../reference_file/lib/utils.js";
+import {Spider} from "../../reference_file/js/spider.js";
+import {_, Crypto, load} from "../../reference_file/lib/cat.js";
+import {VodDetail, VodShort} from "../../reference_file/lib/vod.js";
+import * as Utils from "../../reference_file/lib/utils.js";
 
 class Sp360Spider extends Spider {
     constructor() {
@@ -579,16 +579,39 @@ class Sp360Spider extends Spider {
 
     async parseVodShortListFromJsonBySearch(obj) {
         let vod_list = []
-        for (const data of obj["data"]["longData"]["rows"]) {
-            let vodShort = new VodShort();
-            vodShort.vod_id = data["en_id"] + "+" + data["cat_id"]
-            if (!data["cover"].startsWith("http")) {
-                vodShort.vod_pic = "https:" + data["cover"]
-            } else {
-                vodShort.vod_pic = data["cover"]
+        let resp = (obj && obj["data"]) ? obj["data"] : {}
+        let longData = resp["longData"]
+        let rows = []
+        if (longData && Array.isArray(longData["rows"])) {
+            rows = longData["rows"]
+        } else if (Array.isArray(longData)) {
+            rows = longData
+        } else if (resp["video"]) {
+            for (const vkey of Object.keys(resp["video"])) {
+                if (Array.isArray(resp["video"][vkey])) {
+                    rows = rows.concat(resp["video"][vkey])
+                }
             }
-            vodShort.vod_name = data["titleTxt"]
-            vodShort.vod_remarks = data["coverInfo"]["txt"]
+        }
+        for (const row of rows) {
+            let vodShort = new VodShort();
+            let vid = row["en_id"]
+            if (vid === undefined && row["url"]) {
+                let m = /\/([A-Za-z0-9]+)\.html$/.exec(row["url"])
+                if (m) vid = m[1]
+            }
+            if (vid === undefined) vid = row["id"]
+            vodShort.vod_id = vid + "+" + row["cat_id"]
+            let cover = row["cover"] || ""
+            if (cover.startsWith("http")) {
+                vodShort.vod_pic = cover
+            } else if (cover) {
+                vodShort.vod_pic = "https:" + cover
+            }
+            vodShort.vod_name = row["titleTxt"]
+            if (row["coverInfo"] && row["coverInfo"]["txt"] !== undefined) {
+                vodShort.vod_remarks = row["coverInfo"]["txt"]
+            }
             vod_list.push(vodShort)
         }
         return vod_list

@@ -1,6 +1,6 @@
 # 未修復問題追蹤（basic.json／basic18.json 站點）
 
-本檔記錄截至 2026-12-04 對 `basic.json`／`basic18.json` 各站點做實機／主機端排查後，**仍未完全修復**的問題。
+本檔記錄截至 2026-12-06 對 `basic.json`／`basic18.json` 各站點做實機／主機端排查後，**仍未完全修復**的問題。
 每項含：白話說明、對使用上的影響、歸因（伺服器端／網路環境／App 端）、以及修好需要的條件。
 
 2026-12-02 對全部登記項做一轮實機複測（裝置 RFCRB0LEZ0V，`/spider` 端點）：§13 91md／bt4、§14 madouse.la、
@@ -9,6 +9,7 @@
 2026-12-03 第五批（basic.json 新增十個點播站）：剧圈／光影／红果短剧 三站有伺服器端問題，登記為 §11–§13，未修復 10→13 項。
 2026-12-03 第六批（basic.json 新增五十個點播站，mix 82→32）：抽樣級驗證（91 站 load ok＋每組 home/category/search/detail/play/媒體抽測）；路漫漫／星辰影视／奥特 三站整站空、旺旺影视 搜尋弱，登記為 §14–§17，未修復 13→17 項。
 2026-12-04 複測 basic18.json 300分类（csp_XYQHiker，per-site `jar/h.jar`＋規則 `lib/300分类.json`）：246 分類全量掃描 143 回空物件（含首分類精品海外，2026-12-02 已觀察到但未登記）、103 正常；上游 ptt.sex 空分類頁 200 但 0 個 `.card` 影片格 → 站端未上片，登記 §18，未修復 17→18 項。
+2026-12-06 第七批（mix 剩餘 32 站全數處理，mix 32→0）：新增 1（半日99）、升級 2（360影视 → 站台專屬 `js/sp360.js`、兔小贝 → per-site XYQ jar）、立播 ext 合併（Cloud-drive）、其餘 28 站確認 basic 已有同服務版本而直接移除；92 站 load ok，抽樣複測中 预告 首頁＋搜尋皆 30 秒 cap 逾時、蜻蜓FM 首頁回空（分類／搜尋／播放正常），登記 §19–§20，未修復 18→20 項。
 
 歸因說明：
 - **伺服器端**：需站方／後台操作者改變（App 或爬蟲改不了）。
@@ -130,6 +131,13 @@ cfys 解析後 403。
 **修復條件**：cfys 解析後端恢復、或為 douyin／youku／leshi 換用可直連的解析／媒體 API 後，
 逐源複驗；不啟用上游註解內他人的解析服務 key，不繞過 DRM 或付費限制。
 
+**2026-12-06 註記（第七批）**：爬蟲升級為站台專屬 `basic_refs/js/sp360.js`（原 drpy2 規則
+`lib/360影視.js`）。上游搜尋 API 有 3 種回應結構（`longData.rows`／`longData` 直陣列／
+`video.dy`），parser 改為三支路 fallback；搜尋結果缺 `en_id` 時改自頁面 URL 抓 token
+（`/v1/detail` 拒絕純數字 id）。實機複測：home 30 筆、category 35 筆、搜尋 简中 35／繁中 8／
+韓 0（無錯誤）、全鏈 detail 回多官源線路（imgo／youku／qiyi／qq／leshi）＋官源頁面 200
+（parse:1 web-sniff 路徑）。上述 jx 403（douyin／youku／leshi）對非芒果官源線路仍適用。
+
 ## 8. 567电影院 — 第一線 CDN 失效
 
 **現象／影響**：第一線直抓 m3u8 落在 `vv.jisuzyv.com`（與 §2 極速相同 CDN），裝置直抓
@@ -163,7 +171,7 @@ cfys 解析後 403。
 影響：整站暫不可用（首頁／搜尋／播放皆空）。
 
 **歸因／修復條件**：伺服器端；剧圈後端恢復或取得新 ext 後重測首頁與搜尋矩陣，
-不需改 App 或配置。
+不需改 App 或配置。2026-12-06 第七批複測仍空（home 空物件、搜尋 0 筆），維持現狀。
 
 ## 12. 光影（csp_T4Guard，per-site `jar/fan.txt`）— 伺服器端：搜尋端點回空（首頁／推薦／播放正常）
 
@@ -212,7 +220,7 @@ h264+aac 三秒解碼通過）；但九類搜尋矩陣全 0 筆（含單字短�
 
 **現象／影響**：2026-12-03 第六批實測：`do=home` 回 fan.txt「filter」模型（5 頂層 Movie/Tv/Zy/Dm/qita，各帶「分类」子項如 喜劇片/動作片/美劇/韓劇）；`do=category&tid=Movie`（含 sub-filter 變體 `&0=`、`&0=xjp` 等）皆回空 list。同 JAR（fan.txt）的视界走 class 模型（18 分類、tid 直查 1 筆）正常 → 非 JAR 缺陷。影響：分類清單暫空；搜尋未深測。
 
-**歸因／修復條件**：疑伺服器端（奥特後端各分類暫空）；若站方恢復內容仍空，需確認 App 對 filter 型 home 的 category 參數傳遞（sub-filter value），屬 App 端觀察項、本輪不改。
+**歸因／修復條件**：疑伺服器端（奥特後端各分類暫空）；若站方恢復內容仍空，需確認 App 對 filter 型 home 的 category 參數傳遞（sub-filter value），屬 App 端觀察項、本輪不改。2026-12-06 第七批複測仍空，維持現狀。
 
 ## 17. 旺旺影视（csp_Wwys，per-site `jar/spider.qist_tvbox.jar`）— 伺服器端：搜尋端點未匹配到內容
 
@@ -238,6 +246,30 @@ h264+aac 三秒解碼通過）；但九類搜尋矩陣全 0 筆（含單字短�
 **修復條件**：站端補回內容後自動恢復（複測 143 分類筆數）；若要清理空分類，可修 per-site 規則
 `basic_refs/lib/300分类.json` 的 `分类名称`／`分类名称替换词`（移除死 cateId，分類清單收斂至約 103 個
 可用分類）；不需改 App。
+
+## 19. 预告（csp_YGP，qist jar）— 伺服器端：首頁與搜尋皆逾 30 秒 cap
+
+**現象／影響**：2026-12-06 第七批實測（裝置 `/spider`，basic.json 92 站已載入）：`do=home` 回 0 筆
+30018ms（TimeoutException）、`do=search 电影` 回 0 筆 30027ms——兩者皆撞到 App 本機 HTTP 服務 30 秒
+上限，上游在 cap 內未回。影響：预告站首頁／搜尋在現行 30 秒視窗內呈現空；分類清單本身可回，
+但分類內容有同等風險。
+
+**歸因**：伺服器端（YGP 上游 API 回應逾 30 秒；非爬蟲缺陷——同批 92 站 load ok，其他 qist jar 站
+皆在數百 ms 內回應）。
+
+**修復條件**：上游恢復至 30 秒內回傳（複測 home＋搜尋矩陣）；或站方提供更快 API／新 ext。
+若需常態可用，可試同服務的另一實作（fan.txt 版 `csp_YGPGuard`，即 mix.json 原 YGP 條目）後
+再比對，不需改 App。
+
+## 20. 蜻蜓FM（csp_QingtingFM，qist jar）— 伺服器端：首頁／推薦回空（分類／搜尋／播放正常）
+
+**現象／影響**：2026-12-06 第七批實測：`do=home` 回 0 筆、49ms 無錯誤（快速空回應，非逾時）；
+`do=search 历史` 回 13 筆（932ms）正常；2026-12-03 第六批已通過全鏈（detail → mp3 直連可播）。
+影響：蜻蜓FM 站「推薦」頁為空清單；分類瀏覽、搜尋、播放皆正常。
+
+**歸因**：伺服器端（首頁／推薦端點回空；搜尋／詳情／播放正常 → 非 jar 缺陷，屬該站推薦內容池）。
+
+**修復條件**：站方補回推薦池後自動恢復（複測 `do=home` 筆數）；不需改 App。不影響分類／搜尋使用。
 
 ## 已於本輪修復（不再列為未修復）
 
@@ -273,6 +305,11 @@ uniform／roleplay／private-cam／uncensored／pov／groupsex／pantyhose／les
 不同集），經 `do=parse` 解析後裝置直抓 media 皆 **200**（18MB／7.2MB／10.7MB `video/mp4`，
 首 12 字節 `ftypisom` 確認真 mp4）。裝置端可達性已恢復。留意：此前逾時疑似 CDN／裝置網路
 可達性差異，若日後再逾時屬網路環境而非爬蟲缺陷。
+
+2026-12-06 第七批：爬蟲改 per-site XYQ jar（`jar/XYQ.jar`＋規則 `lib/兔小贝.json`，即 mix.json
+原 `csp_XYQHiker_兔小贝` 條目），原 drpy2 規則 `lib/兔小贝.js` 移除；mix 的 `兔小贝2` 第二份同
+服務配置併入本站移除。實測搜尋「故事」3 筆、詳情為直連 mp4（resource-cdn.tuxiaobei.com）
+Range 206 可播。
 
 ### 博看听书 — Android 音訊實播（2026-12-02 複測確認）
 
@@ -360,9 +397,9 @@ XJX771 1；詳情正常；播放直回 m3u8（200、vnd.apple.mpegurl）。
 若配置缺 `spider` 欄位（`basic.json` 原本就沒有），模組評估失敗（logcat：
 `'pdfh' is not defined`），該站首頁回空、後續 do= 皆失敗。
 
-**影響範圍**：drpy2 引擎站（`basic.json` 現 19 站〔2026-12-03 第五／六批後〕；
-`basic18.json` 14 18+ 站，合計 33 站）；零外部依賴 JS 站不引用這些變數，
-有 jar 只是多一層 host 能力、行為不變。
+**影響範圍**：drpy2 引擎站（`basic.json` 現 17 站〔2026-12-06 第七批後：360影视改獨立
+`js/sp360.js`、兔小贝改 XYQ jar，19→17〕；`basic18.json` 14 18+ 站，合計 31 站）；
+零外部依賴 JS 站不引用這些變數，有 jar 只是多一層 host 能力、行為不變。
 
 **狀態**：`basic.json` 已於 2026-12-01 補全域 `spider`（當時 `./reference_file/jar/spider.jar`，
 2026-12-02 起改用自足副本 `./basic_refs/jar/spider.jar`；MD5 57c11a47…）。
