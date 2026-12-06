@@ -7,10 +7,10 @@
 * @Desc     :
 */
 
-import * as Utils from "../../../reference_file/lib/utils.js";
-import {_, load} from "../../../reference_file/lib/cat.js";
-import {VodDetail, VodShort} from "../../../reference_file/lib/vod.js";
-import {Spider} from "../../../reference_file/js/spider.qist_tvbox_cat_tjs.js";
+import * as Utils from "../../reference_file/lib/utils.js";
+import {_, load} from "../../reference_file/lib/cat.js";
+import {VodDetail, VodShort} from "../../reference_file/lib/vod.js";
+import {Spider} from "../../reference_file/js/spider.qist_tvbox_cat_tjs.js";
 
 
 class Xb6vSpider extends Spider {

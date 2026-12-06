@@ -6,10 +6,10 @@
 * @Software : Samples
 * @Desc     : 哔哩哔哩
 */
-import {Spider} from "../../../reference_file/js/spider.qist_tvbox_cat_tjs.js";
-import * as Utils from "../../../reference_file/lib/utils.js";
-import {Crypto, _, load} from "../../../reference_file/lib/cat.js";
-import {VodDetail, VodShort} from "../../../reference_file/lib/vod.js";
+import {Spider} from "../../reference_file/js/spider.qist_tvbox_cat_tjs.js";
+import * as Utils from "../../reference_file/lib/utils.js";
+import {Crypto, _, load} from "../../reference_file/lib/cat.js";
+import {VodDetail, VodShort} from "../../reference_file/lib/vod.js";
 
 class BilibiliSpider extends Spider {
     constructor() {

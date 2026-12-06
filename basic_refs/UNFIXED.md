@@ -10,6 +10,7 @@
 2026-12-03 第六批（basic.json 新增五十個點播站，mix 82→32）：抽樣級驗證（91 站 load ok＋每組 home/category/search/detail/play/媒體抽測）；路漫漫／星辰影视／奥特 三站整站空、旺旺影视 搜尋弱，登記為 §14–§17，未修復 13→17 項。
 2026-12-04 複測 basic18.json 300分类（csp_XYQHiker，per-site `jar/h.jar`＋規則 `lib/300分类.json`）：246 分類全量掃描 143 回空物件（含首分類精品海外，2026-12-02 已觀察到但未登記）、103 正常；上游 ptt.sex 空分類頁 200 但 0 個 `.card` 影片格 → 站端未上片，登記 §18，未修復 17→18 項。
 2026-12-06 第七批（mix 剩餘 32 站全數處理，mix 32→0）：新增 1（半日99）、升級 2（360影视 → 站台專屬 `js/sp360.js`、兔小贝 → per-site XYQ jar）、立播 ext 合併（Cloud-drive）、其餘 28 站確認 basic 已有同服務版本而直接移除；92 站 load ok，抽樣複測中 预告 首頁＋搜尋皆 30 秒 cap 逾時、蜻蜓FM 首頁回空（分類／搜尋／播放正常），登記 §19–§20，未修復 18→20 項。
+2026-12-06 第八批（temp 剩餘 54 站全數處理，temp 54→0）：新增 30 站＋1 站原地升級（6V新版[磁]），23 站移除（同服務重複／basic 已有）；122 站 load ok，抽樣複測中 斗鱼（JustLive 第三方服務 down）、优酷（官源封面頁＋詳情標題空）、看了么（五分類全空）、多多（home 回 HTML）登記 §21–§24，哔哩／alist／瓜子体育 輕量註記 §25–§27，未修復 20→27 項。
 
 歸因說明：
 - **伺服器端**：需站方／後台操作者改變（App 或爬蟲改不了）。
@@ -271,6 +272,86 @@ h264+aac 三秒解碼通過）；但九類搜尋矩陣全 0 筆（含單字短�
 
 **修復條件**：站方補回推薦池後自動恢復（複測 `do=home` 筆數）；不需改 App。不影響分類／搜尋使用。
 
+## 21. 斗鱼直播（drpy2 `lib/斗鱼直播.js`）— 第三方 JustLive 服務 down：播放取址失敗（瀏覽／搜尋正常）
+
+**現象**：2026-12-06 裝置複測（RFCRB0LEZ0V）：二级取址依賴第三方 JustLive 服務（live.yj1211.work），
+`getRoomInfo` 與 `getRealUrlMultiSource` 皆 HTTP 000（8/8 重試全失敗，裝置直抓同為 000）。本輪已将
+二级 js 改堅固（同 §CableAV 一類的模板字串反斜線坍縮修復）：getRoomInfo 失敗不致命、房間 id 以
+`\\d+` regex 自 URL 提取 fallback（QuickJS 模板字串會把單背斜線 `\d` 煮熟成 `d`，須雙背斜線）、
+取址失敗回退六條備援解析線路。備援線路對斗鱼房間回 200 EGP JSON（如
+`epg.cdn.loc.cc/huya/1126960` 回 CCTV1 節目表），非直播串流。
+
+**使用影響**：首頁／分類／搜尋皆正常；JustLive down 時房間詳情正常顯示（房間 id＋fallback 名稱），
+但播放地址為六條 `/huya/`（虎牙）線路，實播可能失敗（回傳內容為 EGP JSON，非串流）。
+
+**歸因**：第三方上游服務（live.yj1211.work 背後的 JustLive API）；爬蟲端已堅固化＋備援，非爬蟲缺陷。
+
+**修復條件**：JustLive 服務恢復（複測兩端點不再 000）後播放自動恢復（多線路／單線路取址皆回來）；
+或改 `lib/斗鱼直播.js` 播放取址為新的斗鱼專屬解析線路。不需改 App。
+
+## 22. 优酷（drpy2 `lib/优酷.js`，官源）— 搜尋 id 為上游 API URL、詳情標題空、封面頁嗅探未深驗
+
+**現象**：2026-12-06 裝置複測：home 僅 15 分類標籤（電影／電視劇／動漫／短劇／綜藝／少兒／紀錄片／
+文化／親子／教育／搞笑／生活／體育／音樂／遊戲，無推薦清單，分類模型屬正常）；搜尋「斗破苍穹」15 筆
+正常，但搜尋結果 id 為上游搜尋 API URL 本體（`search.youku.com/api/search?appScene=show_episode&showIds=...`）；
+詳情頁標題（vod_name）為空，播放線路為「腾讯」（v.qq.com 封面頁、`ptag=youkunew`、URL-encoded）。
+爬蟲 play `lazy` 先對封面頁呼叫取址 API：取得 http 直連 → `parse:0+jx:0` 直放；失敗回退封面頁＋
+`jx:1`（App 端 web 嗅探）；`do=parse` 探查回「Exception: parse error」（parse:0 無需解析，屬探查端
+現象，不影響 App 內路徑）。
+
+**使用影響**：搜尋／分類瀏覽可用；詳情頁標題空；播放依賴官源封面頁嗅探（本輪僅驗證至 play 取址層，
+未實機深驗封面頁嗅探實播）。
+
+**歸因**：爬蟲實作（优酷.js 官源映射：优酷內容 → v.qq.com 封面頁）＋上游 API 以 URL 為 id；非配置缺陷。
+
+**修復條件**：App 內實驗官源封面頁嗅探實播；若標題空／嗅探不穩，改 `lib/优酷.js` 補詳情標題並改播放
+為直連線路。不需改 App。
+
+## 23. 看了么（drpy2 `lib/看了么.js`）— 伺服器端：五個分類皆回「無數據,防無限請求」佔位（首頁正常）
+
+**現象／影響**：2026-12-06 裝置實測：home 15 筆正常；電影(dy)／電視劇(tv)／综艺(zy)／動漫(dm)／短劇(jl)
+五個分類各僅回 1 筆佔位「無數據,防無限請求」，分類瀏覽實質全空；搜尋關閉（`searchable=0`）。
+
+**歸因／修復條件**：伺服器端（kanleme 上游分類列表空；同 §14 路漫漫一類）。站方補回分類內容後複測
+五分類；不需改 App。
+
+## 24. 多多回放（csp_DoubaoGuard，per-site `jar/fan.txt`）— 伺服器端：home 回 HTML（非 JSON）、搜尋 0 筆
+
+**現象／影響**：2026-12-06 裝置實測：`do=home` 報 JSONException（「Value <!DOCTYPE of type
+java.lang.String cannot be converted to JSONObject」）——上游 API 回 HTML 頁而非 JSON；`do=search`
+成功但 0 筆；配置 `searchable=0`，詳情／播放鏈被 home 擋住未深測。整站暫不可用（home 報錯、搜尋空）。
+
+**歸因／修復條件**：伺服器端（DoubaoGuard 上游 API 介面退化／變更；fan.txt jar 端無缺陷）。上游 API
+恢復 JSON 回應（複測 home）後站自動恢復；不需改 App 或配置。
+
+## 25. 哔哩（csp_Bili，qist jar）— WBI 搜尋偶發 0 筆（輕量註記，搜尋關閉）
+
+**現象／影響**：2026-12-06 首輪多語言矩陣見「斗破苍穹」搜尋 0 筆；同日複測兩連皆回 20 筆。反編譯
+csp_Bili 之 `searchContent` 與 `categoryContent` 同源（WBI 簽名請求），上游偶發回空。配置搜尋關閉
+（`searchable=0`）；瀏覽／播放正常。
+
+**歸因／修復條件**：上游偶發（B站 WBI 搜尋介面）；jar 端無缺陷。無需修復；若日後再開搜尋，以九類
+矩陣確認穩定性。
+
+## 26. Alist（js/alist.min.js）— 搜尋回 0（輕量註記，搜尋關閉）
+
+**現象／影響**：2026-12-06 裝置實測：瀏覽鏈全通（home 9 個 alist 伺服器 → category 回資料夾清單 →
+detail → play 回直連 download URL）；`do=search`「斗破苍穹」0 筆（伺服器 `/search?box=` 頁之
+`div&&ul&&a` 選擇器解析脆弱）。配置搜尋關閉（`searchable=0`），搜尋列不含此站（行為正確）。
+
+**歸因／修復條件**：爬蟲端搜尋頁選擇器脆弱＋搜尋關閉；瀏覽／播放鏈不受影響。若要開搜尋，修
+`js/alist.min.js` 搜尋解析（對齊伺服器搜尋頁結構）；不需改 App。
+
+## 27. 瓜子体育（csp_SportsGuazi，qist jar）— 未知 tid 分類回 NPE（輕量註記，搜尋關閉）
+
+**現象／影響**：2026-12-06 裝置實測：以 home 回傳的有效 tid 呼叫 `do=category`——hot/nba/football/
+basketball 各回 20/20/6/16 筆，正常；以未知 tid 呼叫時 jar 內部「all」fallback 分支回
+NullPointerException（null 引用）。App 內正常導航（tid 來自 home 標籤）不受影響；搜尋關閉
+（`searchable=0`）。
+
+**歸因／修復條件**：qist jar 未知 tid 分支的空值處理（不透明原生碼）；非配置問題。無需修復；若有效
+tid 亦再發生，再反編譯 csp_SportsGuazi 排查。
+
 ## 已於本輪修復（不再列為未修復）
 
 ### 91md／bt4（91麻豆②）— m3u8 由 example.com 佔位改為真實 CDN（2026-12-02 複測確認）
@@ -397,8 +478,9 @@ XJX771 1；詳情正常；播放直回 m3u8（200、vnd.apple.mpegurl）。
 若配置缺 `spider` 欄位（`basic.json` 原本就沒有），模組評估失敗（logcat：
 `'pdfh' is not defined`），該站首頁回空、後續 do= 皆失敗。
 
-**影響範圍**：drpy2 引擎站（`basic.json` 現 17 站〔2026-12-06 第七批後：360影视改獨立
-`js/sp360.js`、兔小贝改 XYQ jar，19→17〕；`basic18.json` 14 18+ 站，合計 31 站）；
+**影響範圍**：drpy2 引擎站（`basic.json` 現 23 站〔2026-12-06 第八批：`6V新版[磁]` 升級
+站台專屬 JS 移出、新增奇珍异兽／优酷／看了么／茶杯狐／新闪雷／哔哩影视／斗鱼直播 七個
+drpy2 引擎站，17−1+7=23〕；`basic18.json` 14 18+ 站，合計 37 站）；
 零外部依賴 JS 站不引用這些變數，有 jar 只是多一層 host 能力、行為不變。
 
 **狀態**：`basic.json` 已於 2026-12-01 補全域 `spider`（當時 `./reference_file/jar/spider.jar`，
