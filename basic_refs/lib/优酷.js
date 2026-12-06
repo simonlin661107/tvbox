@@ -2472,6 +2472,13 @@ var rule = {
             }
         }
         if (!/优酷/.test(name)) {
+            // 非自家播放源（如騰訊/愛奇藝等第三方源）時，serisesList[0].title 即節目標題，補上以免詳情頁標題空
+            if (video_lists.length > 0) {
+                if (!VOD.vod_name) {
+                    VOD.vod_name = (video_lists[0].title || video_lists[0].displayName || "").replace(/(\d+)/g, "").replace(/\[.*?\]/g, "").trim() || name;
+                }
+                if (!VOD.vod_pic && video_lists[0].thumbUrl) VOD.vod_pic = video_lists[0].thumbUrl;
+            }
             VOD.vod_content = "非自家播放源,暂无视频简介及海报";
             VOD.vod_remarks = name
         }
