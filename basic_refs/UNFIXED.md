@@ -352,6 +352,20 @@ NullPointerException（null 引用）。App 內正常導航（tid 來自 home �
 **歸因／修復條件**：qist jar 未知 tid 分支的空值處理（不透明原生碼）；非配置問題。無需修復；若有效
 tid 亦再發生，再反編譯 csp_SportsGuazi 排查。
 
+## 28. HQPorner（basic18.json，drpy2 `lib/HQPorner.js`）— Cloudflare JS challenge：入口全站 403
+
+**現象／影響**：2026-12-06 裝置實測 `do=home` 回 0 筆（規則載入 ok、卡片解析全空）。curl／python
+直連驗證（行動＋桌面 UA、主機與裝置皆測）：`m.hqporner.com`／`www.hqporner.com` 所有路徑
+（首頁／分類／影片頁／robots.txt／sitemap）皆回 403「Just a moment...」（server=cloudflare、
+含 `challenges.cloudflare.com`＋nonce，即 Cloudflare managed JS challenge）；播放器主機
+`mydaddy.cc` 為 nginx 403（非 CF challenge）、`bigcdn.cc` 自 datacenter 不可達（No route to host）。
+影響：整站不可用（首頁／分類／搜尋／詳情／縮圖／播放皆依賴 hqporner.com 入口，全數被擋）。
+
+**歸因／修復條件**：Cloudflare managed JS challenge（純 HTTP 爬蟲無法執行挑戰 JS 換取 cf_clearance）；
+屬站端加固，非規則問題。現行規則結構（hdporn 頁→mydaddy iframe→mp4）正確，站方放寬挑戰或改用
+瀏覽器級方案（注入 cf_clearance cookie）後可直接複測。縮圖已全補 `@Referer=https://m.hqporner.com/`
+（擋解除後生效）。
+
 ## 已於本輪修復（不再列為未修復）
 
 ### 91md／bt4（91麻豆②）— m3u8 由 example.com 佔位改為真實 CDN（2026-12-02 複測確認）

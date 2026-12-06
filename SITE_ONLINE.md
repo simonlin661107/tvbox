@@ -78,14 +78,14 @@ App 預設來源（GitHub Pages `basic.json`）。12 個採集站（JSON/XML 直
 | drpy_js_JableSearchFix7 | Jable | drpy2＋`lib/JableSearchFix7.js` | 已載入；**2026-12-02 第四批改由專屬 `js/jable.js` 取代**（三層優先序 ①＞③），規則檔隨之移除，見下 |
 | drpy_js_Missav | Missav | drpy2＋`lib/Missav.js`（direct18 版；temp18 missav2 版移除） | 首頁 24 筆通過 |
 | drpy_js_PornhubSearchPlayFix1 | Pornhub | drpy2＋`lib/PornhubSearchPlayFix1.js` | **2026-12-06 縮圖＋播放修復**：縮圖 `vod_pic` 全補 `@Referer=https://www.pornhub.com/`（phncdn 縮圖無 Referer 回 403）；播放 `lazy` 已帶 `user-agent`＋`referer`＋`origin`（TS 段裸請求 410、帶 UA+Referer 200，App `setDefaultRequestProperties` 套用到 master/variant/TS 全鏈）；實機首頁／分類／搜尋（35/35）／詳情縮圖皆帶 `@Referer`、`do=parse` 回 UA+Referer、HLS master/variant/TS 全 200 |
-| drpy_js_YouPorn | YouPorn | drpy2＋`lib/YouPorn.js` | 已載入 |
+| drpy_js_YouPorn | YouPorn | drpy2＋`lib/YouPorn.js` | **2026-12-06 縮圖＋播放修復**：縮圖 `vod_pic`／`pic_url` 全補 `@Referer=https://www.youporn.com/`（ypncdn 縮圖無 Referer 回 403、UA+Referer 206）；播放 `lazy` 已帶 `user-agent`＋`referer`＋`origin`（em-h-ph.ypncdn.com HLS master/variant/TS 全 200/206）；實機首頁 48–50 筆、縮圖皆帶 `@Referer`、`do=play` 解析 master.m3u8 200 |
 | drpy_js_PornOne | PornOne | drpy2＋`lib/PornOne.js` | 已載入 |
 | drpy_js_XVideosSearchPlayFix1 | XVideos | drpy2＋`lib/XVideosSearchPlayFix1.js` | 已載入 |
 | drpy_js_XNXX | XNXX | drpy2＋`lib/XNXX.js` | 搜尋 36→詳情→m3u8 播放通過 |
-| drpy_js_HQPorner | HQPorner | drpy2＋`lib/HQPorner.js` | 已載入 |
+| drpy_js_HQPorner | HQPorner | drpy2＋`lib/HQPorner.js` | **2026-12-06 診斷：Cloudflare JS challenge**：`m.`／`www.hqporner.com` 全路徑（首頁／分類／影片／robots／sitemap）403「Just a moment...」（server=cloudflare，裝置＋主機、行動＋桌面 UA 皆然）；播放器 mydaddy.cc 為 nginx 403、bigcdn.cc 不可達；規則結構正確但入口被站端硬擋，縮圖已補 `@Referer`（擋解除後生效），見 UNFIXED.md §28 |
 | drpy_js_Beeg | Beeg | drpy2＋`lib/Beeg.js` | 已載入 |
 | drpy_js_SpankBang | SpankBang | drpy2＋`lib/SpankBang.js` | 已載入 |
-| drpy_js_XHamster | xHamster | drpy2＋`lib/XHamster.js` | 已載入 |
+| drpy_js_XHamster | xHamster | drpy2＋`lib/XHamster.js` | **2026-12-06 縮圖＋播放複測**：縮圖 `vod_pic` 全補 `@Referer=https://xhamster.com/`（xhcdn 無 Referer 亦 206，屬一致性保險；少數特定檔為 CDN 逐檔 403、站端不穩）；播放 `lazy` 已帶 `user-agent`＋`referer`＋`origin`（video-nss.xhcdn.com master/variant 200）；實機首頁 50 筆、縮圖帶 `@Referer`、`do=play` 解析 master.m3u8 |
 | drpy_js_AstalaVR | AstalaVR | drpy2＋`lib/AstalaVR.js`（含內嵌 click 腳本） | 已載入 |
 | drpy_js_Eporner | Eporner | drpy2＋`lib/Eporner.js`（含內嵌 click 腳本） | 已載入 |
 | lf_js_lf_live | 直播 | 自訂直播 spider `lib/lf_live_min.js`＋`js/lf_live1.txt`；自 temp18 zhibo | 群組式直播流；分組清單通過；**2026-12-03 自 basic18.json 移除，`lib/lf_live_min.js`＋`js/lf_live1.txt` 隨之移除** |

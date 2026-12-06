@@ -131,7 +131,7 @@ var rule = {
                 list.push({
                     vod_id: url,
                     vod_name: title,
-                    vod_pic: decodeUrl(html.slice(picStart, picEnd)),
+                    vod_pic: decodeUrl(html.slice(picStart, picEnd)) + "@Referer=https://xhamster.com/",
                     vod_remarks: sec ? min + ':' + (rem < 10 ? '0' + rem : rem) : 'xHamster'
                 });
             }
@@ -193,7 +193,7 @@ var rule = {
                 list.push({
                     vod_id: url,
                     vod_name: title,
-                    vod_pic: decodeUrl(html.slice(picStart, picEnd)),
+                    vod_pic: decodeUrl(html.slice(picStart, picEnd)) + "@Referer=https://xhamster.com/",
                     vod_remarks: sec ? min + ':' + (rem < 10 ? '0' + rem : rem) : 'xHamster'
                 });
             }
@@ -228,7 +228,7 @@ var rule = {
         }
         VOD = {
             vod_name: title || 'xHamster',
-            vod_pic: pic,
+            vod_pic: pic ? pic + "@Referer=https://xhamster.com/" : "",
             vod_remarks: duration || 'xHamster',
             vod_content: content,
             vod_play_from: 'xHamster',
@@ -289,7 +289,7 @@ var rule = {
                 list.push({
                     vod_id: url,
                     vod_name: title,
-                    vod_pic: decodeUrl(html.slice(picStart, picEnd)),
+                    vod_pic: decodeUrl(html.slice(picStart, picEnd)) + "@Referer=https://xhamster.com/",
                     vod_remarks: sec ? min + ':' + (rem < 10 ? '0' + rem : rem) : 'xHamster'
                 });
             }

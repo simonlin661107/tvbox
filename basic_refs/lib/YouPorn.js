@@ -209,7 +209,7 @@ var rule = {
                 let title = text(titleMatch ? titleMatch[1] : (alt ? alt[1] : ''));
                 if (!id || !title || seen[id]) continue;
                 seen[id] = 1;
-                list.push({vod_id: id, vod_name: title, vod_pic: image ? absolute(image[1]) : '', vod_remarks: [duration ? text(duration[1]) : '', views ? text(views[1]) : '', rating ? text(rating[1]) : ''].filter(Boolean).join(' · ') || 'YouPorn'});
+                list.push({vod_id: id, vod_name: title, vod_pic: image ? absolute(image[1]) + "@Referer=https://www.youporn.com/" : '', vod_remarks: [duration ? text(duration[1]) : '', views ? text(views[1]) : '', rating ? text(rating[1]) : ''].filter(Boolean).join(' · ') || 'YouPorn'});
             }
             return list;
         }
@@ -249,7 +249,7 @@ var rule = {
                 let title = text(titleMatch ? titleMatch[1] : (alt ? alt[1] : ''));
                 if (!id || !title || seen[id]) continue;
                 seen[id] = 1;
-                list.push({vod_id: id, vod_name: title, vod_pic: image ? absolute(image[1]) : '', vod_remarks: [duration ? text(duration[1]) : '', views ? text(views[1]) : '', rating ? text(rating[1]) : ''].filter(Boolean).join(' · ') || 'YouPorn'});
+                list.push({vod_id: id, vod_name: title, vod_pic: image ? absolute(image[1]) + "@Referer=https://www.youporn.com/" : '', vod_remarks: [duration ? text(duration[1]) : '', views ? text(views[1]) : '', rating ? text(rating[1]) : ''].filter(Boolean).join(' · ') || 'YouPorn'});
             }
             return list;
         }
@@ -311,7 +311,7 @@ var rule = {
         let remarks = duration(data.duration || '') || 'YouPorn';
         VOD = {
             vod_name: title || 'YouPorn',
-            vod_pic: pic,
+            vod_pic: pic ? pic + "@Referer=https://www.youporn.com/" : "",
             vod_remarks: remarks,
             vod_content: content,
             vod_play_from: html ? 'YouPorn' : '',
@@ -350,7 +350,7 @@ var rule = {
                 let title = text(titleMatch ? titleMatch[1] : (alt ? alt[1] : ''));
                 if (!id || !title || seen[id]) continue;
                 seen[id] = 1;
-                list.push({title: title, pic_url: image ? absolute(image[1]) : '', desc: duration ? text(duration[1]) : 'YouPorn', url: id});
+                list.push({title: title, pic_url: image ? absolute(image[1]) + "@Referer=https://www.youporn.com/" : '', desc: duration ? text(duration[1]) : 'YouPorn', url: id});
             }
             return list;
         }

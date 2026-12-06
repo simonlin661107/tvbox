@@ -138,7 +138,7 @@ var rule = {
                 let title = text(alt ? alt[1] : (heading ? heading[1] : ''));
                 if (!id || !title || !image || seen[id]) continue;
                 seen[id] = 1;
-                list.push({vod_id: id, vod_name: title, vod_pic: absolute(image[1]), vod_remarks: duration ? text(duration[1]) : 'HQPorner'});
+                list.push({vod_id: id, vod_name: title, vod_pic: absolute(image[1]) + "@Referer=https://m.hqporner.com/", vod_remarks: duration ? text(duration[1]) : 'HQPorner'});
             }
             return list;
         }
@@ -176,7 +176,7 @@ var rule = {
                 let title = text(alt ? alt[1] : (heading ? heading[1] : ''));
                 if (!id || !title || !image || seen[id]) continue;
                 seen[id] = 1;
-                list.push({vod_id: id, vod_name: title, vod_pic: absolute(image[1]), vod_remarks: duration ? text(duration[1]) : 'HQPorner'});
+                list.push({vod_id: id, vod_name: title, vod_pic: absolute(image[1]) + "@Referer=https://m.hqporner.com/", vod_remarks: duration ? text(duration[1]) : 'HQPorner'});
             }
             return list;
         }
@@ -232,7 +232,7 @@ var rule = {
         }
         VOD = {
             vod_name: title || 'HQPorner',
-            vod_pic: pic,
+            vod_pic: pic ? pic + "@Referer=https://m.hqporner.com/" : "",
             vod_remarks: duration || 'HQPorner',
             vod_content: content,
             vod_play_from: html ? 'HQPorner' : '',
@@ -271,7 +271,7 @@ var rule = {
                 let title = text(alt ? alt[1] : (heading ? heading[1] : ''));
                 if (!id || !title || !image || seen[id]) continue;
                 seen[id] = 1;
-                list.push({title: title, pic_url: absolute(image[1]), desc: duration ? text(duration[1]) : 'HQPorner', url: id});
+                list.push({title: title, pic_url: absolute(image[1]) + "@Referer=https://m.hqporner.com/", desc: duration ? text(duration[1]) : 'HQPorner', url: id});
             }
             return list;
         }
